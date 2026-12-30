@@ -1,4 +1,9 @@
+import { derive } from './ui/progression';
+import { installRules } from './ui/rules';
+let chapter = 0;
+let turnActions: number | undefined;
 import './style.css';
+import { animateSpell } from './ui/spellMotion';
 import { glyphUrl } from './assets/glyphs';
 import { MAX_FP, MAX_MP, CASTER_RANKS } from './data/casters';
 import { GLYPH_MAP } from './data/glyphs';
@@ -12,6 +17,7 @@ import { renderPalette } from './ui/palette';
 import { renderSheet } from './ui/sheet';
 import { spellText } from './ui/share';
 import { renderGlyphTip } from './ui/tooltip';
+import { blankCharacter, renderCharacter, type CharacterState } from './ui/character';
 import {
   clampInt,
   casterForRank,
@@ -23,10 +29,13 @@ import {
 
 let state: AppState = loadState();
 let libraryQuery = '';
+let activeView: 'spell' | 'character' = 'spell';
+let character: CharacterState = (() => { try { return { ...blankCharacter(), ...JSON.parse(localStorage.getItem('awarus.character.v1') ?? '{}') }; } catch { return blankCharacter(); } })();
 
 const root = document.querySelector<HTMLDivElement>('#app');
 if (!root) throw new Error('#app not found');
 const app: HTMLDivElement = root;
+installRules(app);
 
 const toastHost = document.createElement('div');
 toastHost.className = 'toast-host';
@@ -145,6 +154,7 @@ function topbar(): string {
     </div>
 
     <div class="bar-actions">
+      <button class="btn" data-act="view-character">Character Creation</button>
       <button class="btn" data-act="library">Library</button>
       <button class="btn" data-act="save">Save</button>
       <button class="btn" data-act="copy">Copy text</button>
@@ -173,6 +183,13 @@ function picker(): string {
 }
 
 function render(): void {
+  if (activeView === 'character') {
+    const opened=Array.from(app.querySelectorAll('.char-group'),group=>group.hasAttribute('open'));
+    app.innerHTML = `<div class="app"><header class="topbar"><div class="brand"><img class="brand-mark" src="${glyphUrl('weave')}" alt=""><div class="brand-text"><h1>Weave Forge</h1><p>AwarUS · character and spell workshop</p></div></div><div class="bar-actions"><button class="btn" data-act="view-spell">Spell Tool</button><button class="btn" data-act="view-character">Character Creation</button></div></header>${renderCharacter(character,chapter)}</div>`;
+    app.querySelectorAll<HTMLDetailsElement>('.char-group').forEach((group,i)=>group.open=opened[i]??false);
+    persistCharacter();
+    return;
+  }
   const ev = evaluate();
   hideTip();
   app.innerHTML = `
@@ -181,15 +198,20 @@ function render(): void {
       <main class="layout">
         <aside class="panel panel-palette" aria-label="Glyph palette">${renderPalette(state)}</aside>
         <section class="stage">
-          <div class="circle-wrap">${renderCircle(ev, state)}</div>
+          <div class="plate-title">The spell circle</div>
+          <div class="circle-wrap">${renderCircle(ev, state)}<canvas class="spell-motion" width="720" height="720" aria-hidden="true"></canvas></div>
+          ${ev.items.length ? '<button class="btn" data-act="preview">Preview spell</button>' : ''}
           ${picker()}
         </section>
-        <aside class="panel panel-sheet" id="sheet" aria-label="Effect sheet">${renderSheet(ev, state)}</aside>
+        <aside class="panel panel-sheet" id="sheet" aria-label="Effect sheet">${renderSheet(ev, state, turnActions)}</aside>
       </main>
     </div>
     ${state.libraryOpen ? renderLibrary(state, libraryQuery) : ''}`;
+  animateSpell(ev);
   persist(state);
 }
+
+function persistCharacter(): void { try { localStorage.setItem('awarus.character.v1', JSON.stringify(character)); } catch { /* local storage may be unavailable */ } }
 
 /* ------------------------------------------------------------------ actions */
 
@@ -269,7 +291,7 @@ function loadSaved(id: string): void {
   state.placed = entry.placed.map((p, i) => ({ uid: i + 1, id: p.id, circle: p.circle }));
   state.nextUid = state.placed.length + 1;
   state.name = entry.name;
-  state.caster = { ...state.caster, ...entry.caster };
+  if(!turnActions) state.caster = { ...state.caster, ...entry.caster };
   state.selectedUid = null;
   state.libraryOpen = false;
   libraryQuery = '';
@@ -312,7 +334,7 @@ async function copyText(): Promise<void> {
 
 function refreshSheet(): void {
   const panel = document.getElementById('sheet');
-  if (panel) panel.innerHTML = renderSheet(evaluate(), state);
+  if (panel) panel.innerHTML = renderSheet(evaluate(), state, turnActions);
   persist(state);
 }
 
@@ -333,6 +355,8 @@ app.addEventListener('click', (event) => {
   const target = event.target;
   if (!(target instanceof Element) || !target.isConnected) return;
 
+  const tab=target.closest<HTMLElement>('[data-chapter]');
+  if(tab){chapter=Number(tab.dataset.chapter);render();return}
   const presetBtn = target.closest<HTMLElement>('[data-preset]');
   if (presetBtn) return loadPreset(presetBtn.dataset.preset ?? '');
   const savedBtn = target.closest<HTMLElement>('[data-saved]');
@@ -345,6 +369,8 @@ app.addEventListener('click', (event) => {
     const act = actEl.dataset.act;
     const uid = Number(actEl.dataset.uid ?? 0);
     switch (act) {
+      case 'preview':
+        return animateSpell(evaluate(), true);
       case 'library-close':
         if (target === actEl || actEl.classList.contains('library-close')) {
           state.libraryOpen = false;
@@ -364,6 +390,24 @@ app.addEventListener('click', (event) => {
         return;
       case 'clear':
         return clearAll();
+      case 'view-character':
+        activeView = 'character';
+        return render();
+      case 'view-spell':
+        activeView = 'spell';
+        return render();
+      case 'use-character': {
+        const {rank,mp,fp,actions,problems}=derive(character);
+        const blocking=problems.find(problem=>/Magic Points|Magical Powers/.test(problem));
+        if(blocking) return toast(blocking);
+        if(!rank) return toast('Choose Magical Powers in Augments to cast arcane spells.');
+        turnActions=actions;
+        state.caster = { ...state.caster, rank, mpPool: mp, sigilCapacity: fp };
+        activeView = 'spell';
+        render();
+        toast(`Caster set from ${character.name || 'character'} · ${mp} MP / ${fp} FP · ${actions} actions per turn`);
+        return;
+      }
       case 'select':
         state.selectedUid = uid;
         return render();
@@ -419,8 +463,13 @@ app.addEventListener('dblclick', (event) => {
 app.addEventListener('change', (event) => {
   const el = event.target;
   if (!(el instanceof HTMLInputElement) && !(el instanceof HTMLSelectElement)) return;
+  if (el.dataset.char) {
+    updateCharacterField(el);
+    return;
+  }
   switch (el.dataset.act) {
     case 'rank':
+      turnActions=undefined;
       state.caster = { ...casterForRank(Number(el.value)), mode: state.caster.mode };
       render();
       break;
@@ -443,6 +492,10 @@ app.addEventListener('change', (event) => {
 
 app.addEventListener('input', (event) => {
   const el = event.target;
+  if ((el instanceof HTMLInputElement || el instanceof HTMLSelectElement) && el.dataset.char && el instanceof HTMLInputElement) {
+    updateCharacterField(el, false);
+    return;
+  }
   if (!(el instanceof HTMLInputElement)) return;
   switch (el.dataset.act) {
     case 'name':
@@ -465,6 +518,49 @@ app.addEventListener('input', (event) => {
     }
     default:
       break;
+  }
+});
+
+function updateCharacterField(el: HTMLInputElement | HTMLSelectElement, rerender = true): void {
+  const kind = el.dataset.char;
+  const key = el.dataset.key ?? '';
+  if (kind === 'name') character.name = el.value;
+  else if (kind === 'budget') character.budget = Math.max(0, Number(el.value) || 0);
+  else if (kind === 'ancestry') {
+    character.ancestry = el.value;
+    delete character.picks.parent;
+    delete character.picks.tribe;
+  } else if(kind==='pick'){
+    if(key==='parent')delete character.picks.tribe;
+    if(key==='level')character.level=Number(el.value)||1;
+    character.picks[key]=el.type==='number'?String(Math.max(0,Number(el.value)||0)):el.value;
+  }
+  else if (kind === 'attribute' && key in character.attributes) character.attributes[key as keyof CharacterState['attributes']] = Math.max(3, Math.min(17, Math.round(Number(el.value)) || 3));
+  else if (kind === 'skill') {
+    const investment = Math.max(0, Math.min(Number(el.dataset.cap ?? 100), Math.round(Number(el.value)) || 0));
+    character.skills[key] = investment > 0 && investment < 10 ? 10 : investment;
+  }
+  else if (kind === 'augments') {
+    const otherLevels = Object.entries(character.augments).reduce((sum, [name, level]) => sum + (name === key ? 0 : level), 0);
+    if (otherLevels+Number(el.value)>5) toast('Only five augment levels are available at creation.');
+    else character.augments[key]=Number(el.value);
+  }
+  else if (kind === 'detriments') {
+    const otherLevels = Object.entries(character.detriments).reduce((sum, [name, level]) => sum + (name === key ? 0 : level), 0);
+    if (otherLevels+Number(el.value)>3) toast('Only three detriment levels are available at creation.');
+    else character.detriments[key]=Number(el.value);
+  }
+  persistCharacter();
+  if (rerender) { turnActions=undefined; render(); }
+}
+
+app.addEventListener('click', (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.closest('[data-char="roll-coins"]')) {
+    character.coinRoll = Array.from({ length: 4 }, () => Math.floor(Math.random() * 6) + 1).reduce((a, b) => a + b, 0);
+    persistCharacter();
+    render();
   }
 });
 

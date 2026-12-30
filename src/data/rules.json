@@ -1,0 +1,958 @@
+{
+  "First Aid": [
+    23,
+    "The character has good veterinary knowledge, either passed down or through living close to nature, as such, the character can administer first aid and treat common diseases. This skill is not as advanced as veterinary."
+  ],
+  "Animal Training": [
+    23,
+    "The character is capable of teaching tricks to any domestic animal, any trick that is learned may be considered a new test, complex tricks (circus tricks, complex commands, etc.) may be considered a hard test."
+  ],
+  "Hunting and Tracking": [
+    24,
+    "The character can find tracks of creatures to hunt them down, like a predator after its pray."
+  ],
+  "Riding": [
+    23,
+    "The character knows how to mount and ride animals, keep in mind riding a camel is not the same as riding an elephant and that is not the same as riding a horse, you must specify what you know how to ride."
+  ],
+  "Taming": [
+    23,
+    "The character is a beast trainer, works the same as Animal Training but aims at wild animals."
+  ],
+  "Traps": [
+    23,
+    "This skill allows the character to build, fix and disarm traps. Any type of trap may be fixed or disarmed but only traps your character has a knowledge of the components can be built, to deal with a trap your character must know a trap exists. If the GM doesn’t prompt a perception check or you fail one, this skill can be used to verify if a particular place or object is trapped."
+  ],
+  "Lockpicking": [
+    23,
+    "Mastery in opening locks without keys, using lock picks or improvised tools. Essential for silently bypassing locked doors and chests."
+  ],
+  "Pickpocketing": [
+    23,
+    "The art of stealing from others’ pockets or bags without being noticed, relying on dexterity and crowd manipulation."
+  ],
+  "Stealth": [
+    23,
+    "The ability to move silently and remain undetected, crucial for infiltration and escape. Initial value inherited from Dexterity or Agility."
+  ],
+  "Escape Artistry": [
+    24,
+    "The ability to free oneself from restraints or confinements like ropes, handcuffs, or prison cells, relying on flexibility, ingenuity, and a deep understanding of locking mechanisms."
+  ],
+  "Disguise": [
+    23,
+    "The talent to alter one’s appearance or mannerisms to assume different identities, useful for evading detection and blending into different societies."
+  ],
+  "Forgery": [
+    23,
+    "Crafting fake documents, artworks, or signatures. Requires knowledge of materials and keen attention to detail to create convincing forgeries."
+  ],
+  "Smuggling": [
+    23,
+    "Skilled in moving goods or people stealthily to avoid detection or interception."
+  ],
+  "Object Evaluation": [
+    24,
+    "Just by observing the object, a Character with this Skill can tell how much a painting, a piece of jewelry, a weapon or any other item is worth, as well as determine the authenticity of the item."
+  ],
+  "Arcane Evaluation": [
+    24,
+    "Allows a character to understand what types of enchantment may be present in an item, how much they are worth. Object Appraisal: must be performed by the GM in secret. Recognized or common objects should provide a bonus (usually this will be an Easy Test). If successful, the Master gives the Player an idea (or even the exact value) of the object in question. In the case of a Test failure, the Character is unable to evaluate and has no idea about the item. In the case of a critical failure (95% or more) the item will be evaluated completely wrong, but plausible enough for the Player not to be suspicious. Arcane and enchanted items are evaluated without the understanding of the object true potential, only knowing it has magical properties (The GM may ask for an Arcane Evaluation check)."
+  ],
+  "Weaving": [
+    24,
+    "Creating textiles and fabrics from raw materials like wool and cotton."
+  ],
+  "Leatherworking": [
+    24,
+    "Crafting items from animal hides."
+  ],
+  "Masonry": [
+    24,
+    "Building with stone or brick."
+  ],
+  "Carpentry": [
+    24,
+    "Creating and assembling wooden structures and items."
+  ],
+  "Pottery": [
+    24,
+    "Shaping and firing clay to create functional and decorative items."
+  ],
+  "Metalsmith": [
+    24,
+    "Creating works of art out of metals, usually of finer quality, like gold and silver."
+  ],
+  "Swimming": [
+    25,
+    "Ability to move and survive in water environments."
+  ],
+  "Climbing": [
+    25,
+    "Skill in ascending or descending natural or artificial surfaces."
+  ],
+  "Acrobatics": [
+    25,
+    "Proficiency in balance, agility, and coordination for complex movements."
+  ],
+  "Foraging and Water Sourcing": [
+    24,
+    "Ability to find and identify edible plants and natural resources."
+  ],
+  "Shelter Building": [
+    24,
+    "Knowledge of constructing protective shelters from natural materials. Starting and maintaining a fire under various conditions."
+  ],
+  "Negotiation": [
+    25,
+    "Skill in reaching agreements and resolving disputes."
+  ],
+  "Persuasion": [
+    25,
+    "Ability to influence others’ thoughts and actions."
+  ],
+  "Intimidation": [
+    25,
+    "Using presence and threats to coerce others."
+  ],
+  "Deception": [
+    25,
+    "Skill in lying and concealing the truth convincingly."
+  ],
+  "Painting": [
+    25,
+    "Creating artwork with paint and other mediums."
+  ],
+  "Drawing": [
+    25,
+    "Creating drawings with the most varied materials."
+  ],
+  "Sculpting": [
+    25,
+    "Shaping materials into three- dimensional art."
+  ],
+  "Music": [
+    25,
+    "Playing instruments or singing to create musical harmony."
+  ],
+  "Literature": [
+    25,
+    "Writing prose, poetry, or storytelling."
+  ],
+  "Cooking": [
+    25,
+    "Preparing and combining ingredients to create meals, cutting and preparing meat from animals, making bread, pastries, and other baked goods."
+  ],
+  "Surgery": [
+    25,
+    "Performing operations to treat injuries or diseases."
+  ],
+  "Diagnostics": [
+    25,
+    "Identifying diseases or injuries through symptoms and tests."
+  ],
+  "Agriculture": [
+    25,
+    "The character knows the nature of the soil, of the climate, of crops, they understand how to produce food and be efficient about it."
+  ],
+  "Archeology": [
+    25,
+    "The study of old civilizations customs, culture and habits, archeologists are very adept at glimmering history without written registry."
+  ],
+  "Botany": [
+    25,
+    "The character understands plants, how they work, what they produce, their safety, how they grow."
+  ],
+  "Ecology": [
+    25,
+    "The character understands the environment and the relationships that happen in nature."
+  ],
+  "Zoology": [
+    25,
+    "The character understands animals of natural origin (Not mystical or monstrous), their feeding habits, behaviors, and habitat."
+  ],
+  "Veterinary": [
+    25,
+    "The character knows how to treat animals for diseases and wounds. Can care for the wellbeing of an animal."
+  ],
+  "Law": [
+    25,
+    "The character understands the laws and regulations that govern the land, can navigate the bureaucratic nightmare that is the legal system."
+  ],
+  "Philosophy": [
+    25,
+    "The character understands humans and the scientific method, can easily follow string of thought, be them objectively logical or emotional and accurately point out flaws."
+  ],
+  "Physics": [
+    25,
+    "The character understands the workings of natural laws that govern the behavior of matter."
+  ],
+  "Geography": [
+    25,
+    "The character understands terrain and its properties, can identify minerals and produce maps or recognize places."
+  ],
+  "History": [
+    26,
+    "The character understands and knows what happened in the past over the long history of humanity, if it was written about the past your character may know and be able to identify."
+  ],
+  "Theology": [
+    26,
+    "The character understands religions, gods and customs of those religious followers."
+  ],
+  "Chemistry": [
+    26,
+    "Someone adept at this science knows how matter works and how it mixes, it is someone capable of creating medicine or fermenting desirable reactions by mixing."
+  ],
+  "Clergy Etiquette": [
+    26,
+    "The character is adept at the clerical and acetic way of behaving."
+  ],
+  "Commercial Etiquette": [
+    26,
+    "The character is well versed in how to traverse the conversation of the bourgeoisie and lower nobility with bought titles."
+  ],
+  "Nobility Etiquette": [
+    26,
+    "The character understands the etiquette of high nobility, how to hold themselves and how to properly portrait a regal picture."
+  ],
+  "Underworld Etiquette": [
+    26,
+    "You are versed in the underworld dealings, you know how to sleek, how to be respectful to a crime boss, how to respect but also disobey hierarchy"
+  ],
+  "Interrogation": [
+    24,
+    "Extracting information from captives or informants through psychological manipulation or intimidation. Relies on understanding human behavior and persuasion."
+  ],
+  "Martial Arts": [
+    26,
+    "The character is skilled in hand-to-hand combat, being able to use their own body as a weapon. (hand to hand unarmed is naturally 1d4 damage)"
+  ],
+  "Grappling": [
+    26,
+    "The character is highly capable of using their own body as a stopping force to their opponents, holding someone down."
+  ],
+  "Dodge": [
+    28,
+    "It is possible for anyone to dodge blows and objects thrown at them. This skill must prevail over an Agility Test at situations in which the Character can use his technique and trained instincts to get out of a problem more efficiently. However, Dodge cannot be used in place of an AGI Saving Throw. Dodge can be used as a Defense action, just as you would use a weapon."
+  ],
+  "Shield": [
+    28,
+    "The Character knows how to use shields of any type to protect themselves in combat. The Shield Skill is used as a form of Defense in combat, to block blows from your enemies. It is very rare for a Character to use a Shield as a form of attack, The advantage of using a shield in combat is that each shield has its own PI. If the Character is using a shield, the Shield Skill value replaces the weapon’s Defense value."
+  ],
+  "Bows": [
+    27,
+    "Using short or long bows for ballistic damage."
+  ],
+  "Crossbows": [
+    27,
+    "An advancement over bows, while they require teaching to be used, they normally cause more damage."
+  ],
+  "Throwing": [
+    27,
+    "Throwing a weapon, any weapon can be thrown but just because you can doesn’t mean it will be good, the defense value is equivalent to your skill with that weapon."
+  ],
+  "Siege": [
+    27,
+    "Operating large siege machines."
+  ],
+  "Axes · one hand": [
+    27,
+    "This group includes axes and other weapons designed primarily for chopping."
+  ],
+  "Axes · two hand": [
+    27,
+    "This group includes axes and other weapons designed primarily for chopping."
+  ],
+  "Swordsmanship": [
+    27,
+    "This skill covers swords and other cutting weapons too large to count as knives."
+  ],
+  "Clubs and Maces": [
+    27,
+    "These heavy weapons deal blunt damage."
+  ],
+  "Hammers": [
+    27,
+    "Hammers require more finesse to make and wield than clubs. Their design determines which types of damage they can deal."
+  ],
+  "Flail": [
+    27,
+    "A rope, strap or chain connects the striking head to the handle. A well-placed swing can carry the head around an opponent’s shield or parrying weapon."
+  ],
+  "Whip": [
+    27,
+    "A flexible lash lets the wielder strike from a distance and intimidate a target with the threat of pain."
+  ],
+  "Hand": [
+    27,
+    "Use this skill for unarmed strikes, including blows with your fists or brass knuckles."
+  ],
+  "Lances, Spears and Pikes": [
+    27,
+    "Infantry, riders and sailors use these long thrusting weapons. Pikes are too unwieldy to throw effectively."
+  ],
+  "Knife": [
+    28,
+    "A knife is a short blade with a handle or hilt, wielded in one hand."
+  ],
+  "Staff": [
+    28,
+    "A walking staff doubles as a defensive weapon in places where carrying a sword would draw unwanted attention."
+  ],
+  "Polearm": [
+    28,
+    "A long shaft, usually wooden, gives the wielder extra reach and leverage in close combat."
+  ],
+  "Navigation": [
+    28,
+    "Charting courses and steering ships across bodies of water."
+  ],
+  "Ship Maintenance": [
+    28,
+    "Keeping the vessel and its equipment in good working order."
+  ],
+  "Sailing": [
+    28,
+    "Adjusting the sails and rigging to harness the wind."
+  ],
+  "Weapons Forging": [
+    28,
+    "Specialization in crafting and tempering blades, including swords, daggers, and axes. This skill involves understanding metal properties, heat treatment, and blade balancing to create durable and effective weapons."
+  ],
+  "Armor Crafting": [
+    28,
+    "Expertise in designing and forging various types of armor, such as chainmail, plate armor, and helmets. This skill requires precision in shaping metal to fit comfortably while offering maximum protection."
+  ],
+  "Tool Making": [
+    28,
+    "Ability to forge practical tools for everyday use, including agricultural implements like plows and hoes, as well as carpentry tools like hammers and chisels. This skill focuses on functionality and durability."
+  ],
+  "Alchemy": [
+    29,
+    "The old science of nature and materials, allows a character to craft potions, create metals of varied nature and transmutation and transformation of things non-living. Takes the place of chemistry."
+  ],
+  "Astrology": [
+    29,
+    "Allows the character to read the stars and planets, the movement of the planet to attempt a prediction of the future."
+  ],
+  "Herbalism": [
+    29,
+    "Knowledge of plants and herbs, useful for creating medicinal remedies and poisons. It is necessary to acquire alchemical components from the wild. Takes the place of Botany."
+  ],
+  "Cartography": [
+    29,
+    "The character understands terrain and distances, is capable of drawing maps. Takes the place of Geography."
+  ],
+  "Occult": [
+    29,
+    "The knowledge of monsters, creatures, angels, demons, fae and other creatures of magical origin."
+  ],
+  "Theory of Magic": [
+    29,
+    "The understanding of magic and its inner workings, through this science magicians can create spells and rituals as well as understand the ones they see."
+  ],
+  "Pharmacology": [
+    30,
+    "Knowledge of drugs and their effects on the body."
+  ],
+  "Psychiatry": [
+    30,
+    "Treating and understanding mental health conditions."
+  ],
+  "Cybernetics": [
+    30,
+    "Involves knowledge and skill for installing safe advanced technological devices. Only board approved mods."
+  ],
+  "Cloning": [
+    30,
+    "Reproducing genetic material to create identical organisms or for body part replacements."
+  ],
+  "Gene Splicing": [
+    30,
+    "The ability to manipulate and alter DNA to modify or enhance organic beings."
+  ],
+  "Driving": [
+    30,
+    "Operating cars and other land vehicles."
+  ],
+  "Piloting": [
+    30,
+    "Flying aircraft or spacecraft."
+  ],
+  "Navigation · modern": [
+    30,
+    "Charting courses and directing vehicles or vessels."
+  ],
+  "Maintenance": [
+    30,
+    "Keeping vehicles and vessels functional and safe."
+  ],
+  "Software Development": [
+    30,
+    "Writing and maintaining computer code."
+  ],
+  "Network Security": [
+    30,
+    "Protecting data and systems from digital threats."
+  ],
+  "Robotics": [
+    30,
+    "Designing and building programmable machines."
+  ],
+  "Digital Forensics": [
+    30,
+    "Analyzing digital data to uncover and understand events."
+  ],
+  "Handgun Expertise": [
+    30,
+    "Proficiency in using handguns, requires practice and training."
+  ],
+  "Rifle Expertise": [
+    30,
+    "Technical skill in operating and maintaining rifles, as well as tactical knowledge in their use for attack and defense."
+  ],
+  "Drone Operations": [
+    30,
+    "Knowledge and skill in piloting and utilizing drones for various modern applications, including surveillance and combat."
+  ],
+  "Digital Painting": [
+    30,
+    "Creating artwork using computers."
+  ],
+  "3D Modeling": [
+    30,
+    "Shaping points and textures into three-dimensional art."
+  ],
+  "Photography": [
+    30,
+    "Capturing and editing photographs in a creative or informative manner."
+  ],
+  "Graphic Design": [
+    30,
+    "Combining text and images in advertisements, magazines, or books."
+  ],
+  "Video Editing": [
+    30,
+    "Crafting and manipulating video content to produce coherent and engaging final products."
+  ],
+  "Sound Engineering": [
+    30,
+    "Recording, mixing, and producing audio tracks with clarity and quality."
+  ],
+  "Animation": [
+    30,
+    "Creating animated sequences or features using various software and techniques."
+  ],
+  "Explosives": [
+    30,
+    "The ability to use explosives for demolitions. A successful Check of this Skill allows you to calculate the exact location where an explosive must be deposited for safe demolition. This Skill can also be used to arm and disarm explosives of any type. The more complex the mechanism, the more difficult it will be to develop or disable it. Modifiers are up to the GM."
+  ],
+  "Mechanical Engineering": [
+    31,
+    "Involves the design, construction, and operation of machines and mechanical systems. Requires knowledge of materials, mechanics, and energy principles."
+  ],
+  "Electrical Engineering": [
+    31,
+    "Focuses on the study and application of electricity, electronics, and electromagnetism. Involves designing and improving electrical equipment, components, and systems."
+  ],
+  "Civil Engineering": [
+    31,
+    "Deals with the design, construction, and maintenance of the built environment, including works like roads, bridges, canals, dams, and buildings."
+  ],
+  "Chemical Engineering": [
+    31,
+    "Involves converting raw materials into valuable products through chemical, physical, or biological processes. It combines knowledge of chemistry, physics, and mathematics."
+  ],
+  "Environmental Engineering": [
+    31,
+    "Focuses on improving and maintaining the environment for the protection of human health and the ecosystem. Involves waste management, pollution control, and resource management."
+  ],
+  "Aerospace Engineering": [
+    31,
+    "Involves the design, development, and construction of aircraft and spacecraft. It combines elements of mechanical and electrical engineering with specialized knowledge in aerodynamics, propulsion, and materials science."
+  ],
+  "Industrial Engineering": [
+    31,
+    "Focuses on optimizing complex processes or systems. It involves improving efficiency, productivity, quality, and safety in industrial settings."
+  ],
+  "Biomedical Engineering": [
+    31,
+    "Combines principles of biology and medicine with engineering to design and create equipment, devices, computer systems, and software used in healthcare."
+  ],
+  "Network Penetration": [
+    32,
+    "Breaching and navigating through secure digital networks to access or extract information."
+  ],
+  "Code Cracking": [
+    32,
+    "Deciphering encrypted data and bypassing security protocols."
+  ],
+  "AI Manipulation": [
+    32,
+    "Interfacing and influencing artificial intelligence entities for information or control."
+  ],
+  "Digital Footprint Erasure": [
+    32,
+    "Skill in removing traces of one’s digital activities or presence to avoid detection."
+  ],
+  "Countermeasures": [
+    32,
+    "Setting up or disarming digital traps and defense systems in the cyberspace."
+  ],
+  "Implant Installation": [
+    32,
+    "Skilled in surgically embedding cybernetic enhancements into organic bodies."
+  ],
+  "Augment Maintenance": [
+    32,
+    "Regular upkeep and repair of cybernetic implants to ensure optimal performance."
+  ],
+  "Bioware Tuning": [
+    32,
+    "Adjusting and enhancing organic components with biological technology."
+  ],
+  "Neural Interface Programming": [
+    32,
+    "Coding and calibrating neural-linked devices for seamless human-machine interaction."
+  ],
+  "Urban Navigation": [
+    32,
+    "Mastering the complex layouts of sprawling, futuristic cities."
+  ],
+  "Gang Politics": [
+    32,
+    "Understanding and manipulating the intricate power dynamics of street factions."
+  ],
+  "Black Market Trading": [
+    32,
+    "Skilled in the acquisition and sale of illegal or rare items."
+  ],
+  "Graffiti and Urban Messaging": [
+    32,
+    "Using public visuals for communication, reputation, or subversion."
+  ],
+  "Data Extraction": [
+    32,
+    "Retrieving sensitive information from corporate databases without leaving a trace."
+  ],
+  "Infiltration": [
+    32,
+    "Physically penetrating high- security facilities to access resources or information."
+  ],
+  "Sabotage": [
+    32,
+    "Disrupting or destroying corporate assets to undermine their operations."
+  ],
+  "Counter-Intelligence": [
+    32,
+    "Identifying and neutralizing threats from rival corporations or entities."
+  ],
+  "Weapon Modding": [
+    32,
+    "Enhancing and customizing firearms or melee weapons with advanced technology."
+  ],
+  "Gadgeteering": [
+    32,
+    "Creating and modifying devices with various functionalities for espionage, combat, or daily use."
+  ],
+  "Vehicle Customization": [
+    32,
+    "Upgrading and modifying vehicles for performance, defense, or stealth."
+  ],
+  "Drone Engineering": [
+    32,
+    "Designing and maintaining autonomous or semi- autonomous flying or ground-based machines."
+  ],
+  "Directed-Energy Weapons": [
+    32,
+    "Specialization in weapons that emit energy in an aimed direction without projectiles, such as lasers or plasma guns."
+  ],
+  "Shielding Tech": [
+    32,
+    "Developing and deploying protective barriers or fields against various forms of attacks."
+  ],
+  "Social Engineering": [
+    32,
+    "Manipulating individuals or groups to divulge information or act in a certain way."
+  ],
+  "Propaganda Dissemination": [
+    32,
+    "Spreading information, rumors, or misinformation to influence public opinion or perception."
+  ],
+  "Crowd Control Psychology": [
+    32,
+    "Understanding and influencing group behavior for crowd management or riot control."
+  ],
+  "Cognitive Hacking": [
+    32,
+    "Exploiting psychological vulnerabilities to manipulate thoughts and actions, often through technology."
+  ],
+  "Alluring": [
+    34,
+    "1 Level: Your Character gets +25% on any Check involving seduction. In addition, they exert a natural seduction on anyone that could be attracted to your character."
+  ],
+  "Bounty Hunter License": [
+    34,
+    "1 Level: The character is a licensed and recognized bounty hunter; a bounty hunter will not be penalized for starting fights or even killing NPCs and Characters that have a recognized bounty on their head. A bounty hunter can use any “hunters’ guild” for information on a target that may have a bounty, if a guild offers any form of exclusive service the character will also have access to those."
+  ],
+  "Calm Temperament": [
+    34,
+    "2 Levels: The Character has control over their emotions, being able to measure their changes in behavior. This prevents them from getting agitated or angry easily as well as staying calm in the face of an enemy and not showing apparent fear. Hard tests become normal and normal tests become easy in situations of deception or self-control."
+  ],
+  "Closed Body": [
+    34,
+    "2 Levels: Destiny as other things reserved to you in his book, you body is closed to harm until the powers that be decide. Once per long rest, when your Character suffers any kind of injuries, you can make a CON Check. If you are successful, your Character does not lose any HP."
+  ],
+  "Common Sense": [
+    34,
+    "1 Level: When you are about to do something obviously unwise, the GM can warn you. This augment helps new players recognize impractical plans. The GM may also suggest it to players whose choices often land the party in trouble."
+  ],
+  "Courage": [
+    34,
+    "2 Levels: You face danger head-on. In horror adventures, or when making saving throws against spells that cause fear, double your MIND check percentage."
+  ],
+  "Debt of Gratitude": [
+    34,
+    "The character did something to someone, and they ended up in that person’s good grace. Now, the Character can avail himself of this debt to obtain certain favors and benefits for themselves. However, the Master must decide how the results of this help will be. NPCs that have a gratitude debit strive to help at their own convenience. 1 Level: someone owes you some minor favors (like getting a discount to buy guns, a permit to pursue investigations or false testimony) and will attend to them only if this would not prejudice you under any circumstances. 2 Levels: The debt earns you greater favors (such as providing confidential information or performing some \"dirty work\") and the person who owes you will help you even if it may put them in dangerous situations. 3 Levels: Someone owes you their life and will do everything in their power to help you, no matter the consequences."
+  ],
+  "Diplomatic Immunity": [
+    34,
+    "1 Level: Offers protection against legal consequences in certain situations. The character has diplomatic immunity as a member of a foreign embassy or a noble from a distant land. They may persuade guards to overlook minor offenses. They are exempt from capital punishment, receive reduced penalties for other crimes and have access to high society. This hangs on the country/city/region you are in having good relations with your country of origin or at least respecting some diplomatic treat between them."
+  ],
+  "Eloquent": [
+    35,
+    "1 Level: You are eloquent, speaking with strength or sweetness as the occasion demands, bringing others to your side with audacious speeches. You get a +15% bonus on any Test involving a CHA based skill."
+  ],
+  "Empathy with Animals": [
+    35,
+    "1 Level: Animals do not see you as any threat. Your presence doesn’t scare away wild animals, and when you approach, it won’t cause them to attack you (unless they’re being controlled or are predatory)."
+  ],
+  "Evasion": [
+    35,
+    "2 Levels: The character can dodge magic attacks, explosions or projectiles that would previously not be possible to dodge."
+  ],
+  "Fame": [
+    35,
+    "You are famous for your deeds, the bards sing songs about you, people recognize your name, and it is often one of the favorite subjects of the public. 1 Level: For a small feat or as a local microcelebrity 2 Levels: well recognized for a deed."
+  ],
+  "Family or Honored Mentor": [
+    35,
+    "1 Level: your family name is famous, known and considered important or your mentor is an ancient hero whose reputation and nobility are admired. This Augment is equivalent to Fame however the Character is not recognized for his deeds, but rather by being linked to the good name of the family or mentor (\"if you are Lauren’s son, you can marry my daughter\", \"all Smiths are welcome in my tavern”, “a disciple of the Knight Rogiere? Please, Lord, help us fight the evil creature that inhabits that dark cave.\")"
+  ],
+  "Favorite Enemy": [
+    35,
+    "2 Levels: The Character can choose any type of creature to be their favorite enemy. Given thorough study the chosen creature and training in the techniques better suited against them, the Character gains a +10% bonus on any skill check against creatures of this type. In addition, they gain a +2 bonus on weapon damage rolls against such creatures."
+  ],
+  "Forest Path": [
+    35,
+    "1 Level: Due to the extreme knowledge and contact they had with wildernesses, the Character can traverse any type of undergrowth (such as thorns, bushes and natural thickets, snow, bogs and swamps and similar terrain) at his normal speed and without taking damage or suffering any other problems. Anything that has been magically manipulated to prevent movement still affects them."
+  ],
+  "Gaze of Truth": [
+    35,
+    "2 Levels: The Character knows how expertly read if someone is telling the truth just by looking into their demeanor. Make a MIND check against the target’s MIND. It does not work against angels, demons, or any other supernatural creature."
+  ],
+  "Harmless Appearance": [
+    35,
+    "1 Level: Strangers underestimate you. When a fight breaks out, you automatically win initiative against unfamiliar enemies. Gain +10% on CHA-based skill checks that call for a calming presence and take −10% on tests that require aggression. These effects do not apply to anyone who knows you well."
+  ],
+  "Healing Factor": [
+    35,
+    "1 Level: Accelerated recovery from wounds or illnesses. The character has a strong body and health system, be through luck, scientific experimentation or arcane means, any time your character would recover hit points, do so with an extra 50% rounded low. Poisons and other negative effects are less effective on a character with this much healing, so however many rounds that effect would be active only ¾ of it will be applicable. For effects outside of combat either assume ¾ of the damage or of the duration."
+  ],
+  "Heightened Senses": [
+    35,
+    "1 Level for each sense: the Character has sharper senses than others. On Perception Checks that use these senses, the GM must reduce the difficulty by one level (a Hard Check becomes Normal; a Normal Check becomes Easy; and for an Easy Test you don’t need to roll the dice). In tracking and survival checks using this sense the character receives a 10% bonus attribute check or skill."
+  ],
+  "Invisible Trail": [
+    36,
+    "1 Level: The Character leaves no trace in natural environments and cannot be tracked. He can choose to leave a trail if he wishes."
+  ],
+  "Light Sleep": [
+    36,
+    "1 Level: The character is a light sleeper and will wake up to any disturbance in their vicinity."
+  ],
+  "Lucky": [
+    36,
+    "Characters with this trait possess an uncanny ability to find themselves in the right place at the right time, or when things could go wrong, they often inexplicably turn out for the best. This trait is not just about avoiding bad luck; it’s about attracting good fortune, whether in finding valuable items by chance, narrowly escaping harm, or succeeding in tasks where failure seemed almost certain. 1 Level: Once per short rest, when you suffer a critical failure or face overwhelming odds, you can ask for a lucky break to soften the consequences or even turn the situation around. 2 Levels: Lady luck smiles upon you in a moment of serendipitous luck, the player can reroll a failed roll of their choosing (Once per short rest). 3 Levels: You have the right to declare that a roll has been critically hit once per long rest. This decision should be made before rolling the dice."
+  ],
+  "Malleable Body": [
+    36,
+    "1 Level: The Character’s body is very malleable, being able to bend into positions that would be considered strange by most without taking damage for it. The Character receives a 1d6 damage reduced for all attacks and damage that are blunt (falls, punches, maces, etc.). In addition, the Character receives a +10% bonus on Climbing Checks and attempts to escape ropes, handcuffs, or other similar means of movement restriction."
+  ],
+  "Noble Lineage": [
+    36,
+    "1 Level: Recognition and respect from society, possibly granting access to exclusive resources or information. Can only be bought at character creation. There are no questions about the legitimacy of the fallen nobility that is your origin. Sure, maybe not everyone knows your name, people may not even know what transpired, but your family name still carries the respect it once held as a noble. Like any other noble you have access to the mouth and ears of the king, you hold title (knight, baron, squire, etc) with regal respect to your peerage and as such they do the same to you. A character like this has an easier time navigating the upper echelons of society and can ask for favors of other powerful nobles, they may be able to dodge some crimes by swing their title at the face of justice. But be warned! Many believe nobility to be a divine right, but a king can strip you down of any privilege, and being in a position of nobility does not mean nobles immediately like you or will capitulate to you, also care for your rank."
+  ],
+  "Photographic Memory": [
+    36,
+    "2 Levels: Ability to recall images, sounds, or objects with high precision. Tests to acquire or recall knowledge cannot be hard for this character. The character also gains +1 Perception. The character remembers everything they have seen or heard, even if they did not recognize its importance at the time. They might recall a stranger on the street or a conversation they overheard by chance. The character gains a 5% bonus on tests involving skills that are not innate."
+  ],
+  "Reputation": [
+    36,
+    "There is a fundamental difference between Fame and Reputation: a character with Fame is often recognized by the population, as it is a momentary element of prominence in the media or in social nuclei. However, a character with Reputation once had his time of fame, but ended up keeping it to the present and people may come to remember his period of glory in the past. It’s almost like being a legend yourself. 1 Level: Your name was once famous. You’ve had your prime. Today, however, there are few who know about it. For every person you meet, you have a 20% chance of them getting to know you. 2 Levels: Your name was synonymous with terror, revolution, or feats of honor. Their acts may even be mentioned in songs of some bards. For every person you meet, you have a 50% chance of them getting to know you. 3 Levels: Your name is central to society iconography. Your actions were responsible in some part for the current state of society in much of the world. The character has gained international fame due to his decisive participation in the story and even intelligent monsters and distant races can recognize his name. Biographies are written about you, invitations to the most varied events arrive at you, several young adventurers come for guidance, your name is always used preceded by \"Master\" and \"Great\". With every person you meet, you have a 90% chance of them knowing you."
+  ],
+  "Shadow Network": [
+    37,
+    "The character has access to a network of informants and operatives, providing intelligence and resources. It is important to remember that the people a character is allied have their own lives, so they aren’t available to use on every need may need favors back from a character, they can involve characters inside plots and keeping allies is directly tied to how well liked you are. You must specify where you have connections, are they criminals from the underworld? Are they nobles? Are they on law enforcement? Politicians? You can buy this augment multiple times, each time increasing its level by 1. 1 Level: 1 ally with moderate importance 2 Levels: 2 allies with moderate importance 3 Levels: 1 ally with moderate importance and 1 ally with high importance. 4 Level: 1 ally with moderate importance and 2 ally with high importance."
+  ],
+  "Wealth Inheritance": [
+    37,
+    "Your character inherited a large sum of money in investments from a known source. Provides significant financial resources at the start of the game, you can buy this augment multiple times, each time increasing its level by 1. 1 Level: 100CC monthly 2 Levels: 200CC monthly 3 Levels: 400CC monthly 4 Level: 400CC monthly 5 Level: 800CC monthly 6 Level: 1600CC monthly"
+  ],
+  "Wise": [
+    37,
+    "1 Level: there is a Skill (except Combat Skills) in which your Character knows absolutely everything there is about it. Consider that he has 90% in this Skill, in addition to experience, contacts and knowledge related to this area. Each Character can choose this Augment only once at the start of the game. During the Game, the GM can help the Character in matters related to the chosen Skill, with ideas, suggestions, and the best course of action to take."
+  ],
+  "Ambidexterity": [
+    38,
+    "2 Levels: The Character can handle weapons and instruments using hands with equal efficiency. You can use two melee weapons at the same time if they are small enough for one- handed use. Ambidexterity only affects DEX- based Skills, not AGI; boxing, martial arts, and others do not receive benefits from ambidexterity."
+  ],
+  "Berserker’s Fury": [
+    38,
+    "2 Levels: Rage grants +10% to attacks with the equipped weapon and temporary HP equal to one quarter of the character’s total HP. Increase base CON and STR by 2 while raging. Recalculate their modifiers using the higher scores. For example, a character with STR 16 uses the entry for STR 18. A raging character cannot make defensive checks or actively defend against attacks. 3 Levels: Rage grants +20% to attacks with the equipped weapon and temporary HP equal to half the character’s total HP. Increase base CON and STR by 4 while raging and recalculate their modifiers. A character with STR 16 uses the entry for STR 20. While raging, the character can make skill checks only for simple attacks and movement. They cannot defend against attacks."
+  ],
+  "Enhanced Reflexes": [
+    38,
+    "1 Level: Your character has a lot of training with their own body and reflexes, they have increased reaction speed, improving performance in combat and other time- sensitive situations. At buying this augment, receive 20% improvement to your dodge skill and the character is allowed to use it as it would a weapon defense skill. The character also has a +1 movement for any movement action. 2 Levels: The character receives an extra reaction, following normal reaction rules. 3 Levels: The character also receives an extra action to use on their turn, following normal action rules."
+  ],
+  "Fast Motion": [
+    38,
+    "1 Level: The Character’s Land Speed is faster than the normal of their race by +3. This benefit only applies if they are not wearing armor, wearing light armor or wearing medium armor, and do not have a heavy load."
+  ],
+  "Natural Armor": [
+    38,
+    "2 Levels: The character can withstand blows that would break bones or cut deep into ordinary flesh. Add the character’s numerical Constitution modifier to their Protection Index while they wear no armor."
+  ],
+  "Improved Critical Strike": [
+    38,
+    "1 Level: Successful attack rolls of 01–10 are critical hits. The matching-digit rule still applies. 2 Levels: On a critical hit, roll one extra damage die without adding a modifier to that die. 3 Levels: Successful attack rolls of 01–15 are critical hits. Matching-digit critical failures on 11 through 99 become critical hits, except automatic failures on 96–100."
+  ],
+  "Instinctive Dodge": [
+    38,
+    "1 Level: The Character retains their Agility value on defense even if caught unprepared or hit by an invisible attacker."
+  ],
+  "Lethal Shot": [
+    38,
+    "1 Level: The character can make the decision of subtracting from any ranged attack roll to add to their damage. For every 5% subtracted you can add +1 to your damage roll."
+  ],
+  "Long Shot": [
+    38,
+    "1 Level: The archer is now able to reach a greater distance with his bow, increasing the limit of the bow’s range by AGI modifier * 10 in percentages of the initial bow distance."
+  ],
+  "Pain Resistance": [
+    38,
+    "1 Level: The character has high resistance to pain, no matter how much physical damage he suffers, he will not feel the injuries with the same intensity as other people. The character doesn’t have to make saving throws after reaching 0 HP to keep on fighting, the character also doesn’t receive the negative effects of having negative HP, the character will still die after the necessary amount of damage."
+  ],
+  "Powerful Attack": [
+    39,
+    "1 Level: The character is capable of unleashing exceptionally powerful melee attacks. Before making his attack roll, he can subtract a percentage from all attack rolls and add it to the subsequent damage roll, with each 5% increasing damage by +1 for a singular attack."
+  ],
+  "Preferred Weapon": [
+    39,
+    "1 Level: The Character has spent a good part of his life training with a certain weapon, raising his skill with that weapon to almost unknown levels. Choose one of your weapons: for each level you reach, the archer earns a 5% bonus with it. This bonus does not stack with the limit of Levels that the Character can allocate to a single skill when they level up."
+  ],
+  "Titan Grip": [
+    39,
+    "1 Level: The character holds their weapon with incredible strength making sure they can’t ever be disarmed"
+  ],
+  "Unarmed Attack": [
+    39,
+    "Monks (and some other characters, such as Warriors or Clerics) are highly trained in weaponless combat, which gives them considerable advantages in doing so. Attacks can be either with alternate fists or even with elbows, knees and feet. This means that the Character can even make unarmed attacks with their hands full. 1 Level: 1d6 damage when making an unarmed attack. 2 Levels: 1d6+1 damage when making an unarmed attack. 3 Levels: 1d6+2 damage when making an unarmed attack. 4 Levels: 2d6 damage when making an unarmed attack."
+  ],
+  "Weapon Acuity": [
+    39,
+    "1 Level: A Warrior is very skilled in the use of a weapon type and can benefit from both their DEX and their STR. Choose one, when attacking with it the Warrior can choose to add his DEX modifier to the damage instead of the STR modifier."
+  ],
+  "Weapon Specialization": [
+    39,
+    "X Level: The character gets 2 uses for any weapon specialization skill (the uses recover after each rest) and 1 skill (This augment can be bought as many times as a player may want for a single weapon with cumulative effects). The character learned advanced combat skills for a specific class of weapon, having progressed beyond the basics, offering more sophisticated and potent abilities that can turn the tide of battle. To use these skills, declare their use during a moment where you would be attacking or defending. It doesn’t matter if the attack or defense was successful, the skill is used. Riposte: A defensive skill that allows a character to immediately counterattack. If an enemy fails an attack roll where Riposte was the defensive value in you get a free reaction against that enemy for an attack roll. Whirlwind Assault: Enables a character to perform a rapid series of attacks against an enemy in a single, fluid motion. Performs up to 3 attacks in a single action against the same enemy, the damage dice for each attack must be 1d4 for 1 handed weapons and 1d6 to 2 handed weapons. Cleave: The character applies excessive strength behind an attack, exchanging their attack damage bonus from STR or DEX to hit multiple enemies, the amount of enemies hit is equal to your STR bonus, you roll a second damage dice to define how much damage you can distribute among those extra hits. Vampiric Strike: Attacks drain the life force of enemies, healing the character with each successful hit. (heal 1/4 the damage dealt). Phantom Strike: A high-speed attack that renders the character momentarily intangible, allowing them to bypass physical defenses and strike directly. Shadow Step: Employs your experience in combat to move instantly to a new location within a short range, bypassing obstacles or enemies and not triggering an opportunity attack."
+  ],
+  "Faith Levels": [
+    40,
+    "Levels of Faith express the ultimate power of the Gods through miracles, those are worked using the faithful as a medium. Faith Points represent the capability of a character to bring forth such miracles through devotion to an entity, and they are spent the same way a mage spends MP. Faith Levels are considered an exclusive form of magic, as such any other form of obtaining magic is not permitted to characters that dedicate themselves to faith. The deity defines which Essences the character can use (its domains) and how many Verbs they can use according to its rank: lesser deities grant 1 Verb, average deities 2 and high deities 3 (see the Faith and Patrons chapter). 1 Level: Follower. 1 Faith Point. 2 Levels: Faithful. 2 Faith Points. 3 Levels: Enthusiastic. 4 Faith Points. 4 Levels: Fanatic. 5 Faith Points. Faith Points are recovered following the same rules as other forms of casting magic. Faith Levels are also directly linked to the Character’s devotion and compliance with certain rules, set by the God or Entity to which the Character is devoted. The GM must take the chosen doctrine very seriously because the more Faith Levels the character has, the more dedicated to that religion they must be."
+  ],
+  "Magical Powers": [
+    40,
+    "Through study or natural talent the character learned to manipulate the weave and cast arcane magic. This augment defines how many Magic Points (MP) the character starts with and their Sigil Capacity (their Focus Points), and gives access to the Paths of magic, where the character learns their glyphs. Each time you gain a level, add your casting attribute modifier to your MP pool. No fixed circle limit applies to these spells. A larger pool lets you afford higher circles. 1 Level: You started studying the arcane arts very recently. Start the game with 6 MP and a Sigil Capacity of 2, and open 1 Path. 2 Levels: Possesses some knowledge of magic effects. Start the game with 10 MP and a Sigil Capacity of 3. 3 Levels: Mage. Has been practicing the arcane arts for some time. Start the game with 16 MP and a Sigil Capacity of 5, during a short rest the character recovers double their casting attribute modifier in MP for each hour. 4 Levels: Developed Mage. Start the game with 24 MP and a Sigil Capacity of 7. 5 Levels: They are older characters, with a lot of accumulated power and a lot of knowledge of magic. Start the game with 34 MP and a Sigil Capacity of 9, and can draw from several Paths."
+  ],
+  "Patron": [
+    40,
+    "A patron is a mystical creature the character has aligned themselves with. It can be an angel, a demon, a god or an inter-planar being, as long as that entity can grant power. Your patron provides, within certain limits, certain kinds of magic and spells to be used, but in exchange you must follow their orders however those may be. Once you name your patron you will only have access to the spells under that patron domain, those spells are use limited instead of magic limited, their uses are recovered after a rest, and they must be cast under the circle your patron allows you to. Examples of patrons and their spells are in the Faith and Patrons chapter. If your character already has faith points your patron must be the same entity. 2 Levels: Your patron allows you 4 second circle spells, can cast 1 time. 3 Levels: Your patron allows you 4 second circle spells, can cast 2 times. 4 Levels: Your patron allows you 4 second circle spells (can cast 2 times), 2 third circle spells (can cast 1 time). 5 Levels: Your patron allows you 4 second circle spells (can cast 3 times), 4 third circle spells (can cast 2 times). 6 Levels: Your patron allows you 4 second circle spells (can cast 4 times), 4 third circle spells (can cast 3 times), 2 fourth circle spells (can cast 1 time). 7 Levels: Your patron allows you 4 second circle spells (can cast 4 times), 4 third circle spells (can cast 4 times), 4 fourth circle spells (can cast 1 time). 8 Levels: Your patron allows you 4 second circle spells (can cast 4 times), 4 third circle spells (can cast 4 times), 4 fourth circle spells (can cast 2 times)."
+  ],
+  "Animal Companion": [
+    41,
+    "2 Levels: Either through being in fine tune with nature, through arcane means, or a god’s blessing, your character as an animal companion bound to them, this animal companion cam be summoned again after a long rest. Companions share the life poll of the summoner and are dismissed at half of the summoner’s health, or at 10pts of health if they have more than 20. The summoned animal receives bonus on the character level indicated in its description. An animal companion will have 40 attributes to distribute throughout their 8 possible ones and for each “stage” will get 20 more to distribute. Choose Wolf (+5% Dodge), Black Bear (+2 HP) or Crow (+1 Perception) while alive. See pp. 41–42 for their attacks and upgrades at levels 7 and 14."
+  ],
+  "Arcane Sight": [
+    43,
+    "Level 1: This magical augment grants the bearer the ability to see magical auras and energies invisible to the naked eye. It allows the detection of spells, enchantments, and magical creatures within a specific range. A character with this augment instead of doing a PER check or a MIND check to see if any magic was cast will instead do a MIND check to define exactly what magic was cast. The character already knows a magic was cast and is only defining the type. If the check was to be hard, instead make it normal and if the check was to be normal make it easy"
+  ],
+  "Blood Magic": [
+    43,
+    "During his training and studies the Magician learned to channel his own vital energy and use it as mystical energy to perform his Spells, reduces maximum HP in exchange for extra magic points 1 Level: Convert 1 MAX HP into 1 MP 2 Levels: Convert 1 MAX HP into 2 MP."
+  ],
+  "Elemental Attunement": [
+    43,
+    "1 Level: The character has affinity with a specific element (an Essence glyph), whenever a spell uses that Essence its total cost is reduced by 1 MP (minimum 1)."
+  ],
+  "Extend Magic": [
+    43,
+    "1 Level: The duration of the spell is doubled. However, the spell costs as if it was cast one circle higher."
+  ],
+  "Favorable Environment": [
+    43,
+    "A magician becomes more powerful during a particular time, situation, or periods. During this effect, the caster gains an additional 1D4 on each Spell they perform. Can be bought by any form of casters. 1 Level: Rare, during an eclipse or the equinox. 2 Levels: Uncommon, during a specific month, when it rains or snows. 3 Levels: An environment, an entire season. 4 Levels: Frequent, during the day or at night."
+  ],
+  "Increase Magic Range": [
+    43,
+    "1 Level: Doubles the range of a spell where the character decides to use this augment on, it will cost 1 more MP to cast."
+  ],
+  "Magic Resistance": [
+    43,
+    "The character possesses an unnatural protection against magic. They have a supernatural resistance capable of decreasing the intensity of the effects done against him (this will reduce all magical effects leveraged against the character, even positive ones). Thus, whenever a spell is employed on the character, reduce its effect according to the level of Magic Resistance they have. 2 Levels: 1D resistance. 3 Levels: 2D resistance."
+  ],
+  "Magic Without Somatic Components": [
+    43,
+    "1 Level: Spells can be cast without the need for any somatic components, nobody can see or hear the character casting (as the Veil glyph, without needing to use it). The cost is increased by +2 MP."
+  ],
+  "Maxed Spells": [
+    43,
+    "2 Levels: A maxed spell always does full dice effect (3d4 is always 12, 3d6 is always 18, etc.), and it costs as if it was cast two circles higher. For example, a Fire Bolt (Conjure and Fire in circle 2, Reach in circle 1) costs 7 MP, a Maxed Fire Bolt costs as if Conjure and Fire were in circle 4 and Reach in circle 3, 15 MP, and always deals 12 fire damage. Any spell can be Maxed."
+  ],
+  "Mystic Regeneration": [
+    43,
+    "Level 1: The character’s natural arcane healing is dramatically accelerated, allowing them to recover from spent points and exhaustion at a supernatural pace. Whenever the character would recover a point of Faith or MP instead double it"
+  ],
+  "Spell Echo": [
+    43,
+    "Levels 2: When the character casts a spell, this augment has a chance to trigger an echo of the spell, casting it again without additional cost. Whenever a magic check counts as a critical repeat that spell."
+  ],
+  "Addicted": [
+    44,
+    "-1 Level: the character is addicted to some substance, or a specific drink. Whenever he is near the substance, the GM must demand a MIND Check, if they want to avoid it. For a drunk or drugged character, ALL Tests are Hard."
+  ],
+  "Allergic": [
+    44,
+    "-1 Level: the Character is allergic to something (dust, animal dander, certain perfumes). When they meet this substance, they begin to sneeze incessantly, which impairs his physical actions (the Master can impose penalties according to the type of action he intends to perform)."
+  ],
+  "Bad Reputation": [
+    44,
+    "You are someone famous, but due to your crimes. Basically, it works exactly like the Fame Enhancement, but in a negative way, which makes society consider you a \"bad person\" or a dangerous element, always being under suspicion and disbelief. 1 Level: a few neighborhoods, a small town. 2 Levels: a few small towns, a metropolis. 3 Levels: Some metropolises, a state or region."
+  ],
+  "Bloodthirsty": [
+    44,
+    "-1 Level: when the character enters a battle, it will be until the end. There is no such thing as mercy or surrender, just as he does not accept surrenders, the character himself refuses to give up, preferring to die in combat."
+  ],
+  "Code of Honor": [
+    44,
+    "-1 each code: the character follows some strict code of conduct and can never disobey it, not even if their life depends on it. There are many codes of honor, your character can choose multiple; each code of honor must be properly described and will always be followed."
+  ],
+  "Compulsive Behavior": [
+    45,
+    "-1 Level: the character feels an uncontrollable need to do a certain task. It is a nervous tic, which the character repeats compulsively without them realizing (cleaning their gun, washing their hands, winking their eye, pronouncing the word \"right\" at the end of each sentence, calling everyone uncle/aunt, etc.). -2 Levels: the character has some kind of mania. It can be any action, but it must take a non-ordinary amount of time or effort, like going to a certain place, acting a certain way. The character feels compelled to perform this mania with frequency. The GM can use this to lure or ambush the character or to remove the character from a specific sequence."
+  ],
+  "Cowardice": [
+    45,
+    "-1 Level: your character has a very keen sense of survival, far beyond the comprehension of their companions. This leads them to take extreme actions to stay alive, such as running away or hiding at the slightest sign of danger. Therefore, the Character will never get involved in situations that offer a great deal of risk. Even if you want to, you’ll only be able to put your safety aside if you succeed in a MIND Test."
+  ],
+  "Curiosity": [
+    45,
+    "-1 Level: your curiosity is much greater than your judgment, and every time something catches your attention, the Character will be compelled to investigate it as soon as possible. You must perform a MIND Test, so you don’t abandon everything you’re doing and follow this mysterious clue."
+  ],
+  "Cursed Weapon or Amulet": [
+    45,
+    "The player defines the cursed item. It must always be used and cannot be repaired. Only an appropriate mitigating augment acquired during advancement can remove this detriment. -1 Level: The Character possesses a cursed object that generates minor misfortunes, this can also take the form of a cursed weapon (-1 damage/-5% to attack and defense). -2 Levels: The Character possesses a cursed object that generates misfortunes, this can also take the form of a cursed weapon (-2 damage, -10% to attack and defense). -3 Levels: The Character possesses a cursed object that generates great misfortunes, this can also take the form of a cursed weapon (-3 damage, -15% to attack and defense)."
+  ],
+  "Disgusting Habits": [
+    45,
+    "-1 Level: You have some involuntary habits that shock and disgust people, such as: spitting, scratching your genitals, not showering, etc. All CHA based tests have a - 20% modifier."
+  ],
+  "Dishonored Family or Mentor": [
+    45,
+    "-1 Level: Your ancestors or your masters committed terrible crimes in the past, and you still pay for it. The Character carries this bad reputation with them for having been apprenticed to a disgraced mentor or being part of a family that everyone despises, receiving cold and suspicious treatment even from those who once thought they were a good person."
+  ],
+  "Distraction": [
+    45,
+    "-1 Level: the character can’t concentrate on anything. All MIND Tests to focus on are Hard. A character with Distraction cannot purchase execute actions that require focus (Multiple actions or turns to be executed)."
+  ],
+  "Sworn Enemy": [
+    45,
+    "-1 Level each: the character poses a danger to someone, or someone wants them dead for some reason. Your enemy will always be much stronger than you, and if you beat him, he will be replaced by an even stronger one. The GM must create enemies and use them as NPCs during the adventures."
+  ],
+  "Fanatical": [
+    45,
+    "-2 Levels: Your life is devoted to some specific goal. The Character incessantly pursues this goal, and all their actions are guided by it. Their entire life is governed by this cause, and nothing will make them give it up, they believe it to be worth any sacrifice. It could be religious fanaticism, fervent nationalism, the relentless pursuit of a legendary artifact, a personal vendetta."
+  ],
+  "Fury": [
+    46,
+    "-2 Levels: if the Character receives a high amount of physical damage in a single attack (more than 5 points of damage), he must make a MIND Check so as not to enter a state of blind rage. In this state, the Character loses track of his actions, unconsciously attacking EVERYONE who stands in his way, whether allies or enemies. It gains +30% bonus to attacks and +3 damage (in addition to receiving the perks equivalent to the Pain Resistance Upgrade) and will stay that way for 2d10 rounds."
+  ],
+  "Gallant": [
+    46,
+    "-1 Level: Your character is a born seducer (or at least tries to be one). They have a weakness for whoever they are sexually attracted to, never passing up the chance to win a new \"trophy\". Take a MIND Test to resist the opportunity to try to win a lover."
+  ],
+  "Gluttony": [
+    46,
+    "-1 Level: The Character is something out of the normal, eats twice or three times as much as normal. The character tries to find time for a snack on the most unusual occasions. The character must never be out of food, or they will abandon whatever they are doing to search for it unless you pass a MIND test. If a character eats during a fight, they lose an action eating, the character will always eat if they aren’t in direct danger."
+  ],
+  "Greed": [
+    46,
+    "-1 Level: The character is envious of everything that others have and they don’t. Their greed always drives them to want more and more. To get everything they want, the Character will not measure consequences and any acts are justifiable to satisfy their greed."
+  ],
+  "Heavy Sleeper": [
+    46,
+    "-1 Level: The character sleeps like stone. They always miss the time, will hardly be woken up by noises (even the loudest ones) and easily fall asleep if they are tired. PER checks to see if the character awakens will always be Difficult."
+  ],
+  "Inferiority Complex": [
+    46,
+    "-1 Level: the Character always feels inferior to everyone, no matter how strong or skilled they are. This prevents them from being confrontational to anyone since they already believe that they aren’t capable of any feat of worth. To perform any type of actions against another character or NPC, you must succeed on a MIND Test. The character will always think they are inferior, no amount of success can change that."
+  ],
+  "Intolerance": [
+    46,
+    "-1 Level: The character can’t ever tolerate a given situation (Children spray-painting a wall, a fight happening, animals, smokers, etc), whenever that is seen by the character they will stop whatever they are doing to intervene even if that breaks up in a fight. The GM may ask for a MIND check to see if the character can resist."
+  ],
+  "Kleptomaniac": [
+    46,
+    "-2 Levels: your character NEEDS to steal something from everywhere they visit. It is usually something small and that the character doesn’t even need. It’s an impulse control disorder, and the person stealing often regrets it immensely after it’s over. The character must make a MIND test to see if they can resist the temptation of stealing and if they can’t, also make a MIND check to see if they can resist coming clean about stealing."
+  ],
+  "Magic Restriction": [
+    46,
+    "On certain situation the Character is unable to use their arcane powers. -1 Level: An unusual occasion (during a specific month, when it rains). -2 Levels: A common occasion (when the moon is out in specific phase, a day of the week). -3 Levels: a frequent occasion (during the day or at night)."
+  ],
+  "Megalomaniac": [
+    46,
+    "-1 Level: A character with the \"Megalomaniac\" detriment is convinced of their superiority and right to rule or lead, often disregarding the ideas, feelings, and well-being of others. They may pursue power at any cost, believing that the ends justify the means. This belief system can drive them to undertake grandiose projects, manipulate those around them, and even betray allies if it serves their ambitions. The character must always make a MIND test when they are contested. Any CHA test that is undertaken where the character has to be humble is considered hard, if the test was already hard then it is impossible."
+  ],
+  "Mood": [
+    47,
+    "-1 Level: the character is always in a bad mood, irritable, angry, nervous. When someone talks to the character, they can only respond rudely. All CHA Tests become more Difficult."
+  ],
+  "Pacifist": [
+    47,
+    "The character is a pacifist, this can take many different levels and must be explained in the character background. -1 Level: The character always shows mercy and will never kill an opponent. -2 Levels: The character always avoids fights and will absolutely disengage or run from a fight unless cornered. - 3 Levels: The character never fights and if they can’t avoid a confrontation they will never attack, they will only defend themselves."
+  ],
+  "Phobia": [
+    47,
+    "-1 Level: The character has an extreme fear of something and when they are near the object of their fear, they must make a MIND Test. If they fail every test they do while in proximity will be hard. In the event of a critical failure, you simply go into despair and flee immediately. -2 Levels: The fear the character feels is so intense they can’t deal with the situation, do a MIND test whenever in proximity of the object of fear, if you fail the character will be paralyzed in pure terror and will not react or resist to anything, if you pass the character will immediately flee."
+  ],
+  "Handicapped": [
+    47,
+    "-1 Level: You have a minor disability (partial blindness, low movements in a hand or arm, speech impairment, etc.), any skill check related to your disability will be harder by one level (an easy test becomes normal, a normal test becomes hard). -2 Levels: You are disabled (being completely blind or missing a limb). All Attribute Checks related to your disability are considered Hard. -3 Levels: Your disability is severe and greatly harms your life. You may be a paraplegic, be deaf-mute, or have no arms. You can’t perform certain feats related to your disability, such as walking, listening, or talking."
+  ],
+  "Shyness": [
+    47,
+    "-1 Level: The character is extremely shy, they will never express their opinions unless prompted, won’t initiate conversations unless it is absolutely necessary, will not be able to communicate with anyone that they may be attracted to. For a character with Shyness, all CHA Checks are considered Hard."
+  ],
+  "Soft Hearted": [
+    47,
+    "-1 Level: You believe no one deserves to suffer. You always answer a call for help, try to save innocent people and donate when asked. Everyone deserves a second chance, even an enemy. You cannot deliberately kill someone for a first offense or let anyone else do so."
+  ],
+  "Stubbornness": [
+    47,
+    "-1 Level: Once you choose a course of action, you stick to it despite evidence, sound advice or pleas from your companions. You may go to dangerous lengths to force the issue, even attacking an ally or deliberately drawing the enemy’s attention."
+  ],
+  "Weak Will": [
+    47,
+    "-1 Level: You quickly abandon tasks that seem too difficult. Others find it easy to manipulate or control you. Take a −20% penalty on all MIND checks."
+  ]
+}

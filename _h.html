@@ -1,0 +1,91 @@
+<!doctype html>
+<html><body style="margin:0;background:#fff">
+<iframe id="f" src="./dist/index.html" style="width:1280px;height:1500px;border:0"></iframe>
+<pre id="out" style="display:none"></pre>
+<script>
+const errs=[];
+const out=document.getElementById('out');
+const f=document.getElementById('f');
+f.addEventListener('load',()=>{
+  const w=f.contentWindow, d=w.document;
+  w.addEventListener('error',e=>errs.push('ERR '+e.message));
+  w.addEventListener('unhandledrejection',e=>errs.push('REJ '+e.reason));
+  const q=s=>d.querySelector(s);
+  const click=s=>{const el=q(s); if(!el){errs.push('MISSING '+s);return false} el.click(); return true;};
+  const set=(s,v)=>{const el=q(s); if(!el){errs.push('MISSING '+s);return false} el.value=v; el.dispatchEvent(new w.Event('change',{bubbles:true})); return true;};
+  const check=where=>{const t=d.body.innerText; const m=t.match(/.{0,30}(NaN|undefined|Infinity|\[object).{0,30}/); if(m) errs.push('BADTEXT '+where+' :: '+m[0].replace(/\s+/g,' '));};
+  setTimeout(()=>{
+    const hash=location.hash;
+    if(hash.includes('grant')){
+      click('[data-act="view-character"]');
+      set('[data-char="ancestry"]','Orc');
+      set('[data-char="pick"][data-key="parent"]','Human');
+      set('[data-char="pick"][data-key="level"]','6');
+      const r=q('input[data-key="tribe"][value="Berserkers"]'); if(r) r.click();
+      set('[data-char="pick"][data-key="weapon"]','Greatsword');
+      set('[data-char="pick"][data-key="Berserkers"]','Greatsword');
+      click('[data-chapter="4"]');
+      out.textContent='GRANT '+JSON.stringify(errs);
+      out.style.display='block';
+      document.title='GRANT';
+      return;
+    }
+    if(hash.includes('shot=')){
+      const n=Number(hash.split('shot=')[1]);
+      click('[data-act="view-character"]');
+      if(n>=1){ set('[data-char="ancestry"]','Elf'); set('[data-char="pick"][data-key="parent"]','Human'); set('[data-char="pick"][data-key="level"]','6'); }
+      if(n>=2){ const r=q('input[data-key="tribe"][value="Woodland"]'); if(r) r.click(); }
+      if(n>=3){ set('[data-char="pick"][data-key="weapon"]','Longsword'); set('[data-char="pick"][data-key="armor"]','Leather armor'); set('[data-char="pick"][data-key="shield"]','Buckler'); }
+      click('[data-chapter="'+n+'"]');
+      out.textContent='SHOT '+n+' errs='+JSON.stringify(errs);
+      out.style.display='block';
+      document.title='SHOT '+n;
+      return;
+    }
+    click('[data-act="view-character"]');
+    check('origins');
+    const ancestries=['Human','Dwarf','Elf','Halfling','Orc'];
+    for(const a of ancestries){
+      for(const b of ancestries){
+        if(a===b) continue;
+        set('[data-char="ancestry"]',a);
+        set('[data-char="pick"][data-key="parent"]',b);
+        set('[data-char="pick"][data-key="level"]','6');
+        for(const t of Array.from(d.querySelectorAll('input[data-key="tribe"]'))){ t.click(); check(a+'+'+b+'/'+t.value); }
+        check(a+'+'+b);
+      }
+      set('[data-char="ancestry"]',a);
+      set('[data-char="pick"][data-key="parent"]','');
+      set('[data-char="pick"][data-key="level"]','20');
+      check(a+' solo');
+    }
+    set('[data-char="ancestry"]','Halfling');
+    set('[data-char="pick"][data-key="level"]','20');
+    for(const t of Array.from(d.querySelectorAll('input[data-key="tribe"]'))){ t.click(); }
+    const weapons=Array.from(q('[data-key="weapon"]').options).map(o=>o.value);
+    for(const wp of weapons){ set('[data-char="pick"][data-key="weapon"]',wp); check('weapon '+wp); }
+    const armors=Array.from(q('[data-key="armor"]').options).map(o=>o.value);
+    for(const ar of armors){ set('[data-char="pick"][data-key="armor"]',ar); }
+    const shields=Array.from(q('[data-key="shield"]').options).map(o=>o.value);
+    for(const sh of shields){ set('[data-char="pick"][data-key="shield"]',sh); }
+    check('gear');
+    for(let i=0;i<6;i++){ click('[data-chapter="'+i+'"]'); check('chapter '+i); }
+    set('[data-char="augments"][data-key="Magical Powers"]','3');
+    set('[data-char="augments"][data-key="Enhanced Reflexes"]','3');
+    set('[data-char="detriments"][data-key="Weak Will"]','1');
+    check('augments');
+    click('[data-chapter="4"]');
+    const vitals=d.body.innerText.split('\n').filter(l=>l.trim()).join(' | ');
+    set('input[data-char="attribute"][data-key="INT"]','14');
+    click('[data-act="use-character"]');
+    click('[data-glyph="fire"]');
+    check('spell after handoff');
+    const sheet=d.querySelector('#sheet');
+    const txt=(sheet?sheet.innerText:'NO SHEET').replace(/\s+/g,' ');
+    out.textContent='ERRS '+JSON.stringify(errs)+'\n\nVITALS '+vitals.slice(0,2500)+'\n\nSHEET '+txt.slice(0,1200);
+    out.style.display='block';
+    document.title=errs.length?'FAIL':'OK';
+  },400);
+});
+</script>
+</body></html>

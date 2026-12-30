@@ -1,0 +1,314 @@
+{
+  "Dagger": [
+    "Knife",
+    1,
+    "Light",
+    "1d4 cutting",
+    12,
+    0.3
+  ],
+  "Sickle": [
+    "Knife",
+    1,
+    "Light",
+    "1d4 cutting",
+    8,
+    0.6
+  ],
+  "Short sword": [
+    "Swordsmanship",
+    1,
+    "Light",
+    "1d6 cutting",
+    38,
+    0.9
+  ],
+  "Rapier": [
+    "Swordsmanship",
+    1,
+    "Light",
+    "1d6 thrusting",
+    52,
+    1.0
+  ],
+  "Longsword": [
+    "Swordsmanship",
+    1,
+    "Light",
+    "1d8 cutting",
+    65,
+    1.5
+  ],
+  "Greatsword": [
+    "Swordsmanship · two hand",
+    2,
+    "Heavy",
+    "2d6 cutting",
+    110,
+    3.0
+  ],
+  "Hatchet": [
+    "Axes · one hand",
+    1,
+    "Light",
+    "1d6 cutting",
+    23,
+    0.8
+  ],
+  "Battleaxe": [
+    "Axes · one hand",
+    1,
+    "Light",
+    "1d8 cutting",
+    56,
+    1.8
+  ],
+  "Greataxe": [
+    "Axes · two hand",
+    2,
+    "Heavy",
+    "1d12 cutting",
+    78,
+    3.5
+  ],
+  "Club": [
+    "Clubs and Maces",
+    1,
+    "Heavy",
+    "1d4 impact",
+    6,
+    1.0
+  ],
+  "Mace": [
+    "Clubs and Maces",
+    1,
+    "Heavy",
+    "1d6 impact",
+    32,
+    1.6
+  ],
+  "War hammer": [
+    "Hammers",
+    1,
+    "Heavy",
+    "1d6 impact",
+    42,
+    1.5
+  ],
+  "Maul": [
+    "Hammers · two hand",
+    2,
+    "Heavy",
+    "1d10 impact",
+    76,
+    4.0
+  ],
+  "Flail": [
+    "Flail",
+    1,
+    "Light",
+    "1d6 impact",
+    35,
+    1.8
+  ],
+  "Whip": [
+    "Whip",
+    1,
+    "Light",
+    "1d4 cutting",
+    14,
+    0.5
+  ],
+  "Staff": [
+    "Staff",
+    2,
+    "Light",
+    "1d6 impact",
+    9,
+    1.0
+  ],
+  "Spear": [
+    "Lances, Spears and Pikes",
+    1,
+    "Light",
+    "1d6 thrusting",
+    21,
+    1.5
+  ],
+  "Pike": [
+    "Lances, Spears and Pikes",
+    2,
+    "Heavy",
+    "1d10 thrusting",
+    48,
+    4.0
+  ],
+  "Lance": [
+    "Lances, Spears and Pikes",
+    1,
+    "Heavy",
+    "1d8 thrusting",
+    64,
+    3.5
+  ],
+  "Halberd": [
+    "Polearm",
+    2,
+    "Heavy",
+    "1d10 cutting",
+    63,
+    3.0
+  ],
+  "Sling": [
+    "Throwing",
+    1,
+    "Light",
+    "1d4 impact · 30 m",
+    7,
+    0.1
+  ],
+  "Throwing knife": [
+    "Throwing",
+    1,
+    "Light",
+    "1d4 cutting · 10 m",
+    6,
+    0.15
+  ],
+  "Javelin": [
+    "Throwing",
+    1,
+    "Light",
+    "1d6 thrusting · 20 m",
+    10,
+    1.0
+  ],
+  "Shortbow": [
+    "Bows",
+    2,
+    "Light",
+    "1d6 thrusting · 45 m",
+    60,
+    0.8
+  ],
+  "Longbow": [
+    "Bows",
+    2,
+    "Light",
+    "1d8 thrusting · 80 m",
+    120,
+    1.2
+  ],
+  "Light crossbow": [
+    "Crossbows",
+    2,
+    "—",
+    "2d4 thrusting · 55 m",
+    90,
+    2.0
+  ],
+  "Heavy crossbow": [
+    "Crossbows",
+    2,
+    "—",
+    "2d6 thrusting · 90 m",
+    145,
+    4.5
+  ],
+  "Pistol": [
+    "Handgun Expertise",
+    1,
+    "—",
+    "1d10 thrusting · 35 m",
+    165,
+    1.0
+  ],
+  "Hunting rifle": [
+    "Rifle Expertise",
+    2,
+    "—",
+    "2d6 thrusting · 120 m",
+    265,
+    4.0
+  ],
+  "Punch dagger": [
+    "Knife",
+    1,
+    "Light",
+    "1d4 thrusting",
+    16,
+    0.3
+  ],
+  "Silver dagger": [
+    "Knife",
+    1,
+    "Light",
+    "1d4 cutting",
+    60,
+    0.3
+  ],
+  "Scimitar": [
+    "Swordsmanship",
+    1,
+    "Light",
+    "1d6 cutting",
+    42,
+    1.1
+  ],
+  "Bastard sword": [
+    "Swordsmanship · two hand",
+    2,
+    "Heavy",
+    "1d10 cutting",
+    80,
+    2.2
+  ],
+  "Great club": [
+    "Clubs and Maces · two hand",
+    2,
+    "Heavy",
+    "1d8 impact",
+    18,
+    3.0
+  ],
+  "War pick": [
+    "Hammers",
+    1,
+    "Heavy",
+    "1d6 thrusting",
+    44,
+    1.4
+  ],
+  "Glaive": [
+    "Polearm",
+    2,
+    "Heavy",
+    "1d10 cutting",
+    59,
+    3.2
+  ],
+  "Throwing axe": [
+    "Throwing",
+    1,
+    "Light",
+    "1d6 cutting",
+    15,
+    0.7
+  ],
+  "Dart": [
+    "Throwing",
+    1,
+    "Light",
+    "1d4 thrusting",
+    3,
+    0.08
+  ],
+  "Hand crossbow": [
+    "Crossbows",
+    1,
+    "—",
+    "1d6 thrusting",
+    78,
+    1.2
+  ]
+}

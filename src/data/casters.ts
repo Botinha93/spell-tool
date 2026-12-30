@@ -49,5 +49,5 @@ export const CASTER_RANKS: CasterRank[] = [
 ];
 
 export const MAX_CIRCLE = 7;
-export const MAX_MP = 99;
-export const MAX_FP = 12;
+export const MAX_MP = 250;
+export const MAX_FP = 30;

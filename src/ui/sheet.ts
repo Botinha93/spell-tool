@@ -47,7 +47,7 @@ function sigilMeter(ev: Evaluation, state: AppState): string {
     </div>`;
 }
 
-function actionMeter(ev: Evaluation): string {
+function actionMeter(ev: Evaluation, turn?:number): string {
   const c = ev.casting;
   const parts = [`1 base`, c.shapingCount > 0 ? `+ ${c.shapingCount} Shaping` : ''];
   if (c.hastenReduction > 0) parts.push(`− ${c.hastenReduction} Hasten`);
@@ -58,6 +58,7 @@ function actionMeter(ev: Evaluation): string {
         <span class="meter-label">Casting time</span>
         <span class="meter-value">${ev.actions} <em>action${ev.actions === 1 ? '' : 's'}</em></span>
       </div>
+      ${turn&&ev.glyphCount?`<p class="meter-foot">${turn} actions per turn · ${ev.actions<=turn?(turn-ev.actions)+' left after casting':(ev.actions-turn)+' more than one turn allows'}</p>`:''}
       <p class="meter-foot">${parts.filter(Boolean).join(' ')} · ${escapeHtml(c.modeNote)}</p>
     </div>`;
 }
@@ -161,7 +162,7 @@ function breakdown(ev: Evaluation, state: AppState): string {
 }
 
 /** The right-hand effect sheet: everything the rules have to say about the weave. */
-export function renderSheet(ev: Evaluation, state: AppState): string {
+export function renderSheet(ev: Evaluation, state: AppState, turn?:number): string {
   const selected = state.placed.find((p) => p.uid === state.selectedUid);
   const selectedNote = selected
     ? `<p class="sheet-note">Selected glyph in circle ${roman(selected.circle)} — use ↑/↓ to move it between circles, Delete to remove it, or drag it across rings.</p>`
@@ -180,7 +181,7 @@ export function renderSheet(ev: Evaluation, state: AppState): string {
     <div class="meters">
       ${mpMeter(ev, state)}
       ${sigilMeter(ev, state)}
-      ${actionMeter(ev)}
+      ${actionMeter(ev,turn)}
     </div>
 
     <div class="damage-wrap">${damageBlock(ev)}${fusionRow(ev)}</div>
