@@ -11,6 +11,7 @@ import { renderLibrary, renderLibraryList } from './ui/library';
 import { renderPalette } from './ui/palette';
 import { renderSheet } from './ui/sheet';
 import { spellText } from './ui/share';
+import { renderGlyphTip } from './ui/tooltip';
 import {
   clampInt,
   casterForRank,
@@ -38,6 +39,65 @@ function toast(message: string): void {
   toastHost.appendChild(node);
   window.setTimeout(() => node.classList.add('is-out'), 2200);
   window.setTimeout(() => node.remove(), 2600);
+}
+
+/* ------------------------------------------------------- glyph hover cards */
+
+/**
+ * One floating card for every glyph on screen: the palette, the tokens on the
+ * disc and the rows of the cost breakdown all carry `data-tip` /
+ * `data-tip-circle`, and the card is filled from those two attributes. The
+ * host lives on <body> so it survives the innerHTML re-render of the app.
+ */
+const tipHost = document.createElement('div');
+tipHost.className = 'glyph-tip';
+tipHost.id = 'glyph-tip';
+tipHost.setAttribute('role', 'tooltip');
+document.body.appendChild(tipHost);
+
+let tipAnchor: Element | null = null;
+let tipKey = '';
+
+function placeTip(anchor: Element): void {
+  const r = anchor.getBoundingClientRect();
+  const pad = 10;
+  const w = tipHost.offsetWidth;
+  const h = tipHost.offsetHeight;
+  let left = r.right + pad;
+  if (left + w > window.innerWidth - pad) left = r.left - w - pad;
+  if (left < pad) left = Math.max(pad, Math.min(window.innerWidth - w - pad, r.left));
+  const top = Math.max(pad, Math.min(r.top + r.height / 2 - h / 2, window.innerHeight - h - pad));
+  tipHost.style.left = `${Math.round(left)}px`;
+  tipHost.style.top = `${Math.round(top)}px`;
+}
+
+function showTip(anchor: Element): void {
+  if (drag) return;
+  const id = anchor.getAttribute('data-tip') ?? '';
+  const circle = clampInt(Number(anchor.getAttribute('data-tip-circle') ?? 1), 1, GEO.rings);
+  if (!GLYPH_MAP[id]) return;
+  const key = `${id}:${circle}`;
+  if (tipAnchor !== anchor || tipKey !== key) {
+    tipHost.innerHTML = renderGlyphTip(id, circle);
+    if (tipAnchor && tipAnchor !== anchor) tipAnchor.removeAttribute('aria-describedby');
+    tipAnchor = anchor;
+    tipKey = key;
+    anchor.setAttribute('aria-describedby', 'glyph-tip');
+  }
+  tipHost.classList.add('is-on');
+  placeTip(anchor);
+}
+
+function hideTip(): void {
+  if (!tipAnchor) return;
+  tipAnchor.removeAttribute('aria-describedby');
+  tipAnchor = null;
+  tipKey = '';
+  tipHost.classList.remove('is-on');
+}
+
+function tipTarget(node: EventTarget | null): Element | null {
+  return node instanceof Element ? node.closest('[data-tip]') : null;
 }
 
 const evaluate = (): Evaluation => evaluateSpell(state.placed, state.caster);
@@ -114,6 +174,7 @@ function picker(): string {
 
 function render(): void {
   const ev = evaluate();
+  hideTip();
   app.innerHTML = `
     <div class="app">
       ${topbar()}
@@ -447,6 +508,33 @@ app.addEventListener('drop', (event) => {
 
 app.addEventListener('dragend', () => clearRingHighlight());
 
+/* hover and focus cards */
+
+app.addEventListener('pointerover', (event) => {
+  const anchor = tipTarget(event.target);
+  if (anchor) showTip(anchor);
+});
+
+app.addEventListener('pointerout', (event) => {
+  const anchor = tipTarget(event.target);
+  if (!anchor) return;
+  const next = event.relatedTarget;
+  if (next instanceof Node && anchor.contains(next)) return;
+  if (tipAnchor === anchor) hideTip();
+});
+
+app.addEventListener('focusin', (event) => {
+  const anchor = tipTarget(event.target);
+  if (anchor) showTip(anchor);
+});
+
+app.addEventListener('focusout', (event) => {
+  const anchor = tipTarget(event.target);
+  if (anchor && tipAnchor === anchor) hideTip();
+});
+
+window.addEventListener('scroll', hideTip, true);
+
 /* drag a placed glyph between rings */
 
 interface DragState {
@@ -463,6 +551,7 @@ let drag: DragState | null = null;
 
 app.addEventListener('pointerdown', (event) => {
   if (event.button !== 0) return;
+  hideTip();
   const target = event.target;
   if (!(target instanceof Element)) return;
   const token = target.closest<SVGGElement>('.token');

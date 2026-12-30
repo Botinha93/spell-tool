@@ -445,6 +445,7 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
 
   const actions = afterHasten + modeActions;
   const casting: CastingMath = {
+    mode: caster.mode,
     baseActions,
     shapingCount,
     hastenReduction,

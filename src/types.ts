@@ -81,6 +81,8 @@ export interface BreakdownRow {
 }
 
 export interface CastingMath {
+  /** Which casting mode the numbers were worked out for. */
+  mode: CastMode;
   /** 1 base action + 1 per Shaping glyph. */
   baseActions: number;
   shapingCount: number;

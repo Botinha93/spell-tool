@@ -1,5 +1,7 @@
 import { PRESET_SPELLS } from '../data/presets';
 import { GLYPH_MAP } from '../data/glyphs';
+import { describeSpellShort } from '../engine/describe';
+import { evaluateSpell } from '../engine/evaluate';
 import { roman } from '../engine/scaling';
 import type { PresetSpell, SavedSpell } from '../types';
 import type { AppState } from './state';
@@ -38,6 +40,8 @@ function savedCard(saved: SavedSpell): string {
   const glyphs = saved.placed
     .map((p) => `${GLYPH_MAP[p.id]?.name ?? p.id} ${roman(p.circle)}`)
     .join(' · ');
+  const ev = evaluateSpell(saved.placed, { rank: 0, ...saved.caster });
+  const prose = describeSpellShort(ev);
   return `
     <div class="preset preset-saved">
       <button class="preset-body" data-saved="${saved.id}">
@@ -46,6 +50,7 @@ function savedCard(saved: SavedSpell): string {
           <span class="preset-mp">${saved.caster.mpPool} MP pool</span>
         </span>
         <span class="preset-glyphs">${escapeHtml(glyphs || 'no glyphs')}</span>
+        <span class="preset-effect">${escapeHtml(prose)}</span>
       </button>
       <button class="preset-delete" data-delete-saved="${saved.id}" title="Delete saved weave">✕</button>
     </div>`;

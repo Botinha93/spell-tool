@@ -953,6 +953,22 @@ em {
   gap: 0.3rem;
 }
 
+/* the prose reading of the weave */
+
+.spell-prose {
+  margin: 0 0 0.1rem;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  background: rgba(255, 253, 245, 0.62);
+  border-left: 3px solid var(--gold-deep);
+  border-radius: 0 10px 10px 0;
+}
+
+
 .effect {
   display: grid;
   grid-template-columns: minmax(84px, auto) 1fr;
@@ -1469,6 +1485,143 @@ button.preset:hover,
     opacity: 0;
     transform: translateY(10px);
   }
+}
+
+/* ------------------------------------------------------- glyph hover cards */
+
+.glyph-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: min(310px, calc(100vw - 20px));
+  padding: 0.6rem 0.75rem 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(255, 246, 226, 0.93), rgba(255, 246, 226, 0.93)),
+    url('./assets/textures/paper.jpg');
+  background-size: cover;
+  border: 1px solid var(--gold-deep);
+  border-radius: 12px;
+  box-shadow: 0 16px 34px rgba(9, 22, 27, 0.32), 0 0 0 1px rgba(255, 253, 245, 0.6) inset;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  pointer-events: none;
+}
+
+.glyph-tip.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tip-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tip-art {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--glyph-colour, var(--gold-deep));
+  background: rgba(255, 253, 245, 0.9);
+}
+
+.tip-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tip-name {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.tip-kind {
+  font-family: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.tip-cost {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+  white-space: nowrap;
+}
+
+.tip-cost em {
+  font-family: var(--body);
+  font-size: 0.68rem;
+  font-style: normal;
+  color: var(--ink-faint);
+}
+
+.tip-at {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin: 0.55rem 0 0.4rem;
+  padding: 0.3rem 0.5rem;
+  font-weight: 500;
+  background: rgba(229, 173, 87, 0.2);
+  border-left: 3px solid var(--gold-deep);
+  border-radius: 0 7px 7px 0;
+}
+
+.tip-at b {
+  font-family: var(--accent);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tip-at em {
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+
+.tip-base,
+.tip-lore {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.tip-base b {
+  margin-right: 0.3rem;
+  font-family: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.tip-lore {
+  margin-top: 0.4rem;
+  padding-top: 0.35rem;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-faint);
+  border-top: 1px dashed rgba(189, 137, 67, 0.45);
 }
 
 /* -------------------------------------------------------------- responsive */

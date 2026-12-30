@@ -8,9 +8,9 @@ const ORDER: GlyphKind[] = ['verb', 'essence', 'shaping'];
 
 function button(glyph: (typeof GLYPHS)[number], state: AppState): string {
   const price = glyph.cost * state.activeCircle;
-  const tip = `${glyph.name} — base cost ${glyph.cost} MP, so ${price} MP in circle ${roman(state.activeCircle)}.\nCircle I: ${glyph.circle1}\n${glyph.lore}`;
   return `
-    <button class="glyph-btn" data-glyph="${glyph.id}" draggable="true" title="${escapeAttr(tip)}"
+    <button class="glyph-btn" data-glyph="${glyph.id}" draggable="true"
+            data-tip="${glyph.id}" data-tip-circle="${state.activeCircle}"
             style="--glyph-colour:${glyph.color}">
       <img class="glyph-btn-art" src="${glyphUrl(glyph.id)}" alt="" draggable="false">
       <span class="glyph-btn-text">
@@ -18,14 +18,6 @@ function button(glyph: (typeof GLYPHS)[number], state: AppState): string {
         <span class="glyph-btn-cost">${glyph.cost} MP × ${roman(state.activeCircle)} = ${price}</span>
       </span>
     </button>`;
-}
-
-export function escapeAttr(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
 }
 
 export function escapeHtml(text: string): string {

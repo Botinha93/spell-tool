@@ -1,3 +1,4 @@
+import { describeSpell } from '../engine/describe';
 import { roman } from '../engine/scaling';
 import type { Evaluation } from '../types';
 import type { AppState } from './state';
@@ -20,6 +21,8 @@ export function spellText(ev: Evaluation, state: AppState): string {
   lines.push(`${ev.totalCost} MP of ${state.caster.mpPool} · ${ev.glyphCount} of ${state.caster.sigilCapacity} sigils · ${ev.actions} action${ev.actions === 1 ? '' : 's'} (${mode})`);
   lines.push('');
   lines.push(`Glyphs: ${glyphs || 'none'}`);
+  lines.push('');
+  lines.push(describeSpell(ev));
   if (ev.damage.length > 0) {
     lines.push('');
     lines.push('Damage:');

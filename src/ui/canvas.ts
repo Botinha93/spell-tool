@@ -64,6 +64,8 @@ function tokenMarkup(token: Token, state: AppState, ev: Evaluation): string {
   const price = def.cost * token.placed.circle;
   return `
     <g class="token${selected ? ' is-selected' : ''}" data-uid="${token.placed.uid}"
+       data-tip="${def.id}" data-tip-circle="${token.placed.circle}"
+       aria-label="${def.name} · circle ${roman(token.placed.circle)} · ${price} MP · ×${effectMult(token.placed.circle)} effect"
        transform="translate(${token.x.toFixed(1)} ${token.y.toFixed(1)})">
       <circle class="token-halo" r="${(token.r + 7).toFixed(1)}"></circle>
       <circle class="token-disc" r="${token.r.toFixed(1)}" style="stroke:${def.color}"></circle>
@@ -74,7 +76,6 @@ function tokenMarkup(token: Token, state: AppState, ev: Evaluation): string {
         ? `<text class="token-name" x="${token.labelX.toFixed(1)}" y="1" text-anchor="${token.anchor}">${def.name}</text>
            <text class="token-cost" x="${token.labelX.toFixed(1)}" y="13" text-anchor="${token.anchor}">${price} MP</text>`
         : ''}
-      <title>${def.name} · circle ${roman(token.placed.circle)} · ${price} MP (×${effectMult(token.placed.circle)} effect)</title>
     </g>`;
 }
 

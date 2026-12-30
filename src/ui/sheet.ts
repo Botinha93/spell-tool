@@ -1,3 +1,4 @@
+import { describeSpell } from '../engine/describe';
 import { roman } from '../engine/scaling';
 import type { BreakdownRow, Evaluation } from '../types';
 import type { AppState } from './state';
@@ -131,20 +132,21 @@ function issueRows(ev: Evaluation): string {
 function rowMarkup(row: BreakdownRow, state: AppState): string {
   const selected = state.selectedUid === row.uid;
   return `
-    <li class="row${selected ? ' is-selected' : ''}" data-uid="${row.uid}" style="--glyph-colour:${row.color}">
-      <button class="row-main" data-act="select" data-uid="${row.uid}" title="Select this glyph">
+    <li class="row${selected ? ' is-selected' : ''}" data-uid="${row.uid}" style="--glyph-colour:${row.color}"
+        data-tip="${row.id}" data-tip-circle="${row.circle}">
+      <button class="row-main" data-act="select" data-uid="${row.uid}">
         <span class="row-name">${escapeHtml(row.name)}</span>
         <span class="row-kind">${row.kind}</span>
       </button>
       <span class="row-circle">
-        <button class="step" data-act="down" data-uid="${row.uid}" title="One circle in">−</button>
+        <button class="step" data-act="down" data-uid="${row.uid}" aria-label="One circle in">−</button>
         <b title="Circle">${roman(row.circle)}</b>
-        <button class="step" data-act="up" data-uid="${row.uid}" title="One circle out">+</button>
+        <button class="step" data-act="up" data-uid="${row.uid}" aria-label="One circle out">+</button>
       </span>
       <span class="row-math">${row.baseCost} × ${row.circle} = <b>${row.cost}</b></span>
       <span class="row-mult" title="Effect multiplier">×${row.multiplier}</span>
       ${row.amplified > 0 ? `<span class="row-amp" title="Amplified">+${row.amplified}</span>` : ''}
-      <button class="row-remove" data-act="remove" data-uid="${row.uid}" title="Remove glyph">✕</button>
+      <button class="row-remove" data-act="remove" data-uid="${row.uid}" aria-label="Remove glyph">✕</button>
     </li>`;
 }
 
@@ -182,6 +184,9 @@ export function renderSheet(ev: Evaluation, state: AppState): string {
     </div>
 
     <div class="damage-wrap">${damageBlock(ev)}${fusionRow(ev)}</div>
+
+    <h4 class="sheet-title">In words</h4>
+    <p class="spell-prose">${escapeHtml(describeSpell(ev))}</p>
 
     <h4 class="sheet-title">The effect</h4>
     <div class="effects">${effectRows(ev)}</div>
