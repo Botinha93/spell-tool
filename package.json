@@ -1,0 +1,17 @@
+{
+  "name": "awarus-spell-tool",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AwarUS Weave Forge — build spells out of glyphs and concentric circles.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^7.0.0"
+  }
+}
