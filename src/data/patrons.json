@@ -1,0 +1,146 @@
+{
+  "Belzagoth": [
+    [
+      "Fire Bolt",
+      "Ember Ward",
+      "Cinder Spray",
+      "Mire"
+    ],
+    [
+      "Fireball",
+      "Poison Cloud",
+      "Dread",
+      "Mind Spike"
+    ],
+    [
+      "Lava Burst",
+      "Banish"
+    ]
+  ],
+  "Queen Thessaly": [
+    [
+      "Bolster",
+      "Mend Wounds",
+      "Silence",
+      "Detect Magic"
+    ],
+    [
+      "Charm",
+      "Fog Bank",
+      "Slumber",
+      "Unseen Servant"
+    ],
+    [
+      "Beast Shape",
+      "Entomb"
+    ]
+  ],
+  "Ashar-Kâl": [
+    [
+      "Wind Blade",
+      "Fire Bolt",
+      "Thunderclap",
+      "Detect Magic"
+    ],
+    [
+      "Lightning",
+      "Telekinesis",
+      "Ride the Wind",
+      "Steam Scald"
+    ],
+    [
+      "Counterspell",
+      "Lava Burst"
+    ]
+  ],
+  "Seraph Aurelion": [
+    [
+      "Fire Bolt",
+      "Cleanse",
+      "Mend Wounds",
+      "Ember Ward"
+    ],
+    [
+      "Mage Armor",
+      "Ghost Mantle",
+      "Beacon",
+      "Dispel"
+    ],
+    [
+      "Banish",
+      "Greater Heal"
+    ]
+  ],
+  "Morvain": [
+    [
+      "Spirit Sight",
+      "Bolster",
+      "Frost Shard",
+      "Silence"
+    ],
+    [
+      "Speak with Dead",
+      "Ghost Mantle",
+      "Dread",
+      "Drowning Grip"
+    ],
+    [
+      "Bind Spirit",
+      "Regeneration"
+    ]
+  ],
+  "Vyrmathrax": [
+    [
+      "Fire Bolt",
+      "Stone Fist",
+      "Ember Ward",
+      "Detect Magic"
+    ],
+    [
+      "Fireball",
+      "Farsight",
+      "Skin of Stone",
+      "Wall of Flame"
+    ],
+    [
+      "Lava Burst",
+      "Counterspell"
+    ]
+  ],
+  "The Sleeper Below": [
+    [
+      "Water Jet",
+      "Detect Magic",
+      "Frost Shard",
+      "Spirit Sight"
+    ],
+    [
+      "Mind Spike",
+      "Wave",
+      "Drowning Grip",
+      "Farsight"
+    ],
+    [
+      "Entomb",
+      "Counterspell"
+    ]
+  ],
+  "Grandmother Bonelegs": [
+    [
+      "Mire",
+      "Spirit Sight",
+      "Cleanse",
+      "Bolster"
+    ],
+    [
+      "Slumber",
+      "Speak with Dead",
+      "Poison Cloud",
+      "Fog Bank"
+    ],
+    [
+      "Beast Shape",
+      "Bind Spirit"
+    ]
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "Barbarian": {
+    "Spirit Beast": [
+      "Choose a spirit beast: Bear, Eagle or Wolf. Once per short rest the barbarian can call on it for 3 rounds. The Bear grants +2 PI, the Eagle grants +3 m of movement and +10% to PER tests, the Wolf grants +10% to attack to every ally attacking the same target as the barbarian. ",
+      "While the spirit beast is called the barbarian has resistance to one type of damage: physical damage for the Bear, cutting for the Eagle and impact for the Wolf. ",
+      "Once per long rest the barbarian can call the spirit of the beast to fight beside them for a scene, use the Animal Companion characteristics of the barbarian’s level. ",
+      "While under Berserker’s Fury the blessing of the spirit beast also reaches every ally within 5 meters. "
+    ],
+    "Blood Fury": [
+      "Berserker’s Fury goes up one level. While furious the barbarian adds 1d4 to melee damage, but takes a 10% penalty to defense. ",
+      "While furious the barbarian can make one extra melee attack per turn, taking another 10% penalty to defense on that turn. ",
+      "The fury doesn’t end while there is an enemy within reach, and once per scene the barbarian ignores the first blow that would drop them to 0 Health Points. ",
+      "Once per long rest, when reduced to 0 Health Points while furious, the barbarian keeps fighting until the fury ends, and only then falls. "
+    ],
+    "Stone Skin": [
+      "Natural Armor goes up one level, and while not wearing armor the barbarian gets PI against physical damage equal to their CON modifier. ",
+      "The barbarian gets +20% to tests against being moved, knocked Prone, grappled or disarmed. ",
+      "While furious the barbarian recovers Health Points equal to their CON modifier at the start of each of their turns. ",
+      "Once per long rest the barbarian’s skin turns into living rock for 3 rounds, doubling the PI granted by Natural Armor."
+    ]
+  },
+  "Cleric": {
+    "Shepherd": [
+      "Healing spells using the Mend glyph restore extra Health Points equal to the cleric’s Faith level, and also end the Bleeding, Poisoned or Frightened condition. ",
+      "An ally healed by the cleric gets PI equal to the cleric’s MIND modifier until the start of their next turn. ",
+      "Healing spells that use the Spread glyph cost 2 Faith Points less. ",
+      "Once per long rest, by touch, the cleric can bring back an ally that fell in that same round with 1 Health Point. "
+    ],
+    "Templar": [
+      "The cleric learns a weapon skill of their choice at 20/20, and when they hit with a weapon they can spend 1 Faith Point to add Radiant damage equal to their Faith level. ",
+      "The cleric can wear heavy armor without any penalty to casting, and gets +10% to defense while their holy symbol is visible. ",
+      "When the cleric hits with a weapon they can spend up to 3 Faith Points to add 1d6 Radiant damage for each point spent. ",
+      "Once per long rest, for 3 rounds, every ally within 6 meters of the cleric gets +10% to attack. "
+    ],
+    "Oracle": [
+      "Spells using the Sense glyph reach twice as far, and once per short rest the cleric can ask the GM a yes or no question about the near future. ",
+      "Undead and creatures of the lower planes caught inside an area spell of the cleric must pass a MIND test or be Dazzled for 1 round. ",
+      "Once per long rest the cleric can force any roll, their own or someone else’s, to be rolled again. ",
+      "At the start of each session the GM gives the cleric a short vision about what is to come."
+    ]
+  },
+  "Sorcerer": {
+    "Blood Of Dragons": [
+      "Choose an element: Fire, Water, Air or Earth. Its Essence glyph costs 1 MP less (minimum 1) and the sorcerer has resistance to its damage. ",
+      "The sorcerer’s spells of that element ignore 1 point of the target’s PI. ",
+      "Scales grow on the sorcerer’s skin, granting +2 PI, and once per short rest they can breathe their element in a 6-meter cone, as a Conjure and element spell of their highest circle. ",
+      "While casting the sorcerer can show spectral wings and fly up to 12 meters, and the damage dice of their element go up one size (1d4 to 1d6). "
+    ],
+    "Blood Of The Fae": [
+      "Once per short rest the sorcerer can cast a spell using the Bind or Weave glyphs without spending MP. ",
+      "Whenever the sorcerer rolls the maximum on a damage die of a spell, they recover 2 MP. ",
+      "Once per short rest, as a reaction to being hit, the sorcerer can vanish and reappear up to 6 meters away. ",
+      "Once per long rest the sorcerer can cast a spell 2 circles higher without paying for it, but the GM may add a strange side effect. "
+    ],
+    "Blood Of The Abyss": [
+      "The Blood Magic augment costs half for the sorcerer, and they turn Health Points into MP at a better rate (see Blood Magic). ",
+      "Once per turn, when the sorcerer takes damage, they can store MP equal to their level, which lasts until the end of the scene. ",
+      "Creatures hit by the sorcerer’s fire or psychic spells must pass a MIND test or be Frightened of them. ",
+      "Once per long rest the sorcerer can cast a spell they don’t have the MP for, paying what is missing in Health Points."
+    ]
+  },
+  "Warrior": {
+    "Weapon Master": [
+      "The warrior gets a second Preferred Weapon, and the Improved Critical Strike augment for their Preferred Weapon. ",
+      "If the warrior doesn’t move or defend during their turn, they can make one extra attack. ",
+      "When the warrior successfully defends or dodges an attack, they can immediately attack the enemy back as a reaction. ",
+      "Once per short rest the warrior can make two extra attacks in a single turn. "
+    ],
+    "Warden": [
+      "The warrior gets +10% to defense with a shield, and can use a reaction to take an attack aimed at an adjacent ally. ",
+      "The warrior and adjacent allies reduce physical damage taken by the warrior’s CON modifier. ",
+      "Enemies that fail a MIND test must attack the warrior instead of their allies while the warrior is within reach. ",
+      "Once per long rest, for 3 rounds, the warrior can’t be moved and allies behind them are Concealed and get +2 PI. "
+    ],
+    "Warlord": [
+      "Once per short rest, as an action, the warrior can let an ally immediately make an attack or move. ",
+      "As an action the warrior shouts an order, allies that can hear them get +2 PI or +10% to attack (warrior’s choice) until the end of the round. ",
+      "Allies that attack a target the warrior ordered them to attack get +10% to that attack. ",
+      "Once per long rest every ally of the warrior gets one extra reaction for a round."
+    ]
+  },
+  "Rascal": {
+    "Cutthroat": [
+      "The rascal deals 1d6 extra damage against targets that are Off-Guard or unaware of them, and learns to make poisons with the Alchemy skill. ",
+      "The rascal’s first hit in a combat against an enemy that hasn’t acted yet deals 2d6 extra damage. ",
+      "The rascal makes poisons for half the price and can apply one to a weapon without spending an action. ",
+      "Once per long rest, a hit against a surprised or helpless enemy can kill it instantly, the GM may allow a CON test for important enemies. "
+    ],
+    "Charlatan": [
+      "The rascal gets +20% to Deception and Disguise, and can buy the Magical Powers augment, but only to learn Weave glyphs. ",
+      "After attacking, the rascal can use a reaction to make a Stealth test and become Hidden. ",
+      "After a short conversation the rascal discovers a weakness, a secret or a lie of the person they talked to. ",
+      "Once per session the rascal can declare that they had planned for this, and the GM changes the scene in their favor. "
+    ],
+    "Shadow": [
+      "The rascal gets +10% to Acrobatics and ignores difficult terrain while running. ",
+      "Once per short rest the rascal can step from one shadow to another up to 10 meters away. ",
+      "The rascal never triggers a trap they know about, and can disarm one without spending an action. ",
+      "Once per long rest, for 3 rounds, the rascal can’t be seen while moving."
+    ]
+  },
+  "Mage": {
+    "Elementalist": [
+      "Choose two Arcane Essences, their glyphs cost 1 MP less (minimum 1) and the mage knows their sub-path without needing to learn it. ",
+      "The mage’s spells with the Spread glyph don’t affect allies of the mage’s choice. ",
+      "Once per short rest a damaging spell is treated as one circle higher for its effect, without costing more. ",
+      "The two chosen Essences cost another 1 MP less (minimum 1). "
+    ],
+    "Runesmith": [
+      "As a ritual the mage can inscribe a spell into an object, anyone holding it can release the spell later. ",
+      "The mage can keep 2 extra attuned spells, as long as they are inscribed in objects. ",
+      "The mage can craft a wand or focus that makes the glyphs of one Path cost 1 MP less while held. ",
+      "The mage can build a magical servant that fights for them, use the Animal Companion rules powered by the Weave. "
+    ],
+    "Mentalist": [
+      "The Weave glyph costs 1 MP less for the mage, and their psychic spells get a free Pierce glyph. ",
+      "The mage can talk mind to mind with any willing creature they can see. ",
+      "Counterspell and Dispel cost 2 MP less for the mage and can be cast as a reaction. ",
+      "Allies within 6 meters of the mage get +10% to tests against effects that affect the mind."
+    ]
+  },
+  "Druid": {
+    "Shapechanger": [
+      "Once per short rest the druid can take the shape of an animal for a scene, without spending MP. Use the characteristics of an Animal Companion of the druid’s level (wolf, bear or raven), keeping the druid’s own MIND, INT and CHA. ",
+      "The druid can change shape twice per short rest, and the animal’s attacks get +10%. ",
+      "While in animal shape the druid can cast spells of up to 2 glyphs, and changing shape takes a single action. ",
+      "Once per long rest the druid can take the shape of a creature of legend for a scene, use the characteristics of a creature from the Bestiary with a challenge rating of up to half the druid’s level. "
+    ],
+    "Grove Keeper": [
+      "Healing spells using Flesh or Water restore extra Health Points equal to the druid’s MIND modifier, and the druid can make plants hold creatures in an area (a Bind, Earth and Flesh spell). ",
+      "Allies that end their turn adjacent to the druid recover 1 Health Point, and plants never slow the druid down. ",
+      "Once per long rest the druid can wake a guardian of thorns and vines that defends an area for a scene. It has 30 Health Points, PI 3, and a Thorn Whip (50/30) attack dealing 1d8+3 cutting damage. ",
+      "Once per long rest the druid can bring back an ally that fell in that same scene, with half their Health Points. "
+    ],
+    "Storm Caller": [
+      "Air and Water glyphs cost 1 MP less for the druid (minimum 1), and the druid can call small changes in the weather, wind, rain or mist, without spending MP. ",
+      "The druid can use the Lightning sub-path (Air plus Fire) even though it uses Fire, and their Lightning spells get a free Pierce glyph. ",
+      "Once per long rest the druid covers a battlefield in a storm for a scene, ranged attacks of the druid’s enemies take a 20% penalty and they move at half speed. ",
+      "Once per long rest the druid calls a tempest over an area of 20 meters for 3 rounds, enemies inside take 3d6 electric damage every round, a Dodge test halves it."
+    ]
+  },
+  "Ranger": {
+    "Monster Hunter": [
+      "Against their Favorite Enemy the ranger deals 1d4 extra damage and never loses its trail. ",
+      "Once per turn the ranger can make one extra ranged attack, or aim at a limb with a 20% penalty, leaving the target Slowed if it hits. ",
+      "Once per short rest, as 2 actions, the ranger shoots at every enemy inside a 3-meter radius, rolling one attack for each. ",
+      "Once per short rest a single shot of the ranger deals double damage dice. "
+    ],
+    "Beast Friend": [
+      "The ranger’s Animal Companion gets 20 more attribute points and acts on the ranger’s turn without needing a command. ",
+      "Commanding the companion no longer takes an action from the ranger. ",
+      "The ranger can share the senses of the companion at any distance, and the companion can be called back after a short rest instead of a long one. ",
+      "The ranger gets a second companion of a lower stage, or the companion grows into a creature of legend (use the Griffin from the Bestiary). "
+    ],
+    "Wild Warden": [
+      "The ranger’s MP and Sigil Capacity are no longer halved, and they can learn Water glyphs. ",
+      "The ranger can cast spells while moving or tracking without any penalty. ",
+      "A ward of the ranger keeps their camp and allies Hidden while resting, and the ranger’s arrows can carry a Bind and Earth spell that leaves the target Immobilized. ",
+      "Once per long rest the ranger can call a spirit of the wild to help them for a scene (use the Black Dog from the Bestiary), or take control of the terrain around them."
+    ]
+  },
+  "Paladin": {
+    "Oath Of The Shield": [
+      "Allies within 3 meters of the paladin get +10% to defense and to tests against being Frightened. ",
+      "Healing Hands: once per long rest the paladin gets a pool of healing equal to 5 times their Faith level, that they can give by touch. ",
+      "As a reaction the paladin can take an attack aimed at an ally within reach. ",
+      "Once per long rest, for 3 rounds, the paladin’s allies within 3 meters get +2 PI and their attacks deal 1d4 extra Radiant damage. "
+    ],
+    "Oath Of Retribution": [
+      "The paladin marks an enemy as their quarry, they deal 1d4 extra damage to it and always know in which direction it is while in the same scene. ",
+      "The paladin’s Smite deals double Radiant damage against undead, creatures of the lower planes and their quarry. ",
+      "When moving toward their quarry the paladin gets +3 meters of movement and one extra attack against it per turn. ",
+      "Once per long rest the paladin shows wings of light for a scene, flying up to 12 meters, and enemies that see them must pass a MIND test or be Frightened. "
+    ],
+    "Oath Of The Last Wall": [
+      "As an action, spending 1 Faith Point, the paladin ends the Frightened condition of every ally within 3 meters, and they recover 1d6 Health Points. ",
+      "While protecting an ally (see Oath of the Shield, level 8) the paladin has resistance to all damage. ",
+      "The paladin condemns an enemy that fails a MIND test, for the rest of the scene every test it makes against the paladin and their allies is considered hard. ",
+      "Once per long rest, for 3 rounds, allies within 3 meters of the paladin can’t go below 1 Health Point."
+    ]
+  },
+  "Warlock": {
+    "Pact Of The Lower Planes": [
+      "The patron grants fire and psychic spells, and when the warlock kills an enemy they recover Health Points equal to their level. ",
+      "While below half of their Health Points, physical damage is 50% less effective against the warlock. ",
+      "Once per long rest the warlock can call an Imp (see the Bestiary) to serve them for a scene. ",
+      "Once per long rest the warlock sends an enemy to the lower planes for 1 round, if it fails a MIND test. When it returns it takes 6d6 psychic damage. "
+    ],
+    "Pact Of The Fae Courts": [
+      "Once per short rest a creature that fails a MIND test is Fascinated or Frightened (warlock’s choice) for 1d4 rounds, and once per short rest the warlock can use a reaction to step up to 6 meters to a place they can see. ",
+      "Allies within 6 meters of the warlock get +10% to Stealth and are Concealed in dim light. ",
+      "The warlock can’t be Controlled or Fascinated, and once per short rest, as a reaction, can turn such an effect back on whoever caused it. ",
+      "Once per long rest the warlock can call 1d4 fae servants for a scene (use the Will-o’-the- Wisp from the Bestiary), or step through the twilight to any place they can see. "
+    ],
+    "Pact Of The Far Stars": [
+      "The warlock can talk mind to mind with any creature they can see, and gets one extra prepared spell of protection or psychic damage. ",
+      "The warlock feels hostile intentions around them, and can read the surface thoughts of a creature that fails a MIND test. ",
+      "The warlock and allies within 6 meters have resistance to psychic damage and can’t have their minds read. ",
+      "Once per long rest the warlock speaks a word of madness, every creature within 6 meters must pass a MIND test or take 4d6 psychic damage and be Stunned for 1 action."
+    ]
+  },
+  "Alchemist": {
+    "Bomb Maker": [
+      "The alchemist can prepare bombs, a Conjure and element spell that can be thrown (using Throwing), bombs get a circle 1 Spread glyph for free. ",
+      "Bombs can carry fire, acid or frost, and their Spread can be as high as the bomb’s circle. ",
+      "The alchemist can throw one extra bomb per turn, and their bombs get a free Pierce glyph. ",
+      "Once per long rest the alchemist prepares a great bomb that explodes in a 10-meter radius, dealing 8d6 damage of its element. "
+    ],
+    "Apothecary": [
+      "The alchemist can prepare elixirs that hold Mend and Flesh spells or give +10% to a skill for a scene, drinking one takes one action. ",
+      "Elixirs can be thrown to splash adjacent allies, healing all of them. ",
+      "The alchemist can brew a draught that raises an attribute by 4 for a scene, after the scene the one who drank it becomes Exhausted. ",
+      "Once per long rest the alchemist can brew a panacea that fully heals the one who drinks it, or brings back someone who died in that same scene. "
+    ],
+    "Transmuter": [
+      "The alchemist can prepare devices, wands, traps and charms that hold a spell to be released later. ",
+      "Spells using the Warp glyph cost 1 MP less, and the alchemist can turn raw materials into temporary tools and keys. ",
+      "The alchemist builds a small servant, a homunculus or a clockwork creature, use the Animal Companion rules. ",
+      "Once per long rest the alchemist can change the material of a large object, or of the ground in a 10-meter radius, into another material."
+    ]
+  },
+  "Bard": {
+    "Skald": [
+      "Inspiration can give an ally +2 PI until the end of the round instead, and the bard learns a weapon skill of their choice at 20/20 and can wear light armor while casting. ",
+      "The bard can give Inspiration to an ally’s defense as a reaction. ",
+      "Casting a spell and attacking with a weapon in the same turn costs the bard one action less. ",
+      "Once per long rest the bard plays a war song, for 3 rounds every ally gets +10% to attack and +2 PI. "
+    ],
+    "Loremaster": [
+      "As a reaction the bard can spend Inspiration to give an enemy a 10% penalty on a test, and they learn 3 extra skills at 20%. ",
+      "The bard can learn the glyphs of one Path outside their usual reach. ",
+      "Once per scene the bard can ask the GM for a useful piece of lore about a creature, place or object. ",
+      "Once per long rest the bard can copy a spell they saw being cast in the last scene, paying its MP. "
+    ],
+    "Silver Tongue": [
+      "Through a performance the bard can leave a creature that fails a MIND test opposed by the bard’s CHA Fascinated, this can affect a whole audience. ",
+      "A creature Fascinated by the bard follows their simple orders for a scene, as long as they don’t put it in danger. ",
+      "The bard can plant a fear or a false belief in a creature that fails a MIND test, it lasts for days. ",
+      "Once per long rest a creature that fails a MIND test is Controlled by the bard for 1d4 rounds."
+    ]
+  },
+  "Monk": {
+    "Path Of The Iron Body": [
+      "Spending 1 Chi the monk can make two extra unarmed attacks, or force a struck enemy to pass a CON test or be Stunned for 1 action, or to be knocked Prone. ",
+      "As a reaction, spending 1 Chi, the monk catches or deflects an arrow or thrown weapon. ",
+      "The monk’s unarmed attacks count as magical, and stunning an enemy costs no Chi. ",
+      "Once per long rest, after hitting an enemy, the monk can choose any moment in the next day to make it take 6d10 damage, a CON test halves it. "
+    ],
+    "Path Of The Silent Step": [
+      "Spending Chi the monk can step from one shadow to another up to 10 meters away, become Hidden, or move in complete silence. ",
+      "The monk can spend Chi instead of MP to create darkness or silence in an area, as the Silence spell. ",
+      "The monk can attack from hiding and become Hidden again in the same action. ",
+      "Once per long rest, for 3 rounds, the monk becomes one with the darkness and can’t be targeted while in dim light. "
+    ],
+    "Path Of The Living Elements": [
+      "Spending Chi the monk can strike with the elements, a Conjure and element spell of circle 1 that uses Chi instead of MP. ",
+      "The elemental strikes can reach up to 6 meters, and for 1 extra Chi they can explode in a small area. ",
+      "For each Chi spent the monk can walk on water or air for a round, and the elemental strikes are now circle 2. ",
+      "Once per long rest, for a scene, the monk is wrapped in the elements, getting +2 PI, resistance to fire, cold and electric damage, and 1d6 extra damage on every strike."
+    ]
+  }
+}

@@ -1,4 +1,6 @@
-import { derive } from './ui/progression';
+import {magic} from './engine/casting';
+import {button,companion,play,printSheet} from './ui/companion';
+import {readRoster,saveRoster,rosterBar,download,readHero} from './ui/roster';
 import { installRules } from './ui/rules';
 let chapter = 0;
 let turnActions: number | undefined;
@@ -32,6 +34,9 @@ let libraryQuery = '';
 let activeView: 'spell' | 'character' = 'spell';
 let character: CharacterState = (() => { try { return { ...blankCharacter(), ...JSON.parse(localStorage.getItem('awarus.character.v1') ?? '{}') }; } catch { return blankCharacter(); } })();
 
+const roster=readRoster(character);
+character=roster.heroes[roster.active];
+let sandbox:AppState['caster']|undefined;
 const root = document.querySelector<HTMLDivElement>('#app');
 if (!root) throw new Error('#app not found');
 const app: HTMLDivElement = root;
@@ -83,8 +88,8 @@ function placeTip(anchor: Element): void {
 function showTip(anchor: Element): void {
   if (drag) return;
   const id = anchor.getAttribute('data-tip') ?? '';
-  const circle = clampInt(Number(anchor.getAttribute('data-tip-circle') ?? 1), 1, GEO.rings);
-  if (!GLYPH_MAP[id]) return;
+  const circle = clampInt(Number(anchor.getAttribute('data-tip-circle') ?? 1), 1, Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER)));
+  if (!Object.hasOwn(GLYPH_MAP,id)) return;
   const key = `${id}:${circle}`;
   if (tipAnchor !== anchor || tipKey !== key) {
     tipHost.innerHTML = renderGlyphTip(id, circle);
@@ -109,7 +114,7 @@ function tipTarget(node: EventTarget | null): Element | null {
   return node instanceof Element ? node.closest('[data-tip]') : null;
 }
 
-const evaluate = (): Evaluation => evaluateSpell(state.placed, state.caster);
+const evaluate = (): Evaluation => sandbox?magic(character,state).ev:evaluateSpell(state.placed, state.caster);
 
 function topbar(): string {
   const rankOptions = CASTER_RANKS.map(
@@ -166,8 +171,8 @@ function topbar(): string {
 function picker(): string {
   const counts = new Map<number, number>();
   for (const p of state.placed) counts.set(p.circle, (counts.get(p.circle) ?? 0) + 1);
-  const buttons = Array.from({ length: GEO.rings }, (_, i) => {
-    const n = i + 1;
+  const buttons = Array.from({ length: 7 }, (_, i) => {
+    const n = i + GEO.first;
     const count = counts.get(n) ?? 0;
     return `<button class="ring-btn${state.activeCircle === n ? ' is-active' : ''}" data-ring="${n}"
               title="Write into circle ${roman(n)} — cost ×${n}, effect ×${(n * (n + 1)) / 2}">
@@ -178,6 +183,7 @@ function picker(): string {
     <div class="picker">
       <span class="picker-label">Writing circle</span>
       <div class="ring-btns">${buttons}</div>
+      <div class="game game-row">${button('inward','−7')}<label>Circle<input type="number" min="1" id="jump-circle" value="${state.activeCircle}"></label>${button('outward','+7')}</div>
       <span class="picker-hint">Click a ring on the disc to choose where the next glyph lands.</span>
     </div>`;
 }
@@ -185,41 +191,101 @@ function picker(): string {
 function render(): void {
   if (activeView === 'character') {
     const opened=Array.from(app.querySelectorAll('.char-group'),group=>group.hasAttribute('open'));
-    app.innerHTML = `<div class="app"><header class="topbar"><div class="brand"><img class="brand-mark" src="${glyphUrl('weave')}" alt=""><div class="brand-text"><h1>Weave Forge</h1><p>AwarUS · character and spell workshop</p></div></div><div class="bar-actions"><button class="btn" data-act="view-spell">Spell Tool</button><button class="btn" data-act="view-character">Character Creation</button></div></header>${renderCharacter(character,chapter)}</div>`;
+    app.innerHTML = `<div class="app"><header class="topbar"><div class="brand"><img class="brand-mark" src="${glyphUrl('weave')}" alt=""><div class="brand-text"><h1>Weave Forge</h1><p>AwarUS · character and spell workshop</p></div></div><div class="bar-actions"><button class="btn" data-act="view-spell">Spell sandbox</button><button class="btn" data-act="view-character">Character Creation</button></div></header>${rosterBar(roster)}${renderCharacter(character,chapter).replace('</main>',()=>companion(character,chapter)+'</main>')}</div>`;
     app.querySelectorAll<HTMLDetailsElement>('.char-group').forEach((group,i)=>group.open=opened[i]??false);
     persistCharacter();
     return;
   }
-  const ev = evaluate();
+  GEO.first=1+Math.floor((state.activeCircle-1)/7)*7;
+  GEO.rings=GEO.first+6;
+  const linked=sandbox?magic(character,state):undefined;
+  if(linked)state.caster=linked.caster;
+  turnActions=linked?.actions;
+  const ev = linked?.ev??evaluate();
   hideTip();
   app.innerHTML = `
     <div class="app">
       ${topbar()}
       <main class="layout">
-        <aside class="panel panel-palette" aria-label="Glyph palette">${renderPalette(state)}</aside>
+        <aside class="panel panel-palette" aria-label="Glyph palette">${renderPalette(state,linked?.known)}</aside>
         <section class="stage">
           <div class="plate-title">The spell circle</div>
           <div class="circle-wrap">${renderCircle(ev, state)}<canvas class="spell-motion" width="720" height="720" aria-hidden="true"></canvas></div>
           ${ev.items.length ? '<button class="btn" data-act="preview">Preview spell</button>' : ''}
           ${picker()}
         </section>
-        <aside class="panel panel-sheet" id="sheet" aria-label="Effect sheet">${renderSheet(ev, state, turnActions)}</aside>
+        <aside class="panel panel-sheet" id="sheet" aria-label="Effect sheet">${linked?.panel||''}${renderSheet(ev, state, turnActions)}</aside>
       </main>
     </div>
     ${state.libraryOpen ? renderLibrary(state, libraryQuery) : ''}`;
+  if(linked){
+    app.querySelectorAll<HTMLInputElement | HTMLSelectElement>('.bar-controls input,[data-act="rank"]').forEach(el=>el.disabled=true);
+    const mode=app.querySelector<HTMLSelectElement>('[data-act="mode"]');
+    if(mode)mode.disabled=linked.unit!=='MP'||!!character.picks.kitAlchemist;
+  }
   animateSpell(ev);
-  persist(state);
+  persist({...state,caster:sandbox??state.caster});
 }
 
-function persistCharacter(): void { try { localStorage.setItem('awarus.character.v1', JSON.stringify(character)); } catch { /* local storage may be unavailable */ } }
-
+function persistCharacter(){
+ roster.heroes[roster.active]=character;
+ try{saveRoster(roster)}catch{toast('Browser storage unavailable. Export a copy before leaving.')}
+}
+function unlink(){
+ if(sandbox)state.caster=sandbox;
+ sandbox=undefined;turnActions=undefined;
+}
+function switchHero(i:number){
+ unlink();roster.active=i;character=roster.heroes[i];chapter=0;render();
+}
+function game(id:string){
+ try{
+  const [op,arg]=id.split(':');
+  if(op==='inward'||op==='outward')return setActiveCircle(state.activeCircle+(op==='inward'?-7:7));
+  if(op==='sandbox'){unlink();render();return}
+  if(op==='new'||op==='duplicate'){
+   roster.heroes.push(op==='new'?blankCharacter():{...structuredClone(character),name:character.name+' (copy)'});
+   return switchHero(roster.heroes.length-1);
+  }
+  if(op==='export')return download(character);
+  if(op==='print')return printSheet(character);
+  const result=activeView==='character'?play(character,id):magic(character,state).action(op,arg);
+  if(['grant','slot'].includes(op)){state.selectedUid=null;state.activeCircle=state.placed[0]?.circle||1}
+  persistCharacter();render();if(result)toast(result);
+ }catch(e){toast(e instanceof Error?e.message:'Cannot perform that action.')}
+}
+app.addEventListener('change',async e=>{
+ const el=e.target;
+ if(!(el instanceof HTMLSelectElement||el instanceof HTMLInputElement||el instanceof HTMLTextAreaElement))return;
+ if(el.id==='jump-circle')return setActiveCircle(Number(el.value));
+ if(el.id==='roster')return switchHero(Number(el.value));
+ if(el.id==='import-hero'&&el instanceof HTMLInputElement&&el.files?.[0]){
+  try{
+   const hero=await readHero(el.files[0]);
+   renderCharacter(hero,0);companion(hero,0);
+   roster.heroes.push(hero);switchHero(roster.heroes.length-1);
+  }catch{toast('Unable to import this character file.')}
+  return;
+ }
+ const key=el.dataset.field;
+ if(!key)return;
+ const p=character.picks;
+ if(el.type==='number'&&key!=='bonus'&&Number(el.value)<0)el.value='0';
+ if(key==='kind')delete p.purchase;
+ if(key==='test')delete p.target;
+ if(key==='deity'&&p.deity&&(p.kitCleric||character.campaign?.purchases.some(v=>v.kind==='Kit'&&v.name==='Cleric'))){toast('A cleric keeps the chosen deity.');render();return}
+ p[key]=el instanceof HTMLInputElement&&el.type==='checkbox'?(el.checked?'1':''):el.value;
+ persistCharacter();
+ if(el instanceof HTMLSelectElement||el.type==='checkbox')render();
+ else if(el.type==='number'&&activeView==='character'&&['blood','faithBase','Slowed','Quickened','Clumsy','income'].includes(key))render();
+});
 /* ------------------------------------------------------------------ actions */
 
 function placeGlyph(id: string, circle: number): void {
-  if (!GLYPH_MAP[id]) return;
+  if (!Object.hasOwn(GLYPH_MAP,id)||sandbox&&!magic(character,state).known(id)) return;
   const uid = state.nextUid;
   state.nextUid += 1;
-  state.placed = [...state.placed, { uid, id, circle: clampInt(circle, 1, GEO.rings) }];
+  state.placed = [...state.placed, { uid, id, circle: clampInt(circle, 1, Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER))) }];
   state.activeCircle = circle;
   state.selectedUid = uid;
   render();
@@ -232,9 +298,10 @@ function removeGlyph(uid: number): void {
 }
 
 function moveGlyph(uid: number, circle: number): void {
-  const target = clampInt(circle, 1, GEO.rings);
+  const target = clampInt(circle, 1, Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER)));
   const current = state.placed.find((p) => p.uid === uid);
   if (!current || current.circle === target) return;
+  state.activeCircle=target;
   state.placed = state.placed.map((p) => (p.uid === uid ? { ...p, circle: target } : p));
   render();
 }
@@ -246,7 +313,7 @@ function nudgeGlyph(uid: number, delta: number): void {
 }
 
 function setActiveCircle(circle: number): void {
-  state.activeCircle = clampInt(circle, 1, GEO.rings);
+  state.activeCircle = clampInt(circle, 1, Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER)));
   render();
 }
 
@@ -291,7 +358,7 @@ function loadSaved(id: string): void {
   state.placed = entry.placed.map((p, i) => ({ uid: i + 1, id: p.id, circle: p.circle }));
   state.nextUid = state.placed.length + 1;
   state.name = entry.name;
-  if(!turnActions) state.caster = { ...state.caster, ...entry.caster };
+  if(!sandbox) state.caster = { ...state.caster, ...entry.caster };
   state.selectedUid = null;
   state.libraryOpen = false;
   libraryQuery = '';
@@ -335,7 +402,7 @@ async function copyText(): Promise<void> {
 function refreshSheet(): void {
   const panel = document.getElementById('sheet');
   if (panel) panel.innerHTML = renderSheet(evaluate(), state, turnActions);
-  persist(state);
+  persist({...state,caster:sandbox??state.caster});
 }
 
 function highlightRing(ring: number | null): void {
@@ -355,6 +422,8 @@ app.addEventListener('click', (event) => {
   const target = event.target;
   if (!(target instanceof Element) || !target.isConnected) return;
 
+  const gameButton=target.closest<HTMLElement>('[data-game]');
+  if(gameButton)return game(gameButton.dataset.game!);
   const tab=target.closest<HTMLElement>('[data-chapter]');
   if(tab){chapter=Number(tab.dataset.chapter);render();return}
   const presetBtn = target.closest<HTMLElement>('[data-preset]');
@@ -394,19 +463,13 @@ app.addEventListener('click', (event) => {
         activeView = 'character';
         return render();
       case 'view-spell':
+        unlink();
         activeView = 'spell';
         return render();
       case 'use-character': {
-        const {rank,mp,fp,actions,problems}=derive(character);
-        const blocking=problems.find(problem=>/Magic Points|Magical Powers/.test(problem));
-        if(blocking) return toast(blocking);
-        if(!rank) return toast('Choose Magical Powers in Augments to cast arcane spells.');
-        turnActions=actions;
-        state.caster = { ...state.caster, rank, mpPool: mp, sigilCapacity: fp };
-        activeView = 'spell';
-        render();
-        toast(`Caster set from ${character.name || 'character'} · ${mp} MP / ${fp} FP · ${actions} actions per turn`);
-        return;
+        sandbox??={...state.caster};
+        activeView='spell';
+        return render();
       }
       case 'select':
         state.selectedUid = uid;
@@ -500,7 +563,7 @@ app.addEventListener('input', (event) => {
   switch (el.dataset.act) {
     case 'name':
       state.name = el.value;
-      persist(state);
+      persist({...state,caster:sandbox??state.caster});
       break;
     case 'mp':
       state.caster = { ...state.caster, mpPool: clampInt(Number(el.value), 0, MAX_MP) };
@@ -532,7 +595,10 @@ function updateCharacterField(el: HTMLInputElement | HTMLSelectElement, rerender
     delete character.picks.tribe;
   } else if(kind==='pick'){
     if(key==='parent')delete character.picks.tribe;
-    if(key==='level')character.level=Number(el.value)||1;
+    if(key==='level'){
+      if(character.campaign?.purchases.length){toast('Use Advancement after spending XP.');render();return}
+      character.level=Number(el.value)||1;
+    }
     character.picks[key]=el.type==='number'?String(Math.max(0,Number(el.value)||0)):el.value;
   }
   else if (kind === 'attribute' && key in character.attributes) character.attributes[key as keyof CharacterState['attributes']] = Math.max(3, Math.min(17, Math.round(Number(el.value)) || 3));

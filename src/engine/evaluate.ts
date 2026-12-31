@@ -126,22 +126,27 @@ interface Item extends PlacedGlyph {
   def: GlyphDef;
 }
 
-export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evaluation {
+export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState, options: Record<string,string> = {}): Evaluation {
   const items: Item[] = placed
     .filter((p) => Boolean(GLYPH_MAP[p.id]))
     .map((p) => ({ ...p, def: GLYPH_MAP[p.id] }));
 
   const byId = (id: string): Item[] => items.filter((i) => i.id === id);
   const has = (id: string): boolean => items.some((i) => i.id === id);
+  const multiplier=(g:Item,n=g.circle)=>options.baseStack&&items.some(x=>x.id===g.id&&x.circle===g.circle&&x.uid<g.uid)?1:effectMult(n);
   const multSum = (id: string): number =>
-    byId(id).reduce((sum, g) => sum + effectMult(g.circle), 0);
+    byId(id).reduce((sum, g) => sum + multiplier(g), 0);
 
   const verbs = items.filter((i) => i.def.kind === 'verb');
   const essences = items.filter((i) => i.def.kind === 'essence');
   const shaping = items.filter((i) => i.def.kind === 'shaping');
 
   const glyphCount = items.length;
-  const totalCost = items.reduce((s, i) => s + costOf(i.def.cost, i.circle), 0);
+  const shift=(options.maxed?2:0)+(options.extend?1:0);
+  const price=(i:Item)=>Math.max(1,costOf(i.def.cost,i.circle+shift)-Number(options['discount'+i.id]||0));
+  const discount=options.affinity&&has(options.affinity)?1:0;
+  const extra=-(options.transmute&&has('warp')?1:0)+Number(!!options.range)+2*Number(!!options.silent)-discount;
+  const totalCost = items.length?Math.max(1,items.reduce((s,i)=>s+price(i),0)+extra):0;
   const maxCircle = items.reduce((m, i) => Math.max(m, i.circle), 0);
 
   const hasVerb = verbs.length > 0;
@@ -186,7 +191,12 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
       const b = distinctEssences[j];
       const rule = FUSIONS[pairKey(a, b)];
       if (!rule) continue;
-      const resolved = rule.resolve ? rule.resolve(ctx) : rule;
+      const key=pairKey(a,b);
+      const choices:Record<string,string[]>={'earth|water':['Acid','Mud','Poison'],'fire|water':['Smoke','Steam'],'flesh|water':['Poison','Vitality']};
+      const choice=options.fusion;
+      const resolved = choices[key]?.includes(choice)
+        ? {name:choice,damageType:({Mud:'physical',Acid:'acid',Steam:'fire',Poison:'poison'} as Record<string,string>)[choice]??null,note:'Chosen sub-path'}
+        : rule.resolve ? rule.resolve(ctx) : rule;
       const existing = fusionIndex.get(resolved.name);
       if (existing) {
         if (!existing.parts.includes(a)) existing.parts.push(a);
@@ -212,7 +222,7 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
     copies
       .map((c) => {
         const amp = ampFor(c.uid);
-        return `circle ${roman(c.circle)} (×${effectMult(c.circle)})${amp ? ` · Amplify +${amp}` : ''}`;
+        return `circle ${roman(c.circle)} (×${multiplier(c)})${amp ? ` · Amplify +${amp}` : ''}`;
       })
       .join(', ');
 
@@ -238,7 +248,7 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
       const id = e.def.essence!;
       if (!ESSENCE_DAMAGE[id]) continue;
       const entry = pooled.get(id) ?? { dice: 0, copies: [] };
-      entry.dice += effectMult(effCircle(e));
+      entry.dice += multiplier(e,effCircle(e));
       entry.copies.push(e);
       pooled.set(id, entry);
     }
@@ -264,7 +274,7 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
     tone: chainAdds > 0 ? 'magic' : 'default',
   });
 
-  const reach = 2 * multSum('reach');
+  const reach = (options.range?4:2) * multSum('reach');
   effects.push({
     label: 'Range',
     value: reach > 0 ? `${reach} m` : 'Touch',
@@ -282,7 +292,7 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
     });
   }
 
-  const lingerSteps = multSum('linger');
+  const lingerSteps = multSum('linger')*(options.extend?2:1);
   const anchor = has('anchor');
   const delay = has('delay');
   const durationDetails: string[] = [];
@@ -362,7 +372,7 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
     });
   }
 
-  const pierce = multSum('pierce');
+  const pierce = multSum('pierce')+Number(!!options.mental&&has('weave'));
   if (pierce > 0) {
     effects.push({
       label: 'Armour piercing',
@@ -534,6 +544,11 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
     }
   }
 
+  if(options.environment)damage.push({label:'Favorable environment',dice:1,type:damage[0]?.type||'bonus',detail:'Active condition'});
+  if(options.radiant)for(const hit of damage){hit.type='radiant';hit.label='Radiant damage'}
+  if(shift||extra||options.range||discount)effects.push({label:'Price adjustments',value:'+'+shift+' circles per glyph',detail:'Range +'+Number(!!options.range)+' · Silent +'+2*Number(!!options.silent)+' · Affinity −'+discount});
+  if(options.silent)effects.push({label:'Veil',value:'No visible or audible casting'});
+  if(options.maxed)effects.push({label:'Maxed',value:'Full dice results'});
   const valid = glyphCount > 0 && issues.every((i) => i.severity !== 'error');
 
   // ----------------------------------------------------------- Breakdown ---
@@ -549,8 +564,8 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
       color: i.def.color,
       circle: i.circle,
       baseCost: i.def.cost,
-      cost: costOf(i.def.cost, i.circle),
-      multiplier: effectMult(i.circle),
+      cost: price(i),
+      multiplier: multiplier(i),
       amplified: ampFor(i.uid),
     }));
 
@@ -566,6 +581,7 @@ export function evaluateSpell(placed: PlacedGlyph[], caster: CasterState): Evalu
   return {
     items,
     glyphCount,
+    maxed:!!options.maxed,
     totalCost,
     maxCircle,
     actions,

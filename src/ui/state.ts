@@ -86,13 +86,13 @@ export function loadState(): AppState {
     const placed = Array.isArray(data.placed)
       ? data.placed
           .filter((p) => p && typeof p.id === 'string' && typeof p.circle === 'number')
-          .map((p, i) => ({ uid: i + 1, id: p.id, circle: clampInt(p.circle, 1, 7) }))
+          .map((p, i) => ({ uid: i + 1, id: p.id, circle: clampInt(p.circle, 1, Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER))) }))
       : [];
     return {
       name: typeof data.name === 'string' ? data.name : '',
       placed,
       caster,
-      activeCircle: clampInt(Number(data.activeCircle ?? 2), 1, 7),
+      activeCircle: clampInt(Number(data.activeCircle ?? 2), 1, Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER))),
       selectedUid: null,
       libraryOpen: false,
       saved: Array.isArray(data.saved) ? (data.saved as SavedSpell[]) : [],

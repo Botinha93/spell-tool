@@ -27,7 +27,7 @@ function mpMeter(ev: Evaluation, state: AppState): string {
 function sigilMeter(ev: Evaluation, state: AppState): string {
   const cap = state.caster.sigilCapacity;
   const over = ev.glyphCount > cap;
-  const pips = Array.from({ length: Math.max(cap, ev.glyphCount) }, (_, i) => {
+  const pips = Array.from({ length: Math.min(120,Math.max(cap, ev.glyphCount)) }, (_, i) => {
     const filled = i < ev.glyphCount;
     const beyond = i >= cap;
     return `<span class="pip${filled ? ' is-filled' : ''}${beyond ? ' is-beyond' : ''}"></span>`;
@@ -78,7 +78,7 @@ function damageBlock(ev: Evaluation): string {
     .map(
       (d) => `
       <div class="damage">
-        <span class="damage-dice">${d.dice}d4</span>
+        <span class="damage-dice">${ev.maxed?d.dice*4:d.dice+'d4'}</span>
         <span class="damage-text">
           <strong>${escapeHtml(d.label)}</strong>
           <em>${escapeHtml(d.detail)}</em>
@@ -179,8 +179,8 @@ export function renderSheet(ev: Evaluation, state: AppState, turn?:number): stri
     </div>
 
     <div class="meters">
-      ${mpMeter(ev, state)}
-      ${sigilMeter(ev, state)}
+      ${ev.resource==='uses'?'<p>One pact use</p>':ev.resource==='Faith'?mpMeter(ev,state).replace('Magic Points','Faith Points').replaceAll(' MP',' Faith'):mpMeter(ev,state)}
+      ${ev.resource==='uses'?'':sigilMeter(ev, state)}
       ${actionMeter(ev,turn)}
     </div>
 

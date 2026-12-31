@@ -24,9 +24,9 @@ export function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-export function renderPalette(state: AppState): string {
+export function renderPalette(state: AppState, known?:(id:string)=>boolean): string {
   const groups = ORDER.map((kind) => {
-    const items = GLYPHS.filter((g) => g.kind === kind);
+    const items = GLYPHS.filter((g) => g.kind === kind && (!known||known(g.id)));
     return `
       <section class="palette-group">
         <header class="palette-head">

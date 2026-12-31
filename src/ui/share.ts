@@ -26,7 +26,7 @@ export function spellText(ev: Evaluation, state: AppState): string {
   if (ev.damage.length > 0) {
     lines.push('');
     lines.push('Damage:');
-    for (const d of ev.damage) lines.push(`  • ${d.dice}d4 ${d.label} — ${d.detail}`);
+    for (const d of ev.damage) lines.push(`  • ${ev.maxed?d.dice*4:d.dice+'d4'} ${d.label} — ${d.detail}`);
   }
   if (ev.fusions.length > 0) {
     lines.push('');
@@ -44,5 +44,6 @@ export function spellText(ev: Evaluation, state: AppState): string {
   }
   lines.push('');
   lines.push('Built with Weave Forge — AwarUS arcane spell builder.');
-  return lines.join('\n');
+  const card=lines.join('\n');
+  return ev.resource==='Faith'?card.replace(/\bMP\b/g,'Faith'):ev.resource==='uses'?card.replace(/^0 MP of .*$/m,'Pact • one use'):card;
 }
