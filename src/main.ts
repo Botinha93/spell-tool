@@ -159,7 +159,7 @@ function topbar(): string {
     </div>
 
     <div class="bar-actions">
-      <button class="btn" data-act="view-character">Character Creation</button>
+      <button class="btn" data-act="view-character">Character Creation</button><a class="btn" href="?encounters">Encounters</a>
       <button class="btn" data-act="library">Library</button>
       <button class="btn" data-act="save">Save</button>
       <button class="btn" data-act="copy">Copy text</button>
@@ -191,7 +191,7 @@ function picker(): string {
 function render(): void {
   if (activeView === 'character') {
     const opened=Array.from(app.querySelectorAll('.char-group'),group=>group.hasAttribute('open'));
-    app.innerHTML = `<div class="app"><header class="topbar"><div class="brand"><img class="brand-mark" src="${glyphUrl('weave')}" alt=""><div class="brand-text"><h1>Weave Forge</h1><p>AwarUS · character and spell workshop</p></div></div><div class="bar-actions"><button class="btn" data-act="view-spell">Spell sandbox</button><button class="btn" data-act="view-character">Character Creation</button></div></header>${rosterBar(roster)}${renderCharacter(character,chapter).replace('</main>',()=>companion(character,chapter)+'</main>')}</div>`;
+    app.innerHTML = `<div class="app"><header class="topbar"><div class="brand"><img class="brand-mark" src="${glyphUrl('weave')}" alt=""><div class="brand-text"><h1>Weave Forge</h1><p>AwarUS · character and spell workshop</p></div></div><div class="bar-actions"><button class="btn" data-act="view-spell">Spell sandbox</button><button class="btn" data-act="view-character">Character Creation</button><a class="btn" href="?encounters">Encounters</a></div></header>${rosterBar(roster)}${renderCharacter(character,chapter).replace('</main>',()=>companion(character,chapter)+'</main>')}</div>`;
     app.querySelectorAll<HTMLDetailsElement>('.char-group').forEach((group,i)=>group.open=opened[i]??false);
     persistCharacter();
     return;
@@ -822,4 +822,9 @@ if (state.placed.length === 0 && state.name === '' && state.saved.length === 0) 
   }
 }
 
-render();
+if (new URLSearchParams(location.search).has('encounters')) {
+  document.title='Encounters · AwarUS';
+  const host=document.createElement('div');
+  app.replaceWith(host);
+  void import('./ui/encounters').then(({encounters})=>encounters(host));
+} else render();
