@@ -1895,12 +1895,12 @@ aside.book-note p {display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:v
 .casting [data-game=cast] {background:#88351f;color:white}
 .picker .game-row {justify-content:center}
 .chapters {flex-wrap:wrap}
+.paper-sheet {display:none}
 @media print {
- .topbar,.roster,.chapters,.btn,.read-hint,.toast-host,.rules-preview {display:none!important}
- .app,.character-page,.char-card,.char-card[hidden] {display:block!important;box-shadow:none;background:white;color:black;max-width:100%;margin:0;padding:.4rem;border:0}
- .char-card {break-before:page}
- .char-group,.char-choice,.char-stat,.char-fields,.game-row {break-inside:avoid}
- .char-choice:has(option[value="0"]:checked),.game details.char-group:not(:has(input:checked)):not(:has(details)) {display:none}
- .game textarea {field-sizing:content;height:auto;overflow:visible}
- .char-group,.char-skill-grid {max-height:none;overflow:visible}
+ body:has(.paper-sheet)>:not(.paper-sheet) {display:none!important}
+ body:has(.paper-sheet) {background:white;overflow:visible}
+ .paper-sheet {display:block;color:#211a12;font:11pt/1.35 Georgia,serif;columns:2;column-gap:8mm}
+ .paper-sheet h1,.paper-sheet .char-derived {column-span:all}
+ .paper-sheet h3 {break-after:avoid;border-bottom:1px solid #935038;margin:1em 0 .3em}
+ .paper-sheet p {margin:.18em 0;white-space:pre-wrap;overflow-wrap:anywhere}
 }

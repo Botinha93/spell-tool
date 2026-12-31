@@ -100,10 +100,11 @@ export function magic(c:CharacterState,state:AppState){
    if(!ev.valid)throw Error(ev.issues.find(v=>v.severity==='error')?.text||'Choose a spell.');
    const roll=!reagent&&!(ev.verbIds.length===1&&ev.verbIds[0]==='sense');
    if(roll&&!p.casting)throw Error('Set the spellcasting skill target.');
-   let result=roll?check(Number(p.casting),p.opposed?Number(p.opposed):undefined):undefined;
+   const goal=d.wounded?Math.floor(Number(p.casting)/2):Number(p.casting);
+   let result=roll?check(goal,p.opposed?Number(p.opposed):undefined):undefined;
    const book=a.bag.find(v=>v.equipped&&!v.used&&v.name==='Second Hand');
    if(book&&p.reroll&&result&&!result.success){
-    book.used=true;result=check(Number(p.casting),p.opposed?Number(p.opposed):undefined);
+    book.used=true;result=check(goal,p.opposed?Number(p.opposed):undefined);
     result.text='Second Hand · '+result.text;
    }
    const resource=grant?.key||unit,cost=grant?1:ev.totalCost;

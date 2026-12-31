@@ -71,7 +71,7 @@ export function derive(c:CharacterState) {
  const penalty=(a:string)=>(['AGI','DEX'].includes(a)?-Number(p.Clumsy||0):0)+(a==='CHA'&&race==='Orc'&&active!=='Chieftains'?(half?-5:-10):0)+(a==='AGI'?-ag:a==='DEX'?-dx:a==='MIND'&&c.detriments['Weak Will']?-20:a==='CHA'&&c.detriments['Disgusting Habits']?-20:0);
  const load=str<1?'Invalid STR':weight>max?'Overloaded':weight>medium?'Heavy':weight>light?'Medium':'Light';
  const reflex=augLevel('Enhanced Reflexes');
- const actions=stopped?0:Math.max(0,base+Number(load==='Light')+Number(reflex>=3)+Number(p.Quickened||0)-Number(p.Slowed||0)+(gear.Actions||0));
+ let actions=stopped?0:Math.max(0,base+Number(load==='Light')+Number(reflex>=3)+Number(p.Quickened||0)-Number(p.Slowed||0)+(gear.Actions||0));
  const extra=Number(reflex>0)+(augLevel('Fast Motion')&&pi<4&&weight<=medium?3:0);
  const immobile=stopped||!!p.Immobilized||weight>max||str<1;
  const slow=immobile||weight>medium;
@@ -94,6 +94,9 @@ export function derive(c:CharacterState) {
    hp+=gain[0];mp+=gain[1];devotion+=gain[2];
  }
  devotion=Math.max(0,devotion);
+ const wounded=hp-(record.spent.HP||0)<=0;
+ if(wounded)actions=Math.min(1,actions);
+ const reactionCount=stopped?0:Math.min(wounded?1:Infinity,reactions+Number(reflex>=2));
  const mpRaw=mp;
  if(mp<0)mp=0;
  const problems:string[]=[];
@@ -222,7 +225,7 @@ export function derive(c:CharacterState) {
  <h3>Level gains <small>${milestones.length*60} XP for levels · pp. 79–80</small></h3>
  <p>Each level adds 1 Focus and the casting modifier to MP or Faith. Choose a health roll or the printed fixed gain. Every fifth level grants +1 attribute and a skill tag (double the bonus on rolls).</p>${history}`;
  const metrics=(pairs:[string,string|number][])=>'<div class="char-derived">'+pairs.map(([k,v])=>`<div><b>${k}</b><strong>${v}</strong></div>`).join('')+'</div>';
- const combat=metrics([['Actions',actions],['Reactions',reactions+Number(reflex>=2)],['Initiative','1d10 '+signed(mod(agi))],['Load',load],['Walk',speed(walk,!!p.Prone)],['Run',speed(run,slow||!!p.Prone)],['Crawl / sneak',speed(crawl,slow)],['Swim / roll',speed(walk/2,slow)]]);
+ const combat=metrics([['Actions',actions],['Reactions',reactionCount],['Initiative','1d10 '+signed(mod(agi))],['Load',load],['Walk',speed(walk,!!p.Prone)],['Run',speed(run,slow||!!p.Prone)],['Crawl / sneak',speed(crawl,slow)],['Swim / roll',speed(walk/2,slow)]]);
  const grantedText=Object.entries(granted).map(([n,v])=>n+(v>1?' ×'+v:'')).join(', ');
  const vitals=`<h3>Combat & movement <small>Metres per action · pp. 16–18, 51–52</small></h3>${combat}
  <p>DEX ${dex} grants ${base} action${base===1?'':'s'} and ${reactions} reaction${reactions===1?'':'s'}. ${load==='Light'?'Light load adds one action.':''} ${reflex?'Enhanced Reflexes adds 1 m per movement action'+(reflex>=2?', one reaction':'')+(reflex>=3?' and one action':'')+'.':''} ${extra>Number(!!reflex)?'Fast Motion adds 3 m.':''} ${immobile?'Movement blocked.':slow?'Heavy load permits walking only.':'Running prevents weapon defense.'}</p>
@@ -231,5 +234,5 @@ export function derive(c:CharacterState) {
  <h4>Health & magic</h4>${metrics([['Max HP',hp],['Death save',-Math.max(15,Math.floor(hp/2))],['Short rest HP / h',Math.floor((mod(score('CON'))+mod(str))*(augLevel('Healing Factor')?1.5:1))],['Physical PI',(pi|| (augLevel('Natural Armor')?mod(score('CON')):0))+(gear.PI||0)+(b.pet==='Bear'&&b.stage===2?mod(score('CON')):0)],['Magic Points',mp],['Faith Points',devotion],['Focus',fp],['Attunement slots',slots]])}
  <p>${active?active+' · '+tribe?.[2]:''}</p>${grantedText?`<p class="char-rule">Granted by ${active}: ${grantedText}. Tribal augments cost no points and are received in full.</p>`:''}`;
  const social=race==='Orc'?(half?-5:-10):0;
- return {b,gains,restrictions,patron,castAttr,hp,devotion,slots,faith,spent,weight,weapon,block,penalty,actions,score,combat,vitals,evolution,heritage,problems,bonuses,attack,defense,tags,rank,mp,fp,race,active,social,augLevel,granted,cost:b.cost+(half?25:ANCESTRIES[race].cost)};
+ return {wounded,reactionCount,b,gains,restrictions,patron,castAttr,hp,devotion,slots,faith,spent,weight,weapon,block,penalty,actions,score,combat,vitals,evolution,heritage,problems,bonuses,attack,defense,tags,rank,mp,fp,race,active,social,augLevel,granted,cost:b.cost+(half?25:ANCESTRIES[race].cost)};
 }

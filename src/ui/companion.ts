@@ -1,4 +1,4 @@
-import {ATTRIBUTES, AUGMENTS, SKILLS, type CharacterState as Hero} from './character';
+import {checks,ATTRIBUTES, AUGMENTS, SKILLS, type CharacterState as Hero} from './character';
 import {derive,mod,percent} from './progression';
 import {levels} from './rules';
 import {campaign, balance, check, dieRoll, kits, paths, type Purchase} from '../engine/campaign';
@@ -87,12 +87,16 @@ export function companion(c:Hero,chapter:number){
  (item?note(item.type+' · '+item.cost+' CC · '+item.kg+' kg · p. '+item.page+' · '+item.rule):row(input('item','Name','text'),input('price','CC each'),input('mass','kg each')))+
  row(input('quantity','Quantity','number','1'),select('stat','Equipped bonus',[...ATTRIBUTES,'HP','MP','Focus','Slots','Actions','PI']),input('bonus','Modifier'),toggle('loot','Found'),button('pack','Add item'))+
  a.bag.map((v,i)=>row(note(v.count+' × '+v.name+' · '+v.kg+' kg each · '+v.cost+' CC'+(v.stat?' · '+v.stat+' '+v.bonus:'')),button('equip:'+i,v.equipped?'Unequip':'Equip'),button('used:'+i,v.used?'Refresh':'Mark used'),button('remove:'+i,'Remove one'))+(v.equipped&&relics[v.name]?note(relics[v.name].rule):'')).join('');
+ const sheet=checks(c,d);
  const stat=ATTRIBUTES.find(k=>k===p.test)||'STR';
  const animal=['Wolf','Bear','Raven'].includes(p.pet)?p.pet:'Wolf';
  const pet=({Wolf:['Bite 30/30 d6 · Paw 30/10 d4 · Dodge +5%','Bite 40/30 d8 · Paw 50/10 d6+1 · Dodge +7% · Howl','Bite 60/40 d8+1 · Paw 70/10 d4+1 · Dodge +15% · Howl and Form Pack'],Bear:['Bite 50/20 d8 · Paw 30/30 d6 · PI 2 · HP +2','Bite 50/30 d8+1 · Paw 40/30 d6+1 · PI 4 · HP +4','Bite 60/30 d12 · Paw 40/30 d6+2 · PI 6 · HP +10 and CON modifier to PI'],Raven:['Beak 30/10 d4 · Flight · PER +1','Beak 50/10 d4 · Dive 40% d6 · PER and MIND +1','Beak 70/10 d4+1 · Dive 40% d6+1 · PER, MIND and INT +2']} as Record<string,string[]>)[animal][stage];
  tabs[10]=title('At the table')+d.combat+row(...Object.entries({HP:d.hp,MP:d.mp,Faith:d.devotion,Chi:owns('Monk')?c.level+mod(d.score('MIND')):0,Inspiration:owns('Bard')?Math.max(1,mod(d.score('CHA'))):0}).filter(([,v])=>v>0).map(([n,v])=>row(note(n+' '+(n==='HP'?v-(a.spent[n]||0):Math.max(0,v-(a.spent[n]||0)))+' / '+v),button('spend:'+n,'−'),button('restore:'+n,'+'))))+
- row(input('units','Amount','number','1'),button('short','Short rest · 1 h'),button('long','Long rest'),button('initiative','Initiative'),owns('Paladin')?button('smite','Smite'):'')+
- title('Checks')+row(select('test','Attribute',ATTRIBUTES,'STR'),input('target','Override target %','number',String(3*d.score(stat)+percent(d.score(stat))+d.penalty(stat))),select('difficulty','Difficulty',['Easy','Hard'],'Normal'),input('opposition','Opposing score'),button('test','Roll d100'))+
+ row(input('units','Amount','number','1'),input('hours','Hours (1–6)','number','1'),button('short','Short rest'),button('long','Long rest'),button('initiative','Initiative'),owns('Paladin')?button('smite','Smite'):'')+
+ title('Combat · '+sheet.skill)+note('Attack '+sheet.attack.check+'% · Defense '+sheet.defense+' · Damage '+sheet.damage)+
+ row(input('enemy','Defense %'),input('enemyPI','Applicable PI'),input('allocation','Assigned attack %'),toggle('offguard','Target off-guard'),button('attack','Attack'),button('save','CON save'))+
+ (d.wounded?note('At or below 0 HP. Make a CON save. Death threshold −'+Math.max(15,Math.floor(d.hp/2))+' HP.'):'')+
+ title('Checks')+row(select('skillRoll','Skill',skills),button('skill','Roll skill'))+row(select('test','Attribute',ATTRIBUTES,'STR'),input('target','Override target %','number',String(3*d.score(stat)+percent(d.score(stat))+d.penalty(stat))),select('difficulty','Difficulty',['Easy','Hard'],'Normal'),input('opposition','Opposing score'),button('test','Roll d100'))+
  title('Conditions')+row(...['Prone','Immobilized','Stunned','Unconscious','Paralyzed','Petrified','Frightened','Stupefied','Exhausted','Silenced'].map(x=>toggle(x,x)),input('Clumsy','Clumsy %'),input('Slowed','Slowed'),input('Quickened','Quickened'),input('condition','Other effects / recovery','text'),button('recover','Attempt fear recovery'))+
  (d.augLevel('Animal Companion')?title('Companion · '+(40+stage*20)+' attribute points')+row(select('pet','Animal',['Wolf','Bear','Raven']),toggle('dismissed','Dismissed'),input('petName','Name','text'))+(p.pet?note(pet)+row(...ATTRIBUTES.map(k=>input('pet'+k,k)))+note('Unspent '+(40+stage*20-ATTRIBUTES.reduce((n,k)=>n+Number(p['pet'+k]||0),0))):''):'')+title('Recent rolls')+journal;
  tabs[11]=title('Character journal')+['Player','Appearance','Background','Personality','Relationships','Afflictions','Notes'].map(k=>'<label>'+k+'<textarea data-field="'+k+'">'+escape(p[k])+'</textarea></label>').join('');
@@ -183,16 +187,40 @@ export function play(c:Hero,id:string){
   return log(c,'Smite · +'+units+' radiant damage');
  }
  if(op==='initiative')return log(c,'Initiative '+(dieRoll(10)+mod(d.score('AGI'))));
- if(op==='recover'||op==='test'){
+ if(op==='save'){
+  const goal=d.score('CON')*3+percent(d.score('CON'))+d.penalty('CON');
+  const result=check(goal);
+  const dying=d.hp-(a.spent.HP||0)<=-Math.max(15,Math.floor(d.hp/2));
+  if(!result.success&&d.wounded)p.Unconscious='1';
+  return log(c,'CON · '+result.text+(dying?(result.success?' · Fatally wounded, save again next round':' · Death'):d.wounded&&!result.success?' · Unconscious':''));
+ }
+ if(op==='attack'){
+  if(!d.actions)fail('No actions available.');
+  const sheet=checks(c,d);
+  if(!sheet.attack.value||!p.enemy)fail('Set enemy defense and train the weapon first.');
+  const full=sheet.attack.check;
+  const attack=(p.allocation?Math.min(full,Number(p.allocation)):full)+(p.offguard?40:0);
+  const roll=check(d.wounded?Math.floor(attack/2):attack,Number(p.enemy));
+  const match=sheet.damage.match(/(\d+)d(\d+)/i);
+  const prefix=sheet.skill+' · '+roll.text;
+  if(!roll.success||!match)return log(c,prefix+(roll.success?' · '+sheet.damage:''));
+  const bonus=Array.from(sheet.damage.matchAll(/([+-]\d+)/g)).reduce((n,m)=>n+Number(m[1]),0);
+  const raw=Array.from({length:Number(match[1])},()=>dieRoll(Number(match[2]))).reduce((n,r)=>n+r,bonus);
+  return log(c,prefix+' · '+raw+' before PI · '+Math.max(0,raw-Number(p.enemyPI||0))+' net damage');
+ }
+ if(op==='recover'||op==='test'||op==='skill'){
   const k=op==='recover'?'MIND':ATTRIBUTES.find(t=>p.test===t)||'STR';
   let goal=op==='test'&&p.target?Number(p.target):d.score(k)*3+percent(d.score(k))+d.penalty(k);
-  const opposed=op==='test'&&p.opposition!==''&&p.opposition!==undefined;
+  const skill=op==='skill'?checks(c,d).lookup(p.skillRoll||''):undefined;
+  if(op==='skill'&&!skill?.value)fail('Choose a trained or instinctive skill.');
+  if(skill)goal=skill.check;
+  const opposed=op!=='recover'&&p.opposition!==''&&p.opposition!==undefined;
   if(p.Frightened&&opposed)goal-=20;
-  if(p.Exhausted||p.Frightened||p.difficulty==='Hard'||(p.Stupefied&&['MIND','INT','PER','CHA'].includes(k)))goal=Math.floor(goal/2);
+  if(p.Exhausted||p.Frightened||p.difficulty==='Hard'||(p.Stupefied&&['MIND','INT','PER','CHA'].includes(skill?.side||k)))goal=Math.floor(goal/2);
   else if(p.difficulty==='Easy')goal=Math.floor(goal*1.5);
-  const result=check(goal,opposed?Number(p.opposition):undefined);
+  const result=check(d.wounded?Math.floor(goal/2):goal,opposed?Number(p.opposition):undefined);
   if(op==='recover'&&result.success)delete p.Frightened;
-  return log(c,k+' · '+result.text);
+  return log(c,(skill?p.skillRoll:k)+' · '+result.text);
  }
  if(op==='short'||op==='long'){
   for(const v of a.bag){
@@ -200,9 +228,35 @@ export function play(c:Hero,id:string){
    if(/once per short rest/i.test(rule)||op==='long'&&/once per long rest/i.test(rule))v.used=false;
   }
   const mult=d.augLevel('Mystic Regeneration')?2:1;
+  const hours=Math.min(6,Math.max(1,Math.floor(Number(p.hours)||1)));
   const recovery:Record<string,number>={HP:Math.floor((mod(d.score('CON'))+mod(d.score('STR')))*(d.augLevel('Healing Factor')?1.5:1)),MP:mult*mod(d.score(d.castAttr))*(d.rank>=3?2:1),Faith:mult*mod(d.score('MIND'))};
-  for(const k of Object.keys(a.spent))a.spent[k]=op==='long'||!(k in recovery)?0:Math.max(0,a.spent[k]-Math.max(0,recovery[k]));
-  return log(c,op==='long'?'Long rest':'One hour of rest');
+  for(const k of Object.keys(a.spent))a.spent[k]=op==='long'||!(k in recovery)?0:Math.max(0,a.spent[k]-hours*Math.max(0,recovery[k]));
+  return log(c,op==='long'?'Long rest':hours+' h of rest');
  }
  return '';
+}
+
+export function printSheet(c:Hero){
+ const d=derive(c),p=c.picks,a=campaign(c),sheet=checks(c,d);
+ const section=(label:string,lines:string[])=>'<section>'+title(label)+lines.map(note).join('')+'</section>';
+ const list=(dict:Record<string,number>)=>Object.entries(dict).filter(([,v])=>v).map(([k,v])=>k+' × '+v);
+ const stats=ATTRIBUTES.map(k=>k+' '+d.score(k)+' ('+mod(d.score(k))+' / '+percent(d.score(k))+'%)');
+ const trained=skills.flatMap(n=>{
+  const s=sheet.lookup(n);
+  if(!s?.value||(!c.skills[n]&&!d.b.skills[n]&&!d.bonuses[n]&&!d.tags.has(n)&&s.side!=='0%'))return [];
+  return [n+(d.tags.has(n)?' *':'')+' · '+s.value+'% / test '+s.check+'%'];
+ });
+ const spells=(items:typeof a.slots)=>items.map(s=>s.name+' · '+s.glyphs.map(g=>g.id+' '+g.circle).join(', ')+(s.fusion?' · '+s.fusion:''));
+ const node=document.createElement('article');
+ node.className='paper-sheet';
+ node.innerHTML='<h1>'+escape(c.name||'AwarUS')+'</h1>'+note([p.Player,d.race,'Level '+c.level,balance(a)+' XP',...Object.keys(paths).filter(d.b.owns)].filter(Boolean).join(' · '))+
+ section('Health and combat',['HP '+(d.hp-(a.spent.HP||0))+' / '+d.hp+' · '+d.actions+' actions · '+d.reactionCount+' reactions',sheet.skill+' '+sheet.attack.check+'% · Defense '+sheet.defense+' · '+sheet.damage,'Dodge '+sheet.target('Dodge','AGI',0).check+'% · Initiative 1d10 + '+mod(d.score('AGI'))])+d.combat+
+ section('Attributes',stats)+section('Skills',trained)+section('Augments',AUGMENTS.filter(n=>d.augLevel(n)).map(n=>n+' × '+d.augLevel(n)))+section('Detriments',list(c.detriments))+
+ section('Magic',['MP '+(d.mp-(a.spent.MP||0))+' / '+d.mp+' · Faith '+(d.devotion-(a.spent.Faith||0))+' / '+d.devotion+' · Focus '+d.fp+' · Slots '+d.slots,p.deity||p.patron||'',Object.keys(GLYPH_MAP).filter(k=>p['know'+k]).join(', '),...spells(a.slots),...grants(c).map(g=>g.name+' · '+(g.uses-(a.spent[g.key]||0))+' uses'),...spells(a.reagents)])+
+ section('Companion',[p.pet,p.petName,ATTRIBUTES.map(k=>k+' '+(p['pet'+k]||0)).join(' · ')].filter(Boolean))+
+ section('Equipment · '+d.weight+' kg · '+(30*c.coinRoll+Number(p.income||0)-d.spent)+' CC',[p.weapon,p.armor,p.shield,...a.bag.map(x=>x.count+' × '+x.name+(x.equipped?' · equipped':''))].filter(Boolean))+
+ section('Advancement',a.purchases.map(v=>'Level '+v.level+' · '+v.kind+' '+v.name+' +'+v.amount))+
+ section('Journal',['Appearance','Background','Personality','Relationships','Afflictions','Notes'].filter(k=>p[k]).map(k=>k+' · '+p[k]));
+ document.body.append(node);
+ try{window.print()}finally{node.remove()}
 }

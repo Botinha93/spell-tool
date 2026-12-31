@@ -1,5 +1,5 @@
 import {magic} from './engine/casting';
-import {button,companion,play} from './ui/companion';
+import {button,companion,play,printSheet} from './ui/companion';
 import {readRoster,saveRoster,rosterBar,download,readHero} from './ui/roster';
 import { installRules } from './ui/rules';
 let chapter = 0;
@@ -248,10 +248,7 @@ function game(id:string){
    return switchHero(roster.heroes.length-1);
   }
   if(op==='export')return download(character);
-  if(op==='print'){
-   const details=Array.from(app.querySelectorAll<HTMLDetailsElement>('details:not([open])'));
-   details.forEach(el=>el.open=true);window.print();details.forEach(el=>el.open=false);return;
-  }
+  if(op==='print')return printSheet(character);
   const result=activeView==='character'?play(character,id):magic(character,state).action(op,arg);
   if(['grant','slot'].includes(op)){state.selectedUid=null;state.activeCircle=state.placed[0]?.circle||1}
   persistCharacter();render();if(result)toast(result);

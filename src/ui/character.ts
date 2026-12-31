@@ -49,27 +49,7 @@ export function renderCharacter(c:CharacterState, chapter:number):string {
    const v=d.score(a);
    return `<label class="char-stat"><b>${a} · ${v}</b><input data-char="attribute" data-key="${a}" type="number" min="3" max="17" value="${c.attributes[a]}"><small>${signed(mod(v))} / ${signed(percent(v))}%<br>Test ${3*v+percent(v)+d.penalty(a)}%</small></label>`
  }).join('');
- function skillValue(name:string,base:string):number {
-   const attr=ATTRIBUTES.find(a=>a===base);
-   const parent=SKILLS.flatMap(g=>g.entries).find(([n])=>n===base);
-   const initial=attr?d.score(attr):base==='AGI+STR'?d.score('AGI')+d.score('STR'):parent?Math.floor(skillValue(base,parent[1])/4):0;
-   return initial+(d.b.skills[name]||0)+(c.skills[name]||0)+(d.bonuses[name]||0);
- }
- const baseWeapon=(n:string)=>SKILLS.some(g=>g.entries.some(([k,v])=>n===k&&v.includes('/')))||['Bows','Crossbows','Throwing'].includes(n);
- function target(name:string,side:string,i:number){
-   const attr=ATTRIBUTES.find(a=>a===side);
-   const value=skillValue(i?name+' defense':name,side)+(i?(d.bonuses[name]||0)+(d.defense[name]||0):d.attack[name]||0);
-   const social=side==='CHA'?(d.augLevel('Eloquent')?15:0)-(d.active!=='Chieftains'&&name==='Intimidation'?d.social:0):0;
-   const combat=!!i||baseWeapon(name);
-   const check=value+(combat&&d.b.owns('Barbarian')&&c.campaign?.bag.some(x=>x.equipped)?-15:0)+(combat&&!i&&c.picks.Prone?-10:0)+(attr?percent(d.score(attr))+d.penalty(attr):0)+social+(side==='0%'&&d.augLevel('Photographic Memory')?5:0);
-   return {value,check};
- }
- const weapon=d.weapon;
- const skill=weapon?.[0]||'Hand';
- const bases=SKILLS.flatMap(g=>g.entries).find(([n])=>n===skill)![1].split('/');
- const damage=weapon?weapon[3]+' '+(weapon[2]==='—'?'':signed(mod(d.score(weapon[2]==='Light'?'DEX':'STR')))):d.b.owns('Monk')?(c.level<4?'1d4':c.level<8?'1d6':c.level<12?'1d8':'1d10'):['1d4','1d6','1d6+1','1d6+2','2d6'][Math.min(4,d.augLevel('Unarmed Attack'))];
- const defense=d.block?target('Shield','CON',0).check+'% Shield':bases[1]&&bases[1]!=='N.A.'?target(skill,bases[1],1).check+'%':'—';
- const attack=target(skill,bases[0],0);
+ const {skill,attack,defense,damage,target}=checks(c,d);
  const combatLine=`<p class="char-rule">${skill} · Attack ${attack.value?attack.check+'%':'Untrained'} · Defense ${defense} · Damage ${damage} · Dodge ${target('Dodge','AGI',0).check}%</p>`;
  const skills=SKILLS.map(g=>`<details class="char-group"><summary>${g.group}</summary><div class="char-skill-grid">${g.entries.map(([n,base])=>{
    const sides=base.split('/');
@@ -99,4 +79,36 @@ export function renderCharacter(c:CharacterState, chapter:number):string {
  <section class="char-card" ${chapter===4?'':'hidden'}>${d.vitals}${combatLine}<div><b>Starting wealth</b><strong>${c.coinRoll?`${c.coinRoll*30} CC`: 'Roll 4d6 × 30 CC'}</strong><button class="btn" data-char="roll-coins">Roll 4d6</button></div></section>
  <section class="char-card" ${chapter===5?'':'hidden'}>${d.evolution}</section>
  </main>`;
+}
+
+export function checks(c:CharacterState,d=derive(c)){
+ function skillValue(name:string,base:string):number {
+   const attr=ATTRIBUTES.find(a=>a===base);
+   const parent=SKILLS.flatMap(g=>g.entries).find(([n])=>n===base);
+   const initial=attr?d.score(attr):base==='AGI+STR'?d.score('AGI')+d.score('STR'):parent?Math.floor(skillValue(base,parent[1])/4):0;
+   return initial+(d.b.skills[name]||0)+(c.skills[name]||0)+(d.bonuses[name]||0);
+ }
+ const baseWeapon=(n:string)=>SKILLS.some(g=>g.entries.some(([k,v])=>n===k&&v.includes('/')))||['Bows','Crossbows','Throwing'].includes(n);
+ function target(name:string,side:string,i:number){
+   const attr=ATTRIBUTES.find(a=>a===side);
+   const value=skillValue(i?name+' defense':name,side)+(i?(d.bonuses[name]||0)+(d.defense[name]||0):d.attack[name]||0);
+   const social=side==='CHA'?(d.augLevel('Eloquent')?15:0)-(d.active!=='Chieftains'&&name==='Intimidation'?d.social:0):0;
+   const combat=!!i||baseWeapon(name);
+   const check=value+(combat&&d.b.owns('Barbarian')&&c.campaign?.bag.some(x=>x.equipped)?-15:0)+(combat&&!i&&c.picks.Prone?-10:0)+(attr?percent(d.score(attr))+d.penalty(attr):0)+social+(side==='0%'&&d.augLevel('Photographic Memory')?5:0);
+   return {value,check,side};
+ }
+ const weapon=d.weapon;
+ const skill=weapon?.[0]||'Hand';
+ const bases=SKILLS.flatMap(g=>g.entries).find(([n])=>n===skill)![1].split('/');
+ const damage=weapon?weapon[3]+' '+(weapon[2]==='—'?'':signed(mod(d.score(weapon[2]==='Light'?'DEX':'STR')))):d.b.owns('Monk')?(c.level<4?'1d4':c.level<8?'1d6':c.level<12?'1d8':'1d10'):['1d4','1d6','1d6+1','1d6+2','2d6'][Math.min(4,d.augLevel('Unarmed Attack'))];
+ const defense=d.block?target('Shield','CON',0).check+'% Shield':bases[1]&&bases[1]!=='N.A.'?target(skill,bases[1],1).check+'%':'—';
+ const attack=target(skill,bases[0],0);
+
+ const lookup=(key:string)=>{
+  const i=Number(key.endsWith(' defense')),name=key.replace(/ defense$/,'');
+  const entry=SKILLS.flatMap(g=>g.entries).find(([n])=>n===name);
+  const side=entry?.[1].split('/')[i];
+  return side&&side!=='N.A.'?target(name,side,i):undefined;
+ };
+ return {target,lookup,skill,attack,defense,damage};
 }
