@@ -119,7 +119,7 @@ function tipTarget(node: EventTarget | null): Element | null {
 const evaluate = (): Evaluation => sandbox?magic(character,state).ev:evaluateSpell(state.placed, state.caster);
 
 function topbar(): string {
-  const rankOptions = CASTER_RANKS.map(
+  const rankOptions = sandbox?'<option>Linked character</option>':CASTER_RANKS.map(
     (r) => `<option value="${r.rank}"${state.caster.rank === r.rank ? ' selected' : ''}>${r.label} — ${r.mp} MP / ${r.fp} FP</option>`,
   ).join('');
   const modes: [CastMode, string][] = [
@@ -143,11 +143,11 @@ function topbar(): string {
 
     <div class="bar-controls">
       <label class="field">
-        <span>Magical Powers</span>
+        <span>${sandbox?'Source':'Magical Powers'}</span>
         <select data-act="rank">${rankOptions}</select>
       </label>
       <label class="field field-narrow">
-        <span>MP pool</span>
+        <span>${sandbox&&character.picks.deity?'Faith pool':'MP pool'}</span>
         <input type="number" data-act="mp" min="0" max="${MAX_MP}" value="${state.caster.mpPool}">
       </label>
       <label class="field field-narrow">
@@ -226,6 +226,7 @@ function render(): void {
     ${state.libraryOpen ? renderLibrary(state, libraryQuery) : ''}`;
   if(linked){
     app.querySelectorAll<HTMLInputElement | HTMLSelectElement>('.bar-controls input,[data-act="rank"]').forEach(el=>el.disabled=true);
+    if(linked.pact)app.querySelectorAll<HTMLElement>('.bar-controls .field-narrow').forEach(field=>field.style.display='none');
     const mode=app.querySelector<HTMLSelectElement>('[data-act="mode"]');
     if(mode)mode.disabled=linked.unit!=='MP'||!!character.picks.kitAlchemist;
   }
