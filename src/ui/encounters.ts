@@ -1,3 +1,4 @@
+import {navigation} from './navigation';
 import book from '../data/bestiary.json';
 import {encounter,weight,challenge,creatureRating,type Group} from '../engine/encounter';
 import './encounters.css';
@@ -23,10 +24,10 @@ export function encounters(root:HTMLElement){
   const data=JSON.parse(localStorage.getItem(storage)||'null');
   if(data){plan=data.plan;saved=data.saved}
  }catch{/* storage is optional */}
- root.innerHTML=`<main class="enc">
+ root.innerHTML=`${navigation("encounters")}<main class="enc">
  <header><div><small>AWARUS　/　GAME MASTER</small><h1>Encounter builder</h1></div>
- <div><a href="#library">Bestiary</a> <a href="./">Weave Forge</a></div></header>
- <div class="desk"><section>
+ <div class="dragon" aria-hidden="true"></div></header>
+ <nav class="quick"><a href="#party">Party</a><a href="#result" id="estimate">Encounter</a><a href="#library">Bestiary</a></nav><div class="desk"><section>
  <div class="tools"><input id="title" aria-label="Encounter name" placeholder="Encounter name" maxlength="80">
  ${btn('save','Save copy')}<select id="saved" aria-label="Load encounter"></select>${btn('reset','New')}${btn('example','Ambush · p. 173')}${btn('print','Print')}</div>
  <p id="notice" role="status"></p><div id="party"></div><div id="result" aria-live="polite"></div>
@@ -88,6 +89,7 @@ export function encounters(root:HTMLElement){
   const count=plan.enemies.reduce((s,g)=>s+g.count,0);
   const total=(key:'actions'|'hp')=>plan.enemies.reduce((s,g)=>s+g.count*(g.page?parseInt(String(profile(g.page)[key])):0),0);
   const ratio=x.used/x.budget;
+  el('estimate').textContent=x.rating===null?'Encounter':'CR '+fmt(x.rating)+' / '+fmt(x.target);
   el('title').value=plan.name;
   el('found').closest('aside')!.querySelector('p')!.textContent='Current CR '+(x.rating===null?'—':fmt(x.rating))+' · Target '+fmt(x.target)+' · Add previews the resulting CR.';
   el('saved').innerHTML='<option value="">Load saved…</option>'+saved.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('');
