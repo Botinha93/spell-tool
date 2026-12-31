@@ -1,3 +1,4 @@
+import {navigation} from './ui/navigation';
 import {magic} from './engine/casting';
 import {button,companion,play,printSheet} from './ui/companion';
 import {readRoster,saveRoster,rosterBar,download,readHero} from './ui/roster';
@@ -5,6 +6,7 @@ import { installRules } from './ui/rules';
 let chapter = 0;
 let turnActions: number | undefined;
 import './style.css';
+import './design.css';
 import { animateSpell } from './ui/spellMotion';
 import { glyphUrl } from './assets/glyphs';
 import { MAX_FP, MAX_MP, CASTER_RANKS } from './data/casters';
@@ -31,7 +33,7 @@ import {
 
 let state: AppState = loadState();
 let libraryQuery = '';
-let activeView: 'spell' | 'character' = 'spell';
+let activeView: 'spell' | 'character' = new URLSearchParams(location.search).has('character')?'character':'spell';
 let character: CharacterState = (() => { try { return { ...blankCharacter(), ...JSON.parse(localStorage.getItem('awarus.character.v1') ?? '{}') }; } catch { return blankCharacter(); } })();
 
 const roster=readRoster(character);
@@ -117,7 +119,7 @@ function tipTarget(node: EventTarget | null): Element | null {
 const evaluate = (): Evaluation => sandbox?magic(character,state).ev:evaluateSpell(state.placed, state.caster);
 
 function topbar(): string {
-  const rankOptions = CASTER_RANKS.map(
+  const rankOptions = sandbox?'<option>Linked character</option>':CASTER_RANKS.map(
     (r) => `<option value="${r.rank}"${state.caster.rank === r.rank ? ' selected' : ''}>${r.label} — ${r.mp} MP / ${r.fp} FP</option>`,
   ).join('');
   const modes: [CastMode, string][] = [
@@ -135,17 +137,17 @@ function topbar(): string {
       <img class="brand-mark" src="${glyphUrl('weave')}" alt="">
       <div class="brand-text">
         <h1>Weave Forge</h1>
-        <p>AwarUS · Arcane &amp; Magic spell builder</p>
+        <p>${sandbox?'Character spellbook':'Spell sandbox'}</p>
       </div>
     </div>
 
     <div class="bar-controls">
       <label class="field">
-        <span>Magical Powers</span>
+        <span>${sandbox?'Source':'Magical Powers'}</span>
         <select data-act="rank">${rankOptions}</select>
       </label>
       <label class="field field-narrow">
-        <span>MP pool</span>
+        <span>${sandbox&&character.picks.deity?'Faith pool':'MP pool'}</span>
         <input type="number" data-act="mp" min="0" max="${MAX_MP}" value="${state.caster.mpPool}">
       </label>
       <label class="field field-narrow">
@@ -159,8 +161,8 @@ function topbar(): string {
     </div>
 
     <div class="bar-actions">
-      <button class="btn" data-act="view-character">Character Creation</button>
-      <button class="btn" data-act="library">Library</button>
+
+      <button class="btn" data-act="library">Spell library</button>
       <button class="btn" data-act="save">Save</button>
       <button class="btn" data-act="copy">Copy text</button>
       <button class="btn btn-quiet" data-act="clear">Clear</button>
@@ -191,8 +193,10 @@ function picker(): string {
 function render(): void {
   if (activeView === 'character') {
     const opened=Array.from(app.querySelectorAll('.char-group'),group=>group.hasAttribute('open'));
-    app.innerHTML = `<div class="app"><header class="topbar"><div class="brand"><img class="brand-mark" src="${glyphUrl('weave')}" alt=""><div class="brand-text"><h1>Weave Forge</h1><p>AwarUS · character and spell workshop</p></div></div><div class="bar-actions"><button class="btn" data-act="view-spell">Spell sandbox</button><button class="btn" data-act="view-character">Character Creation</button></div></header>${rosterBar(roster)}${renderCharacter(character,chapter).replace('</main>',()=>companion(character,chapter)+'</main>')}</div>`;
+    app.innerHTML = `<div class="app">${navigation('character')}${rosterBar(roster)}${renderCharacter(character,chapter).replace('</main>',()=>companion(character,chapter)+'</main>')}</div>`;
     app.querySelectorAll<HTMLDetailsElement>('.char-group').forEach((group,i)=>group.open=opened[i]??false);
+    const active=app.querySelector<HTMLElement>('.chapters [aria-pressed=true]');
+    if(active?.parentElement)active.parentElement.scrollLeft=active.offsetLeft-active.parentElement.offsetLeft-12;
     persistCharacter();
     return;
   }
@@ -205,10 +209,12 @@ function render(): void {
   hideTip();
   app.innerHTML = `
     <div class="app">
+      ${navigation('spell')}
       ${topbar()}
+      <nav class="quick" aria-label="Spell sections"><a href="#disc">Circle</a><a href="#palette">Glyphs</a><a href="#sheet">Results · ${ev.totalCost} ${linked?.unit||'MP'}</a></nav>
       <main class="layout">
-        <aside class="panel panel-palette" aria-label="Glyph palette">${renderPalette(state,linked?.known)}</aside>
-        <section class="stage">
+        <aside id="palette" class="panel panel-palette" aria-label="Glyph palette">${renderPalette(state,linked?.known)}</aside>
+        <section id="disc" class="stage">
           <div class="plate-title">The spell circle</div>
           <div class="circle-wrap">${renderCircle(ev, state)}<canvas class="spell-motion" width="720" height="720" aria-hidden="true"></canvas></div>
           ${ev.items.length ? '<button class="btn" data-act="preview">Preview spell</button>' : ''}
@@ -220,6 +226,7 @@ function render(): void {
     ${state.libraryOpen ? renderLibrary(state, libraryQuery) : ''}`;
   if(linked){
     app.querySelectorAll<HTMLInputElement | HTMLSelectElement>('.bar-controls input,[data-act="rank"]').forEach(el=>el.disabled=true);
+    if(linked.pact)app.querySelectorAll<HTMLElement>('.bar-controls .field-narrow').forEach(field=>field.style.display='none');
     const mode=app.querySelector<HTMLSelectElement>('[data-act="mode"]');
     if(mode)mode.disabled=linked.unit!=='MP'||!!character.picks.kitAlchemist;
   }
@@ -463,6 +470,7 @@ app.addEventListener('click', (event) => {
         activeView = 'character';
         return render();
       case 'view-spell':
+        if(activeView==='spell')return;
         unlink();
         activeView = 'spell';
         return render();
@@ -822,4 +830,9 @@ if (state.placed.length === 0 && state.name === '' && state.saved.length === 0) 
   }
 }
 
-render();
+if (new URLSearchParams(location.search).has('encounters')) {
+  document.title='Encounters · AwarUS';
+  const host=document.createElement('div');
+  app.replaceWith(host);
+  void import('./ui/encounters').then(({encounters})=>encounters(host));
+} else render();
