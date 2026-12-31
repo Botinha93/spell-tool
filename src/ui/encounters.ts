@@ -55,7 +55,7 @@ export function encounters(root:HTMLElement){
  const el=(id:string)=>root.querySelector<HTMLInputElement>('#'+id)!;
  const custom:Record<string,number>={hp:45,pi:2,actions:2,accuracy:50,special:0,adjust:0};
  const profile=(page:number)=>book.find(m=>m.page===page)!;
- const opened=(id:string)=>new Set(Array.from(el(id).querySelectorAll('details[open]'),x=>x.dataset.key));
+ const opened=(id:string)=>new Set(Array.from(el(id).querySelectorAll<HTMLDetailsElement>('details[open]'),x=>x.dataset.key));
  function save(){
   try{localStorage.setItem(storage,JSON.stringify({plan,saved}))}
   catch{el('notice').textContent='Storage unavailable. Print a copy before leaving.'}
