@@ -4,9 +4,9 @@ import { effectMult, roman } from '../engine/scaling';
 import type { Evaluation, PlacedGlyph } from '../types';
 import type { AppState } from './state';
 
-export const GEO = { size: 720, center: 360, maxRadius: 336, rings: 7, width: 48 };
+export const GEO = { size: 720, center: 360, maxRadius: 336, rings: 7, width: 48, first: 1 };
 
-export const ringMid = (n: number): number => (n - 0.5) * GEO.width;
+export const ringMid = (n: number): number => (n-GEO.first+0.5) * GEO.width;
 
 /** Which circle (1-7) lies under a pointer event, or null when outside the disc. */
 export function circleAtPoint(clientX: number, clientY: number, svg: SVGSVGElement): number | null {
@@ -19,7 +19,7 @@ export function circleAtPoint(clientX: number, clientY: number, svg: SVGSVGEleme
   const y = (clientY - offsetY) / scale - GEO.center;
   const dist = Math.hypot(x, y);
   if (dist > GEO.maxRadius) return null;
-  return Math.min(GEO.rings, Math.max(1, Math.ceil(dist / GEO.width) || 1));
+  return GEO.first-1+Math.min(7, Math.max(1, Math.ceil(dist / GEO.width) || 1));
 }
 
 interface Token {
@@ -85,7 +85,7 @@ export function renderCircle(ev: Evaluation, state: AppState): string {
   const lines: string[] = [];
   const numerals: string[] = [];
 
-  for (let n = 1; n <= GEO.rings; n += 1) {
+  for (let n = GEO.first; n <= GEO.rings; n += 1) {
     const mid = ringMid(n);
     const active = state.activeCircle === n;
     bands.push(
@@ -93,7 +93,7 @@ export function renderCircle(ev: Evaluation, state: AppState): string {
                r="${mid}" stroke-width="${GEO.width}"></circle>`,
     );
     lines.push(
-      `<circle class="ring-line" cx="${GEO.center}" cy="${GEO.center}" r="${n * GEO.width}"></circle>`,
+      `<circle class="ring-line" cx="${GEO.center}" cy="${GEO.center}" r="${(n-GEO.first+1) * GEO.width}"></circle>`,
     );
     const a = -Math.PI / 4;
     numerals.push(
@@ -104,7 +104,7 @@ export function renderCircle(ev: Evaluation, state: AppState): string {
   }
 
   const tokens: string[] = [];
-  for (let n = 1; n <= GEO.rings; n += 1) {
+  for (let n = GEO.first; n <= GEO.rings; n += 1) {
     for (const token of tokensFor(state.placed, n)) tokens.push(tokenMarkup(token, state, ev));
   }
 

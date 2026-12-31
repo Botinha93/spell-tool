@@ -6,6 +6,8 @@ const repeat:Record<string,number> = {
   'Heightened Senses':5, 'Weapon Specialization':5, 'Code of Honor':3, 'Sworn Enemy':3
 };
 export function levels(name:string, limit:number) {
+  if(name==='Spell Echo')return [2];
+  if(name==='Patron')return Array.from({length:limit-1},(_,i)=>i+2);
   if (repeat[name]) return Array.from({length:repeat[name]},(_,i)=>i+1);
   return Array.from(String(book[name][1]).matchAll(/(?:([1-8]) Levels?\b|Levels? ([1-8]):)/g),
     match=>Number(match[1] || match[2])).filter(n=>n<=limit);

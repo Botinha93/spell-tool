@@ -92,6 +92,8 @@ export interface CastingMath {
 }
 
 export interface Evaluation {
+  maxed?:boolean;
+  resource?:string;
   items: (PlacedGlyph & { def: GlyphDef })[];
   glyphCount: number;
   totalCost: number;

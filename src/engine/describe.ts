@@ -101,7 +101,7 @@ export function spellSentences(ev: Evaluation): string[] {
 
   const out: string[] = [];
   const steps = (id: string): number =>
-    ev.breakdown.filter((row) => row.id === id).reduce((sum, row) => sum + effectMult(row.circle), 0);
+    ev.breakdown.filter((row) => row.id === id).reduce((sum, row) => sum + row.multiplier, 0);
   const has = (id: string): boolean => ev.breakdown.some((row) => row.id === id);
 
   /* ---- what the spell is made of */
@@ -125,7 +125,7 @@ export function spellSentences(ev: Evaluation): string[] {
   /* ---- where it goes and who it touches */
   const targets = 1 + steps('chain');
   const spread = steps('spread');
-  const reach = 2 * steps('reach');
+  const reach = parseFloat(ev.effects.find(e=>e.label==='Range')?.value||'0')||0;
   const senseOnly = verbIds.length === 1 && verbIds[0] === 'sense';
   const reachBits: string[] = [];
   if (targets > 1) reachBits.push(`shared between ${targets} targets`);
@@ -142,7 +142,7 @@ export function spellSentences(ev: Evaluation): string[] {
 
   /* ---- damage */
   if (ev.damage.length > 0) {
-    const parts = ev.damage.map((d) => `${d.dice}d4 ${d.type} damage`);
+    const parts = ev.damage.map((d) => `${ev.maxed?d.dice*4:d.dice+'d4'} ${d.type} damage`);
     const each = targets > 1 ? ' to each target' : '';
     out.push(`It deals ${listJoin(parts)}${each}.`);
   }
@@ -175,13 +175,13 @@ export function spellSentences(ev: Evaluation): string[] {
   }
 
   /* ---- how long it lasts */
-  const linger = steps('linger');
+  const linger = parseFloat(ev.effects.find(e=>e.label==='Duration')?.value||'0')/2;
   if (linger > 0) out.push(`The weave lasts ${plural(linger * 2, 'round')}.`);
   if (has('delay')) out.push('It waits, and triggers when the condition named at casting is met.');
   if (has('anchor')) out.push('It holds without concentration.');
 
   /* ---- shaping flags */
-  if (has('veil')) out.push('It leaves no visible or audible sign.');
+  if (has('veil')||ev.effects.some(e=>e.label==='Veil')) out.push('It leaves no visible or audible sign.');
   if (ev.casting.hastenReduction > 0) out.push('Hasten shortens the casting time.');
 
   const amplified = ev.breakdown.filter((row) => row.amplified > 0);

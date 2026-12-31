@@ -1,0 +1,255 @@
+{
+  "Solaron": {
+    "glyphs": [
+      "fire",
+      "spirit",
+      "conjure",
+      "ward",
+      "mend",
+      "reach",
+      "spread",
+      "linger"
+    ],
+    "tenets": " ◆Never lie under the light of the sun. ◆Protect the law and those who live by it. ◆Destroy the undead and the creatures of darkness wherever you find them. ◆Greet the dawn with a prayer.",
+    "page": 141
+  },
+  "Maeva": {
+    "glyphs": [
+      "earth",
+      "flesh",
+      "mend",
+      "conjure",
+      "spread",
+      "linger"
+    ],
+    "tenets": " ◆Never let a guest leave your house hungry. ◆Share the harvest with those who have nothing. ◆Protect mothers, children and the fields. ◆Never waste food.",
+    "page": 142
+  },
+  "Varkos": {
+    "glyphs": [
+      "fire",
+      "earth",
+      "conjure",
+      "ward",
+      "pierce",
+      "chain"
+    ],
+    "tenets": " ◆Never abandon a comrade on the battlefield. ◆Face your enemy, never strike a surrendered foe. ◆Train every day, a weapon is only as good as the arm that holds it. ◆Honor the fallen, friend or enemy.",
+    "page": 143
+  },
+  "Nythra": {
+    "glyphs": [
+      "spirit",
+      "weave",
+      "sense",
+      "bind",
+      "veil",
+      "delay"
+    ],
+    "tenets": " ◆Give every dead a proper burial. ◆Never raise the dead or disturb their rest. ◆Keep the secrets told to you at night. ◆Respect the crossroads, never lie to a stranger met at one.",
+    "page": 144
+  },
+  "Halvor": {
+    "glyphs": [
+      "air",
+      "move",
+      "hasten",
+      "reach"
+    ],
+    "tenets": " ◆Never refuse help to a traveler on the road. ◆Keep your word in any deal, but nobody said you have to tell everything. ◆Never stay too long in the same place.",
+    "page": 145
+  },
+  "Durnhal": {
+    "glyphs": [
+      "fire",
+      "earth",
+      "conjure",
+      "warp",
+      "ward",
+      "anchor",
+      "linger",
+      "amplify"
+    ],
+    "tenets": " ◆Never put your mark on poor work. ◆Never break an oath sworn on an anvil. ◆Teach your craft to those who will carry it on. ◆What is made with care must be repaired, not thrown away.",
+    "page": 146
+  },
+  "Brynja": {
+    "glyphs": [
+      "earth",
+      "flesh",
+      "mend",
+      "ward",
+      "spread",
+      "anchor"
+    ],
+    "tenets": " ◆Never abandon your kin. ◆Keep the fire of the hearth burning. ◆Care for the young and the old of the clan. ◆Never bring an enemy into the halls of the clan.",
+    "page": 147
+  },
+  "Thrumgar": {
+    "glyphs": [
+      "air",
+      "earth",
+      "conjure",
+      "move",
+      "pierce",
+      "spread"
+    ],
+    "tenets": " ◆Never turn your back on a fight that must be fought. ◆Protect the gates of the hold with your life. ◆Celebrate every victory, and remember every defeat. ◆Never refuse a drink offered by a friend.",
+    "page": 148
+  },
+  "Grimvar": {
+    "glyphs": [
+      "spirit",
+      "sense",
+      "veil",
+      "anchor"
+    ],
+    "tenets": " ◆Never disturb a tomb. ◆Remember the names of your ancestors. ◆Speak only when necessary.",
+    "page": 149
+  },
+  "Aelindra": {
+    "glyphs": [
+      "flesh",
+      "water",
+      "weave",
+      "mend",
+      "sense",
+      "conjure",
+      "spread",
+      "linger",
+      "veil"
+    ],
+    "tenets": " ◆Never destroy something beautiful without need. ◆Heal those who suffer, friend or stranger. ◆Create something new every season, a song, a poem, a garden. ◆Love freely, and never force love on anyone.",
+    "page": 150
+  },
+  "Caelith": {
+    "glyphs": [
+      "air",
+      "flesh",
+      "move",
+      "bind",
+      "hasten",
+      "reach"
+    ],
+    "tenets": " ◆Never mistreat an animal that serves you. ◆Welcome every traveler to your fire. ◆Never fence the open land. ◆Keep your word, as the wind keeps its course.",
+    "page": 151
+  },
+  "Sylvaren": {
+    "glyphs": [
+      "earth",
+      "flesh",
+      "sense",
+      "bind",
+      "reach",
+      "pierce"
+    ],
+    "tenets": " ◆Take from the forest only what you need. ◆Never kill for sport. ◆Protect the forest from fire and axe. ◆Honor every animal you hunt.",
+    "page": 152
+  },
+  "Ilvassë": {
+    "glyphs": [
+      "weave",
+      "sense",
+      "reach",
+      "anchor"
+    ],
+    "tenets": " ◆Write down what you learn. ◆Never destroy a book. ◆Share knowledge with those who seek it honestly.",
+    "page": 153
+  },
+  "Mother Hollin": {
+    "glyphs": [
+      "fire",
+      "flesh",
+      "mend",
+      "ward",
+      "conjure",
+      "spread",
+      "linger",
+      "anchor"
+    ],
+    "tenets": " ◆Never let the fire of the hearth go out. ◆Welcome every guest that knocks at your door. ◆Never be rude in someone else’s home. ◆Keep a full pantry, and share it.",
+    "page": 154
+  },
+  "Barlo Goodbarrel": {
+    "glyphs": [
+      "flesh",
+      "water",
+      "mend",
+      "bind",
+      "spread",
+      "chain"
+    ],
+    "tenets": " ◆Never drink alone. ◆Share your table with friends and strangers. ◆Sing, dance and laugh at least once a day. ◆Never ruin a celebration.",
+    "page": 155
+  },
+  "Old Tammet": {
+    "glyphs": [
+      "earth",
+      "ward",
+      "sense",
+      "anchor",
+      "delay"
+    ],
+    "tenets": " ◆Never sleep on your watch. ◆Protect the borders of your home. ◆Sound the alarm, even if you might be wrong. ◆Respect every border stone, yours and others’.",
+    "page": 156
+  },
+  "Pip Quickfingers": {
+    "glyphs": [
+      "air",
+      "move",
+      "hasten",
+      "veil"
+    ],
+    "tenets": " ◆Never refuse a fair bet. ◆Always leave something behind for the next one. ◆Never take everything from someone, leave them enough to try again.",
+    "page": 157
+  },
+  "Gorruk": {
+    "glyphs": [
+      "air",
+      "spirit",
+      "fire",
+      "sense",
+      "conjure",
+      "ward",
+      "reach",
+      "pierce",
+      "amplify"
+    ],
+    "tenets": " ◆Obey the chieftain chosen under the sky. ◆Sacrifice for the survival of the tribe. ◆Welcome the old wanderer at your fire, he may be the Sky-Father. ◆Seek wisdom as eagerly as strength.",
+    "page": 158
+  },
+  "Ashka": {
+    "glyphs": [
+      "fire",
+      "spirit",
+      "mend",
+      "warp",
+      "linger",
+      "spread"
+    ],
+    "tenets": " ◆Burn the dead, never bury them. ◆Never let a fire die without a reason. ◆Help every child be born, even an enemy’s. ◆Don’t mourn forever, what is lost will return.",
+    "page": 159
+  },
+  "Krahn": {
+    "glyphs": [
+      "fire",
+      "flesh",
+      "conjure",
+      "ward",
+      "pierce",
+      "hasten"
+    ],
+    "tenets": " ◆Never break a promise, even if it costs you dearly. ◆Pay for your victories with your own blood. ◆Face the beast that others fear. ◆Never fight a battle you can avoid, but never run from one you can’t.",
+    "page": 160
+  },
+  "The Grandmothers": {
+    "glyphs": [
+      "spirit",
+      "sense",
+      "delay",
+      "reach"
+    ],
+    "tenets": " ◆Listen to the old before acting. ◆Keep the stories of the tribe alive. ◆Never mock the dead.",
+    "page": 161
+  }
+}

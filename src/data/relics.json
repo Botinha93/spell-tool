@@ -1,0 +1,436 @@
+{
+  "Homeward": {
+    "cost": 110,
+    "kg": 0.2,
+    "type": "COMPASS",
+    "rule": " At the end of a long rest, close the lid to mark your campsite. Open it to learn the direction of that camp from up to 5 km away. Limit. It marks one camp. Beyond range the needle spins. It knows nothing of safe routes.",
+    "page": 248
+  },
+  "Windstep": {
+    "cost": 165,
+    "kg": 0.8,
+    "type": "BOOTS",
+    "rule": " Once per scene, as part of your movement, cross up to 3 m of loose scree, deep snow or ankle-deep mud as firm ground. Limit. You still spend movement. The boots cannot carry you across a gap or over water.",
+    "page": 248
+  },
+  "Wickwing": {
+    "cost": 90,
+    "kg": 0.05,
+    "type": "BROOCH",
+    "rule": " Hold it beside a lit flame to store a spark. Touch the clasp to shed light in a 3 m radius for up to 1 hour or until you close it. Limit. It stores one spark. The light gives off no heat and cannot ignite anything.",
+    "page": 248
+  },
+  "Gutting Tide": {
+    "cost": 190,
+    "kg": 0.3,
+    "type": "DAGGER 1D4",
+    "rule": " Cut through one nonmagical rope or net touching the blade, even under water. If it binds a creature, free that creature without harming it. Limit. Once per scene. You must have a hand free to wield the dagger. Chains and living vines resist it.",
+    "page": 249
+  },
+  "Briarcoat": {
+    "cost": 240,
+    "kg": 3.0,
+    "type": "PADDED COAT PI 1",
+    "rule": " Once per long rest, when you take cutting damage, the lining knots shut. Reduce the HP lost after PI by up to 3, without an action. Limit. The coat cannot stop bleeding that has already begun. It still suffers normal wear.",
+    "page": 249
+  },
+  "Ramsgate": {
+    "cost": 275,
+    "kg": 3.0,
+    "type": "ROUND SHIELD PI 2",
+    "rule": " Once per scene, when a physical blow would move you against your will, dig in without an action to reduce that movement by up to 2 m. Limit. You need both feet on solid ground and the shield in hand. Resolve damage normally.",
+    "page": 249
+  },
+  "Widow’s Bones": {
+    "cost": 135,
+    "kg": 0.05,
+    "type": "DICE",
+    "rule": " Give one die to an ally. Roll yours in your palm to make theirs click once, twice or three times. Agree on the signals beforehand. Limit. The dice work within 100 m. Anyone nearby can hear the clicks. There is no proof of receipt.",
+    "page": 250
+  },
+  "Tell-Tale": {
+    "cost": 210,
+    "kg": 0.1,
+    "type": "KEY",
+    "rule": " Touch a mechanical lock to learn whether it has opened since the last sunrise. Gain +10% on your next Lockpicking test on it this scene. Limit. Once per long rest. The eye cannot tell who opened the lock or whether it is trapped.",
+    "page": 250
+  },
+  "Blackthorn": {
+    "cost": 180,
+    "kg": 0.05,
+    "type": "RING",
+    "rule": " Once per long rest, before rolling Deception, accept the thorn to gain +15% on that test. This takes no extra action. Curse. Until your next long rest, take −10% on Persuasion tests. Removing the ring does not end the penalty.",
+    "page": 250
+  },
+  "The Rigger’s Belt": {
+    "cost": 125,
+    "kg": 0.6,
+    "type": "TOOL BELT",
+    "rule": " Stow up to three palm-sized tools. Once per scene, swap one held tool for a stowed tool as part of a skill test with it. Limit. Count the tools’ weight. Weapons, potions and prepared reagents will not fit.",
+    "page": 251
+  },
+  "Low Wick": {
+    "cost": 155,
+    "kg": 0.8,
+    "type": "LANTERN",
+    "rule": " Light it with lamp oil. Turn the hood to light a strip 2 m wide and 6 m long. Only those in the strip can see the flame directly. Limit. One flask lasts 6 hours. Anyone can still see the light on the ground.",
+    "page": 251
+  },
+  "The Drover’s Flask": {
+    "cost": 115,
+    "kg": 0.3,
+    "type": "FLASK",
+    "rule": " Fill it with up to 1 liter of fresh water. The water stays cool and liquid in freezing weather. Tip the flask to pour it out as crushed ice. Limit. It makes no water. Add 1 kg when full. The flask has no effect on potions or poisons.",
+    "page": 251
+  },
+  "Kindling": {
+    "cost": 175,
+    "kg": 0.8,
+    "type": "HATCHET 1D6",
+    "rule": " Once per short rest, split a piece of dead wood. Its heart comes away dry enough to light with a tinderbox, even after heavy rain. Limit. The dry shavings start one fire. You still need fuel and shelter from the wind.",
+    "page": 252
+  },
+  "Selvedge": {
+    "cost": 165,
+    "kg": 0.3,
+    "type": "DAGGER 1D4",
+    "rule": " Open up to 30 cm of stitching in cloth you hold. Draw the spine along the same seam within 1 hour to close it without a trace. Limit. Both steps take one action each. It cannot mend torn cloth, close wounds or cut armor this way.",
+    "page": 252
+  },
+  "Sounding Reed": {
+    "cost": 195,
+    "kg": 1.5,
+    "type": "SPEAR 1D6",
+    "rule": " Dip the point into still water to learn its depth directly below the tip, to the nearest meter. Beyond 20 m the spear falls silent. Limit. The first solid surface stops the reading. A submerged roof sounds just like the bottom.",
+    "page": 252
+  },
+  "The Slate Walkers": {
+    "cost": 195,
+    "kg": 1.0,
+    "type": "BOOTS",
+    "rule": " Once per scene, before rolling, gain +10% on one Climbing test on wet stone or tile. Activating the boots is part of the test. Limit. Both boots must touch the surface. They give no advantage on ropes or sheer overhangs.",
+    "page": 253
+  },
+  "The Poacher’s Vest": {
+    "cost": 245,
+    "kg": 2.5,
+    "type": "LEATHER ARMOR PI 1",
+    "rule": " Once per scene, gain +10% on one Stealth test to move through brush without rustling it. Declare this before the roll at no extra action cost. Limit. Loose gear still rattles. The vest gives no benefit in open ground.",
+    "page": 253
+  },
+  "Kiln Hands": {
+    "cost": 150,
+    "kg": 0.5,
+    "type": "BRACERS",
+    "rule": " Once per scene, handle a hot object with both hands for up to one round without taking damage from contact with it. Limit. You must be able to lift it normally. Flames, molten metal and attacks still harm you.",
+    "page": 253
+  },
+  "An Honest Mile": {
+    "cost": 205,
+    "kg": 0.2,
+    "type": "COMPASS",
+    "rule": " Set the needle to zero. Open the case later to read how far you have traveled along your route, to the nearest 100 m. Limit. It stops at 20 km. It gives no bearing and counts every detour, including a walk in circles.",
+    "page": 254
+  },
+  "The Listener": {
+    "cost": 220,
+    "kg": 1.2,
+    "type": "OPEN HELM",
+    "rule": " Once per scene, rest the helm against a wooden door. For one round you hear sounds beyond it as clearly as if the door stood open. Limit. You must wear the helm and stay still. You hear both sides at once, including nearby noise.",
+    "page": 254
+  },
+  "The Fletchers’ Fund": {
+    "cost": 185,
+    "kg": 0.4,
+    "type": "QUIVER",
+    "rule": " After a fight, call back up to three intact arrows you fired from this quiver. They rise from the ground and slide into the case. Limit. Once per scene, within 30 m. Only loose arrows with a clear path return. Holds 20 arrows, weighed separately.",
+    "page": 254
+  },
+  "Daybreak": {
+    "cost": 730,
+    "kg": 1.5,
+    "type": "LONGSWORD 1D8",
+    "rule": " Once per long rest, on a hit, release the light without an action. Add 1d4 to the hit’s cutting damage before PI. The sword lights a 6 m radius for 3 rounds. Limit. The light shines through the sheath. You cannot put it out early.",
+    "page": 255
+  },
+  "Bloodtrail": {
+    "cost": 680,
+    "kg": 0.8,
+    "type": "SHORTBOW 1D6",
+    "rule": " Once per long rest, when an arrow deals damage, mark the quarry without an action. For 1 hour its tracks glow to you, granting +15% to Hunting and Tracking to follow it. Limit. The bow reveals existing prints only. Flight or bare stone can break the trail.",
+    "page": 255
+  },
+  "Rainmail": {
+    "cost": 840,
+    "kg": 10.0,
+    "type": "MAIL SHIRT PI 3",
+    "rule": " Once per long rest, when you would take fire damage, release a cloud of steam without an action. Reduce the HP lost by up to 5 and put out flames on your clothing. Limit. This protects only you and only against that instance of damage. Nearby fires keep burning.",
+    "page": 255
+  },
+  "Starling": {
+    "cost": 760,
+    "kg": 1.0,
+    "type": "STAFF 1D6",
+    "rule": " Once per long rest, after you spend at least 3 MP to cast a spell while wielding the staff, recover 2 of those MP without an action. Limit. Pay the full cost first. Preparing a reagent or activating an item cannot trigger the refund.",
+    "page": 256
+  },
+  "Saltcup": {
+    "cost": 620,
+    "kg": 0.4,
+    "type": "CHALICE",
+    "rule": " Fill the cup with seawater or muddy water. Pour out up to 1 liter of clean drinking water. The salt and grit settle as a pearl of chalk. Limit. Three uses per long rest. It cannot purify a poison, potion or magical liquid.",
+    "page": 256
+  },
+  "The Field Surgeon": {
+    "cost": 580,
+    "kg": 0.6,
+    "type": "SATCHEL",
+    "rule": " Once per long rest, after a failed First Aid test using a treatment from the bag, reroll it without another action or treatment. Keep the second result. Limit. Holds five treatments. Buy supplies separately and count their weight. Normal healing limits apply.",
+    "page": 256
+  },
+  "Foxvoice": {
+    "cost": 690,
+    "kg": 0.3,
+    "type": "MASK",
+    "rule": " After listening to someone speak for a minute, copy their voice for one scene. Gain +15% on Deception tests to pass as that speaker by sound alone. Limit. Once per long rest. The mask grants neither memories nor knowledge of a language.",
+    "page": 257
+  },
+  "Brothers’ Iron": {
+    "cost": 510,
+    "kg": 0.8,
+    "type": "CUFFS",
+    "rule": " Once per long rest, two willing creatures each fasten one cuff. For 1 hour each knows the direction of the other within 1 km. Curse. If either removes a cuff early, both lose 2 HP, ignoring PI. The bond then ends. The cuffs open freely when the hour is up.",
+    "page": 257
+  },
+  "Biteback": {
+    "cost": 640,
+    "kg": 1.8,
+    "type": "BATTLEAXE 1D8",
+    "rule": " Once per scene, before a melee attack with this axe, pledge blood without an action. On a hit add 1d6 cutting damage before PI. Curse. On a miss you lose 3 HP, ignoring PI. Until you land a hit with this axe or finish a long rest, you cannot willingly let it go.",
+    "page": 257
+  },
+  "Orchard String": {
+    "cost": 720,
+    "kg": 1.2,
+    "type": "LONGBOW 1D8",
+    "rule": " Once per scene, before rolling, take +15% on a shot at an unattended object such as a rope or latch. This is part of the attack. Limit. The target must be within 30 m. You still spend an arrow and roll damage normally.",
+    "page": 258
+  },
+  "Wharf Rat": {
+    "cost": 790,
+    "kg": 2.0,
+    "type": "LIGHT CROSSBOW 2D4",
+    "rule": " Once per long rest, fire a bolt trailing a thin line into exposed wood within 15 m. On a hit, the bolt anchors firmly enough to haul up 10 kg. Limit. Supply the line and bolt. The line cannot support a climber. Reload normally.",
+    "page": 258
+  },
+  "The Turning Leaf": {
+    "cost": 810,
+    "kg": 1.1,
+    "type": "SCIMITAR 1D6",
+    "rule": " Once per scene, after a successful parry with the blade, gain +10% on your next attack against that foe before the end of your next turn. Limit. No action to invoke. The bonus expires if you attack anyone else first.",
+    "page": 258
+  },
+  "The Netmaker": {
+    "cost": 880,
+    "kg": 10.0,
+    "type": "MAIL SHIRT PI 3",
+    "rule": " Once per long rest, pull the collar tight. For 10 minutes you can float at the surface of calm water without a Swimming test. Limit. The shirt retains its weight. You still test to swim against a current or carry another creature.",
+    "page": 259
+  },
+  "Stonefall": {
+    "cost": 560,
+    "kg": 1.6,
+    "type": "GREAVES",
+    "rule": " Once per long rest, when you land on your feet, reduce falling damage by 1d6, to a minimum of 0. No action is needed. Limit. This protects only you. A collapsing floor can still give way under your weight.",
+    "page": 259
+  },
+  "The Porter’s Yoke": {
+    "cost": 660,
+    "kg": 1.5,
+    "type": "PAULDRONS",
+    "rule": " Once per long rest, name a willing or unconscious passenger you are carrying. For 10 minutes count their weight as 10 kg less, minimum 0. Limit. Their equipment weighs as usual. Two bearers cannot claim this reduction for the same passenger.",
+    "page": 259
+  },
+  "The Third Watch": {
+    "cost": 640,
+    "kg": 0.6,
+    "type": "HORN",
+    "rule": " At camp, let up to four allies hear a call. Once before your next long rest, blow the horn to wake those allies from natural sleep within 100 m. Limit. Walls do not block the call. Everyone else hears an ordinary horn at full volume.",
+    "page": 260
+  },
+  "The Tenant": {
+    "cost": 760,
+    "kg": 0.1,
+    "type": "KEY",
+    "rule": " Once per long rest, turn the key in an unlocked mechanical lock. For 1 hour it can lock and unlock that one mechanism like its own key. Limit. Original keys still work. The Tenant cannot copy a locked mechanism or bypass a magical seal.",
+    "page": 260
+  },
+  "Seamfinder": {
+    "cost": 735,
+    "kg": 1.4,
+    "type": "WAR PICK 1D6",
+    "rule": " Once per scene, tap exposed stone. A second tap answers if a hollow at least 1 m across lies within 2 m directly behind that point. Limit. The echo cannot tell a cellar from a natural fissure. Anyone in the hollow hears both taps.",
+    "page": 260
+  },
+  "The Tollkeeper": {
+    "cost": 710,
+    "kg": 1.6,
+    "type": "MACE 1D6",
+    "rule": " Once per scene, after a hit deals damage, sound the mace without an action. Until your next turn the target takes −10% on Stealth tests. Limit. The ringing follows the target. It reveals no exact location and ends if the target enters magical silence.",
+    "page": 261
+  },
+  "The Iron Handshake": {
+    "cost": 820,
+    "kg": 1.0,
+    "type": "GAUNTLETS",
+    "rule": " Once per long rest, spend a reaction to catch a falling ally within arm’s reach. Hold them until the end of your next turn. Limit. You need a free hand and firm footing. You must support the ally’s weight. Pulling them up takes an action.",
+    "page": 261
+  },
+  "The Smuggler’s Due": {
+    "cost": 590,
+    "kg": 1.3,
+    "type": "TASSETS",
+    "rule": " Once per long rest, conceal one object weighing up to 0.5 kg under the plates. For 1 hour it is invisible, even if the flap is lifted. Curse. Until your next long rest the plates jingle with each step. Take −10% on Stealth tests to move quietly, even if you shed them.",
+    "page": 261
+  },
+  "Highwater": {
+    "cost": 2400,
+    "kg": 24.0,
+    "type": "FULL PLATE PI 6",
+    "rule": " Once per long rest, when damage would take you from positive HP to 0 HP or below, stay at 1 HP instead. No action is needed. Limit. Only works against a single hit. Poison, ongoing damage and HP paid to power an ability bypass it.",
+    "page": 262
+  },
+  "The Red Standard": {
+    "cost": 1650,
+    "kg": 1.5,
+    "type": "SPEAR 1D6",
+    "rule": " Once per long rest, plant the spear in the ground. Up to three allies within 6 m who see it each gain +10% on their next attack within 3 rounds. Limit. An ally must stay within 6 m. Pulling the spear free ends all unused bonuses.",
+    "page": 262
+  },
+  "Northwatch": {
+    "cost": 1850,
+    "kg": 2.5,
+    "type": "STEEL SHIELD PI 2",
+    "rule": " Once per scene, spend a reaction when an adjacent ally is hit by a physical attack. Reduce their HP loss after PI by up to 4. Limit. You must wield the shield and see the attack. You cannot also apply its PI to the same hit.",
+    "page": 262
+  },
+  "Second Hand": {
+    "cost": 1950,
+    "kg": 1.0,
+    "type": "GRIMOIRE",
+    "rule": " Once per long rest, after failing your spellcasting skill roll, reroll that test without an extra action. Keep the new result and pay the spell’s cost only once. Limit. You must have the book open before casting. It grants no new spells or glyphs.",
+    "page": 263
+  },
+  "Stillwater": {
+    "cost": 1700,
+    "kg": 0.5,
+    "type": "BELL",
+    "rule": " Once per long rest, ring the bell and spend 2 FP. Up to three living allies within 6 m who hear it each regain 4 HP, up to their maximum. Limit. Choose allies with at least 1 HP. The bell cannot lift a condition or cure a disease.",
+    "page": 263
+  },
+  "Skyfold": {
+    "cost": 2100,
+    "kg": 1.0,
+    "type": "CLOAK",
+    "rule": " Once per long rest, exchange places with one willing ally you see within 12 m. Each takes their worn and carried gear along. Limit. Both must stand free on solid ground and fit safely at the destination. Neither can carry another creature.",
+    "page": 263
+  },
+  "The Far Wall": {
+    "cost": 1750,
+    "kg": 2.5,
+    "type": "STEEL SHIELD PI 2",
+    "rule": " Once per long rest, spend a reaction to attempt a shield defense for a willing ally within 3 m against a visible projectile. Roll your defense. Limit. Use this instead of the ally’s defense. If it fails, apply the shield’s PI once. The ally takes any remaining damage.",
+    "page": 264
+  },
+  "The Unfinished Duel": {
+    "cost": 1900,
+    "kg": 1.5,
+    "type": "LONGSWORD 1D8",
+    "rule": " Once per long rest, challenge a foe within 6 m who can hear you. For 3 rounds, gain +10% on attacks and parries with this blade against that foe. Curse. For those rounds, take −10% on defense rolls against everyone else, even if your chosen foe falls.",
+    "page": 264
+  },
+  "Riftwood": {
+    "cost": 1620,
+    "kg": 1.8,
+    "type": "BATTLEAXE 1D8",
+    "rule": " Once per long rest, on a hit against an unattended wooden object, add 2d6 cutting damage before PI. This takes no extra action. Limit. The blow cannot harm a creature or gear anyone wears or holds. A falling structure remains dangerous.",
+    "page": 264
+  },
+  "The Errant Page": {
+    "cost": 1850,
+    "kg": 1.0,
+    "type": "GRIMOIRE",
+    "rule": " Once per long rest, tear out the blank page and hand it to an ally. For 1 hour, writing on the next page appears on the torn sheet within 1 km. Limit. One page of ordinary text or sketches. It cannot transmit spells. The sheet turns to ash when the hour ends.",
+    "page": 265
+  },
+  "The Hearth Coal": {
+    "cost": 2100,
+    "kg": 0.1,
+    "type": "AMULET",
+    "rule": " Once per long rest, spend 3 FP and touch a willing ally. They recover up to 3 spent FP. A faint warmth passes between your hands. Limit. You cannot target yourself or raise the recipient above their maximum. Unused points are lost.",
+    "page": 265
+  },
+  "The Choir’s Rest": {
+    "cost": 1550,
+    "kg": 0.8,
+    "type": "GORGET",
+    "rule": " Once per long rest, speak a sentence of up to twelve words. Up to six allies you can see within 30 m hear it clearly over any ordinary noise. Limit. They must understand your language. The gorget cannot overcome deafness or magical silence.",
+    "page": 265
+  },
+  "Winter Thorn": {
+    "cost": 1800,
+    "kg": 1.6,
+    "type": "MACE 1D6",
+    "rule": " Once per long rest, on a damaging hit, frost the target’s feet without an action. On a failed STR save its movement is halved for 2 rounds. Limit. The target must stand on solid ground. The frost cannot slow flight or movement granted by teleportation.",
+    "page": 266
+  },
+  "The Siege Choir": {
+    "cost": 1950,
+    "kg": 2.5,
+    "type": "GREAT HELM",
+    "rule": " Once per long rest, spend a reaction when you fail a save against fear. Reroll it and keep the second result. Curse. Until you finish a short rest, the roar drowns out all speech, even after you remove the helm. You can still read and use gestures.",
+    "page": 266
+  },
+  "The Deep Bell": {
+    "cost": 2250,
+    "kg": 1.5,
+    "type": "WAR HAMMER 1D6",
+    "rule": " Once per long rest, strike the floor. Every other creature standing on the same stone surface within 3 m must pass a STR save or fall prone. Limit. Allies are affected. The blow deals no damage and cannot travel across a gap or through loose earth.",
+    "page": 266
+  },
+  "The Red Regent": {
+    "cost": 2600,
+    "kg": 0.7,
+    "type": "CROWN",
+    "rule": " Once per long rest, name a willing ally within 6 m who can hear you. They gain one extra action on their next turn. Curse. You lose one action on your next turn, even if the ally wastes the gift. Passing the crown on cannot transfer the debt.",
+    "page": 267
+  },
+  "The Hollow King": {
+    "cost": 1900,
+    "kg": 2.0,
+    "type": "HELM",
+    "rule": " Once per long rest, invoke the king for 3 rounds. Gain +2 damage on melee hits before PI. The helm adds no PI of its own. Curse. For the same 3 rounds take −15% on all defense rolls. The helm locks in place until the effect ends.",
+    "page": 267
+  },
+  "Last Sand": {
+    "cost": 3200,
+    "kg": 0.6,
+    "type": "HOURGLASS",
+    "rule": " Once per long rest, just after you fail a saving throw, turn the glass without an action. Reroll the save and keep the second result. Curse. Win or lose, you cannot take reactions until the end of your next turn. You must be holding the glass when you first roll.",
+    "page": 267
+  },
+  "The Boar of Ash": {
+    "cost": 2850,
+    "kg": 2.0,
+    "type": "TUSKED HELM",
+    "rule": " Once per long rest, when a melee hit would take you from positive HP to 0 or below, reduce the damage by 1d8 before losing HP. No action is needed. Curse. Take −15% on saves for 3 rounds, starting with any save this hit requires at 0 HP.",
+    "page": 268
+  },
+  "The Borrowed Hour": {
+    "cost": 3400,
+    "kg": 0.6,
+    "type": "HOURGLASS",
+    "rule": " Once per long rest, turn the glass. You alone can complete a 1-hour short rest in 30 minutes. Follow the usual activity limits. This ends your short rest. Curse. Your next long rest takes 1 extra hour, even beyond 16 hours. The debt follows you if you give the glass away and clears only when you finish that rest. When a curse takes hold Tell the player what triggers the curse and when it ends. Write the cost beside the item as soon as the power is used. For the Boar of Ash, apply the penalty before rolling any save at 0 HP. Passing on a relic If a bearer gives away the hourglass after using it, the extra hour remains theirs to pay. The new owner must finish a full long rest with the glass before using it again.",
+    "page": 268
+  }
+}

@@ -1,8 +1,9 @@
+import type {Campaign} from '../engine/campaign';
 import { derive, mod, percent, signed } from './progression';
 import { levels } from './rules';
 export type Attribute = 'STR' | 'CON' | 'AGI' | 'DEX' | 'PER' | 'MIND' | 'INT' | 'CHA';
 export type CharacterState = {
-  name: string; ancestry: string; level: number; budget: number;
+  campaign?:Campaign; name: string; ancestry: string; level: number; budget: number;
   attributes: Record<Attribute, number>; skills: Record<string, number>;
   augments: Record<string, number>; detriments: Record<string, number>;
   coinRoll: number; picks: Record<string,string>;
@@ -52,19 +53,21 @@ export function renderCharacter(c:CharacterState, chapter:number):string {
    const attr=ATTRIBUTES.find(a=>a===base);
    const parent=SKILLS.flatMap(g=>g.entries).find(([n])=>n===base);
    const initial=attr?d.score(attr):base==='AGI+STR'?d.score('AGI')+d.score('STR'):parent?Math.floor(skillValue(base,parent[1])/4):0;
-   return initial+(c.skills[name]||0)+(d.bonuses[name]||0);
+   return initial+(d.b.skills[name]||0)+(c.skills[name]||0)+(d.bonuses[name]||0);
  }
+ const baseWeapon=(n:string)=>SKILLS.some(g=>g.entries.some(([k,v])=>n===k&&v.includes('/')))||['Bows','Crossbows','Throwing'].includes(n);
  function target(name:string,side:string,i:number){
    const attr=ATTRIBUTES.find(a=>a===side);
    const value=skillValue(i?name+' defense':name,side)+(i?(d.bonuses[name]||0)+(d.defense[name]||0):d.attack[name]||0);
-   const social=side==='CHA'?(d.augLevel('Eloquent')?15:0)-(d.active!=='Chieftains'&&name!=='Intimidation'?d.social:0):0;
-   const check=value+(attr?percent(d.score(attr))+d.penalty(attr):0)+social+(side==='0%'&&d.augLevel('Photographic Memory')?5:0);
+   const social=side==='CHA'?(d.augLevel('Eloquent')?15:0)-(d.active!=='Chieftains'&&name==='Intimidation'?d.social:0):0;
+   const combat=!!i||baseWeapon(name);
+   const check=value+(combat&&d.b.owns('Barbarian')&&c.campaign?.bag.some(x=>x.equipped)?-15:0)+(combat&&!i&&c.picks.Prone?-10:0)+(attr?percent(d.score(attr))+d.penalty(attr):0)+social+(side==='0%'&&d.augLevel('Photographic Memory')?5:0);
    return {value,check};
  }
  const weapon=d.weapon;
  const skill=weapon?.[0]||'Hand';
  const bases=SKILLS.flatMap(g=>g.entries).find(([n])=>n===skill)![1].split('/');
- const damage=weapon?weapon[3]+' '+(weapon[2]==='—'?'':signed(mod(d.score(weapon[2]==='Light'?'DEX':'STR')))):['1d4','1d6','1d6+1','1d6+2','2d6'][Math.min(4,d.augLevel('Unarmed Attack'))];
+ const damage=weapon?weapon[3]+' '+(weapon[2]==='—'?'':signed(mod(d.score(weapon[2]==='Light'?'DEX':'STR')))):d.b.owns('Monk')?(c.level<4?'1d4':c.level<8?'1d6':c.level<12?'1d8':'1d10'):['1d4','1d6','1d6+1','1d6+2','2d6'][Math.min(4,d.augLevel('Unarmed Attack'))];
  const defense=d.block?target('Shield','CON',0).check+'% Shield':bases[1]&&bases[1]!=='N.A.'?target(skill,bases[1],1).check+'%':'—';
  const attack=target(skill,bases[0],0);
  const combatLine=`<p class="char-rule">${skill} · Attack ${attack.value?attack.check+'%':'Untrained'} · Defense ${defense} · Damage ${damage} · Dodge ${target('Dodge','AGI',0).check}%</p>`;
@@ -86,13 +89,13 @@ export function renderCharacter(c:CharacterState, chapter:number):string {
    return `<div class="char-choice"><button class="entry" data-rule="${n}" aria-haspopup="dialog">${n}<small>${options.length===1?options[0]+' level'+(options[0]>1?'s':''):'Levels '+options[0]+'–'+options.at(-1)} · ${sign}30 pts per level</small></button>
    <select aria-label="${n} levels" data-char="${key}" data-key="${n}">${[0,...options].map(v=>`<option value="${v}" ${v===c[key][n]?'selected':''}>${v||'—'}</option>`).join('')}</select></div>`
  }).join('');
- const chapters=['Origins','Skills','Augments','Detriments','Vitals','Evolution'];
- return `<main class="character-page" data-page="${chapter}"><section class="char-heading"><div><p class="eyebrow">AwarUS · character workshop</p><h2>Character Creation</h2><p>Level ${c.level}　◆　${esc(c.name)||c.ancestry}</p></div><div class="char-budget"><span>POINTS REMAINING</span><strong class="${remaining<0?'over':''}">${remaining}</strong><small>${spent} spent · ${c.budget} budget</small></div><button class="btn" data-act="use-character">Use arcane caster in Spell Tool</button></section>
- <nav class="chapters">${chapters.map((v,i)=>`<button data-chapter="${i}" aria-pressed="${chapter===i}">0${i+1}　${v}</button>`).join('')}</nav>${d.problems.length?`<div class="char-rule" role="status">${d.problems.join(" ")}</div>`:""}${chapter>0&&chapter<4?'<div class="read-hint">Select a name to read its rules and effects.</div>':''}
+ const chapters=['Origins','Skills','Augments','Detriments','Vitals','Evolution','Kits','Magic','Advancement','Pack','Play','Journal'];
+ return `<main class="character-page" data-page="${chapter}"><section class="char-heading"><div><p class="eyebrow">AwarUS · character workshop</p><h2>Character Creation</h2><p>Level ${c.level}　◆　${esc(c.name)||c.ancestry}</p></div><div class="char-budget"><span>POINTS REMAINING</span><strong class="${remaining<0?'over':''}">${remaining}</strong><small>${spent} spent · ${c.budget} budget</small></div><button class="btn" data-act="use-character">Open character spellbook</button></section>
+ <nav class="chapters">${chapters.map((v,i)=>`<button data-chapter="${i}" aria-pressed="${chapter===i}">${String(i+1).padStart(2,'0')}　${v}</button>`).join('')}</nav>${d.problems.length?`<div class="char-rule" role="status">${d.problems.join(" ")}</div>`:""}${chapter>0&&chapter<4?'<div class="read-hint">Select a name to read its rules and effects.</div>':''}
  <section class="char-card" ${chapter===0?'':'hidden'}><h3>Concept & ancestry</h3><div class="char-fields"><label>Name<input data-char="name" value="${esc(c.name)}" placeholder="Character name"></label><label>Starting budget<input data-char="budget" type="number" min="0" value="${c.budget}"></label><label>Ancestry<select data-char="ancestry">${Object.keys(ANCESTRIES).map(n=>`<option${c.ancestry===n?' selected':''}>${n}</option>`).join('')}</select></label></div>${d.heritage}<button class="btn" data-chapter="5">Level, ancestry & skill bonuses →</button></section>
  <section class="char-card" ${chapter===0?'':'hidden'}><h3>Attributes <small>Final score above · starting score in box · flat / percentage modifier below</small></h3><div class="char-stats">${stats}</div><p class="char-rule">Each increase from 4–16 costs 5 points. 17–22 costs 10 per point; 23+ costs 15 (starting cap 17 unless GM exception). Ancestry modifiers apply after this cap.</p>${d.combat}</section>
  <section class="char-card" ${chapter===1?'':'hidden'}><h3>Skills <small>1 point per skill percentage point</small></h3><p class="char-rule">Invest at least 10 points in a skill to acquire it. Starting cap is 40% + governing attribute; a skill starting at 0% has a 50% cap. Instinctive skills use their listed attribute; highly technical skills start at 0%. Subskills inherit one quarter of points in a related skill group where the book specifies it.</p>${skills}</section>
- <section class="char-card" ${chapter===2?'':'hidden'}><h3>Augments <small>Maximum 5 augment levels and 3 detriment levels at creation</small></h3><p class="char-rule">Augments cost 30 points per level. Each detriment level adds 30 points. Detriments require GM approval; cannot take an augment that offsets a detriment during creation.</p><div class="char-choice-grid">${choice(AUGMENTS,'augments',5)}</div></section><section class="char-card" ${chapter===3?'':'hidden'}><h3>Detriments</h3><p>Up to three levels with GM approval. Each grants 30 points.</p><div class="char-choice-grid">${choice(DETRIMENTS,'detriments',3)}</div></section>
+ <section class="char-card" ${chapter===2?'':'hidden'}><h3>Augments <small>Maximum 5 augment levels and 3 detriment levels at creation</small></h3><p class="char-rule">Augments cost 30 points per level. Each detriment level adds 30 points. Detriments require GM approval; cannot take an augment that offsets a detriment during creation.</p><div class="char-choice-grid">${choice(AUGMENTS,'augments',5)}</div></section><section class="char-card" ${chapter===3?'':'hidden'}><h3>Detriments</h3><label><input data-field="approved" type="checkbox" ${c.picks.approved?'checked':''}> GM approved</label><p>Up to three levels with GM approval. Each grants 30 points.</p><div class="char-choice-grid">${choice(DETRIMENTS,'detriments',3)}</div></section>
  <section class="char-card" ${chapter===4?'':'hidden'}>${d.vitals}${combatLine}<div><b>Starting wealth</b><strong>${c.coinRoll?`${c.coinRoll*30} CC`: 'Roll 4d6 × 30 CC'}</strong><button class="btn" data-char="roll-coins">Roll 4d6</button></div></section>
  <section class="char-card" ${chapter===5?'':'hidden'}>${d.evolution}</section>
  </main>`;
